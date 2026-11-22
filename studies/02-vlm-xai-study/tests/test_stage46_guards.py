@@ -28,11 +28,11 @@ stage6 = _load("stage6_g", "06_stability.py")
 
 # --- Stage 4 -----------------------------------------------------------------
 
-def test_stage4_latency_sums_both_masking_calls():
-    """A row costs two generations. Reporting one would halve the median and let
-    a genuine slowdown sit under the ceiling."""
+def test_stage4_latency_is_per_model_call():
+    """The runner's 25 s ceiling is per call (as Stages 6 and 8 since 4ba671f). A row
+    is two calls; summing them would trip a slow but healthy tier at 12.5 s/call."""
     row = {"latency_ms_black": 6000.0, "latency_ms_tokens": 4000.0}
-    assert stage4.row_latency_s(row) == 10.0
+    assert stage4.row_latency_s(row) == 5.0
 
 
 def test_stage4_latency_survives_a_half_finished_row():

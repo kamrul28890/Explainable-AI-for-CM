@@ -289,14 +289,16 @@ def _ms(value) -> float:
 
 
 def row_latency_s(out_row: dict) -> float:
-    """Both maskings, because a row costs two generations.
+    """Seconds per model call, over the maskings that ran: the runner's 25 s ceiling
+    is per call, as in Stages 6 and 8 (4ba671f). Guard only.
 
     The default guard reads `latency_ms`, which this stage never writes -- it
     writes one column per masking method. So the guard measured 0.0 s on every
     row of the 70 h run and could not have tripped.
     """
-    return (_ms(out_row.get("latency_ms_black"))
-            + _ms(out_row.get("latency_ms_tokens"))) / 1000.0
+    calls = [_ms(out_row.get(f"latency_ms_{m}")) for m in ("black", "tokens")]
+    calls = [c for c in calls if c > 0]
+    return sum(calls) / len(calls) / 1000.0 if calls else 0.0
 
 
 def row_ok(out_row: dict) -> bool:
