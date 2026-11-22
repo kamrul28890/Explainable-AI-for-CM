@@ -27,6 +27,7 @@ That single command runs everything that exists, unattended:
 | `s4` `s5` `s6` `s8` | Stage 4 · Stage 5 · Stage 6 · Stage 8, one A40 each, in parallel | `base` |
 | `final` | Stages 9 (both bases), 10 · Stage 11 report (text and LaTeX) | all of `s4` `s5` `s6` `s8` |
 | `comp` | Stage 1 `--complement` (sha-verified) · Stage 2 on the 7,457 unsampled compliant images | — |
+| `s2` | tests · Stage 1 sha check · Stage 2 · Stages 3, 7 · report; for a tier that failed Stage 0 | — |
 
 A chain that finishes after `final` (a late `s8` or `comp`) rebuilds the report.
 

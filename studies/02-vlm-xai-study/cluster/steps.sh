@@ -63,6 +63,15 @@ chain_vo() {
     step stage7 $PY scripts/07_efficiency.py --model "$MODEL"               || return $?
     step stage6 $PY scripts/06_stability.py --model "$MODEL" --resume       || return $?
 }
+# A model that failed Stage 0 (e.g. qwen2-2b's NO bias): verdicts only, to document
+# the failure on the full sample. Stage 0 already ran on its own and stays NO-GO.
+chain_s2() {
+    step cpu_and_gpu_tests env XAI_RESULTS_DIR= $PY -m pytest tests --gpu -p no:cacheprovider -q -W ignore::UserWarning || return $?
+    step stage1_verify verify_manifest                                      || return $?
+    step stage2 $PY scripts/02_baseline_inference.py --model "$MODEL" --resume || return $?
+    step stage3 $PY scripts/03_regions.py --model "$MODEL"                  || return $?
+    step stage7 $PY scripts/07_efficiency.py --model "$MODEL"               || return $?
+}
 chain_s4() { step stage4 $PY scripts/04_descriptive_accuracy.py --model "$MODEL" --resume; }
 chain_s5() { step stage5 $PY scripts/05_sparsity.py --model "$MODEL" --resume ${S5_EXTRA:-}; }
 chain_s6() { step stage6 $PY scripts/06_stability.py --model "$MODEL" --resume; }
@@ -116,5 +125,6 @@ after_chain() {
               [[ -e $STATE/final.done ]] && report_now && echo "== report rebuilt with comp" ;;
         final) echo "== BATTERY COMPLETE  $(date -Is)" | tee "$STATE/COMPLETE" ;;
         vo)    echo "== VERDICT-ONLY BATTERY COMPLETE  $(date -Is)" | tee "$STATE/COMPLETE" ;;
+        s2)    report_now && echo "== STAGE 2 ONLY COMPLETE  $(date -Is)" | tee "$STATE/COMPLETE" ;;
     esac
 }
