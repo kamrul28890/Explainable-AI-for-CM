@@ -186,10 +186,17 @@ class ModelSpec:
     # True only for the tiers whose frozen results were read in the original
     # frame; they follow XAI_REGION_FRAME. Every other tier is always mapped.
     legacy_region_frame: bool = False
+    # torch dtype the weights are loaded and computed in; empty means COMPUTE_DTYPE.
+    # Only the fp32 check tier sets it (2026-11-22).
+    dtype: str = ""
 
     @property
     def weights_dir(self) -> str:
         return self.weights or self.name
+
+    @property
+    def compute_dtype(self) -> str:
+        return self.dtype or COMPUTE_DTYPE
 
 
 MODEL_TIERS: dict[str, ModelSpec] = {
@@ -257,6 +264,15 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         family="qwen2_vl",
         box_convention="norm1000",
     ),
+    "qwen7b-fp32": ModelSpec(
+        name="qwen7b-fp32",
+        repo_id="Qwen/Qwen2.5-VL-7B-Instruct",
+        quantization="none",
+        supports_attention=True,
+        notes="precision check only (96 parity rows): the bf16 weights computed in fp32",
+        weights="qwen7b-4bit",
+        dtype="float32",
+    ),
     "llama32v-11b": ModelSpec(
         name="llama32v-11b",
         repo_id="meta-llama/Llama-3.2-11B-Vision-Instruct",
@@ -267,6 +283,12 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         box_convention="none",
     ),
 }
+
+
+def compute_dtype(tier: str) -> str:
+    """The dtype a stage's fingerprint records. A name outside MODEL_TIERS is a test
+    double and gets the study-wide default."""
+    return MODEL_TIERS[tier].compute_dtype if tier in MODEL_TIERS else COMPUTE_DTYPE
 
 
 def resolve_tier(name: str) -> ModelSpec:

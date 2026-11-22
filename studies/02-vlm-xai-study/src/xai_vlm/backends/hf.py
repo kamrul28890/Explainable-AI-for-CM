@@ -23,7 +23,7 @@ from PIL import Image
 from xai_vlm import config as _config
 from xai_vlm.backends.base import Answer, BackendUnavailable
 from xai_vlm.backends.families import ADAPTERS, Adapter
-from xai_vlm.config import (ATTENTION_IMPL, COMPUTE_DTYPE, GENERATION, MODEL_DIR,
+from xai_vlm.config import (ATTENTION_IMPL, GENERATION, MODEL_DIR,
                             ModelSpec, resolve_tier)
 from xai_vlm.frames import parse_in_convention
 from xai_vlm.parsing import Box, parse_response
@@ -91,7 +91,7 @@ class HFVLMBackend:
 
         local = MODEL_DIR / self.spec.weights_dir
         source = str(local) if local.exists() else self.spec.repo_id
-        dtype = getattr(torch, COMPUTE_DTYPE)
+        dtype = getattr(torch, self.spec.compute_dtype)
         quant = None
         if self.spec.quantization == "4bit":
             quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=dtype,

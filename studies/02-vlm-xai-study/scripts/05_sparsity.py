@@ -217,7 +217,7 @@ def build_fingerprint(manifest_path, baseline_path, regions_path, model, seed, *
         "regions_sha256": manifest_sha256(Path(regions_path)),
         "model": model,
         "device": device,
-        "compute_dtype": config.COMPUTE_DTYPE,
+        "compute_dtype": config.compute_dtype(model),
         "attention_impl_for_reading": config.ATTENTION_IMPL_FOR_READING,
         "max_pixels": config.MAX_PIXELS,
         "seed": seed,
