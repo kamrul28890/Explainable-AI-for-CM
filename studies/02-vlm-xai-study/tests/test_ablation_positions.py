@@ -117,3 +117,78 @@ def test_the_base_adapter_context_does_nothing():
     a = Adapter(MODEL_TIERS["llama32v-11b"])
     with a.ablation_context({}, torch.ones(3, dtype=torch.bool)):
         pass
+
+
+# --- Qwen3-VL: deepstack features (D-deepstack, 2026-11-22) --------------------
+
+def test_qwen3vl_registered():
+    spec = MODEL_TIERS["qwen3vl-8b"]
+    assert (spec.family, spec.box_convention, spec.env) == ("qwen3_vl", "norm1000", "B")
+    assert spec.repo_id == "Qwen/Qwen3-VL-8B-Instruct" and spec.quantization == "none"
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["qwen3vl-8b", "Qwen/Qwen3-VL-8B-Instruct",
+                                    "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"]
+               for line in lock.splitlines())
+
+
+class _FakeCache:
+    def __init__(self, n):
+        self.n = n
+
+    def get_seq_length(self):
+        return self.n
+
+
+class _FakeLanguageModel:
+    def __init__(self):
+        self.calls = []
+
+    def forward(self, inputs_embeds=None, past_key_values=None, visual_pos_masks=None,
+                deepstack_visual_embeds=None, **kw):
+        self.calls.append((visual_pos_masks, deepstack_visual_embeds))
+        return "out"
+
+    def __call__(self, *a, **kw):            # nn.Module.__call__ dispatches to self.forward
+        return self.forward(*a, **kw)
+
+
+def _qwen3_adapter():
+    from xai_vlm.backends.families import Qwen3VLAdapter
+    a = Qwen3VLAdapter(MODEL_TIERS["qwen3vl-8b"])
+    lm = _FakeLanguageModel()
+    a.model = SimpleNamespace(model=SimpleNamespace(language_model=lm),
+                              config=SimpleNamespace(image_token_id=7))
+    a._rope_owner = lambda: _FakeRopeOwner()
+    # two deepstack layers, four image tokens (ids at positions 1..4), hidden size 2
+    feats = [torch.arange(8.).view(4, 2), torch.arange(8., 16.).view(4, 2)]
+    a._image_features = lambda inputs: (torch.zeros(4, 2), feats)
+    return a, lm, feats
+
+
+def _qwen3_inputs():
+    ids = torch.tensor([[1, 7, 7, 7, 7, 2, 3, 4]])
+    return {"input_ids": ids, "image_grid_thw": torch.tensor([[1, 4, 4]]),
+            "attention_mask": torch.ones(1, 8, dtype=torch.long)}
+
+
+def test_deepstack_hook_supplies_the_kept_tokens_features_on_prefill_only():
+    a, lm, feats = _qwen3_adapter()
+    keep = torch.tensor([True, True, False, True, True, True, True, True])   # drop image token 2
+    with a.ablation_context(_qwen3_inputs(), keep):
+        lm(inputs_embeds=torch.zeros(1, 7, 2), past_key_values=_FakeCache(0))   # prefill
+        lm(inputs_embeds=torch.zeros(1, 1, 2), past_key_values=_FakeCache(7))   # decode
+    (mask, ds), (mask_dec, ds_dec) = lm.calls
+    assert mask.tolist() == [[False, True, True, True, False, False, False]]
+    assert [d.tolist() for d in ds] == [feats[0][[0, 2, 3]].tolist(), feats[1][[0, 2, 3]].tolist()]
+    assert mask_dec is None and ds_dec is None
+    # The library's own forward is back once the context closes.
+    assert "forward" not in vars(lm)
+
+
+def test_deepstack_hook_with_nothing_removed_supplies_every_feature():
+    a, lm, feats = _qwen3_adapter()
+    with a.ablation_context(_qwen3_inputs(), torch.ones(8, dtype=torch.bool)):
+        lm(inputs_embeds=torch.zeros(1, 8, 2), past_key_values=None)
+    mask, ds = lm.calls[0]
+    assert mask.tolist() == [[False, True, True, True, True, False, False, False]]
+    assert all(torch.equal(d, f) for d, f in zip(ds, feats))

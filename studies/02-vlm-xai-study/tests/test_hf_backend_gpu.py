@@ -89,3 +89,10 @@ def test_legacy_embeds_path_loses_the_clean_reply(backend, photo, monkeypatch):
     monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")
     replies = _embeds_replies(backend, photo)
     assert all(e == c for e, c in replies.values())
+
+
+def test_processed_image_respects_the_shared_pixel_budget(backend, photo):
+    t_, h, w = backend.adapter.build_inputs(backend.adapter.prepare_image(photo),
+                                            backend._prompt("rule_1"))["image_grid_thw"][0].tolist()
+    patch = backend.adapter._patch()
+    assert h * w * patch * patch <= config.MAX_PIXELS

@@ -54,3 +54,4 @@ florence2     microsoft/Florence-2-base-ft                f6c1a25888ffc1d945ee8a
 # The pre-registered SIMILARITY_FLOOR of 0.60 separates them. Note the doc's
 # illustrative 0.88 for that pair is higher than this model actually gives.
 minilm-l6-v2  sentence-transformers/all-MiniLM-L6-v2  1110a243fdf4706b3f48f1d95db1a4f5529b4d41  # verified 2026-08-20
+qwen3vl-8b    Qwen/Qwen3-VL-8B-Instruct                   0c351dd01ed87e9c1b53cbc748cba10e6187ff3b  # downloaded to Scholar 2026-11-22 (dl_roster.log)

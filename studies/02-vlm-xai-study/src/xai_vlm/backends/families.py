@@ -122,9 +122,11 @@ class Qwen25VLAdapter(Adapter):
             attn_implementation=attn_implementation,
         )
         self.model.eval()
+        self.processor = AutoProcessor.from_pretrained(source, **self._processor_kwargs())
+
+    def _processor_kwargs(self) -> dict:
         # min/max pixels pinned here and nowhere else (config.MAX_PIXELS).
-        self.processor = AutoProcessor.from_pretrained(
-            source, min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS)
+        return {"min_pixels": MIN_PIXELS, "max_pixels": MAX_PIXELS}
 
     def build_inputs(self, image, prompt):
         messages = [{"role": "user", "content": [
@@ -247,6 +249,77 @@ class Qwen2VLAdapter(Qwen25VLAdapter):
     model_class = "Qwen2VLForConditionalGeneration"
 
 
+class Qwen3VLAdapter(Qwen25VLAdapter):
+    """Qwen3-VL (environment B): 16 px patches merged 2x2, boxes in 0-1000, and
+    DeepStack -- vision features are also added to the image tokens' hidden states
+    after the first few decoder layers, not only merged into the embeddings."""
+
+    family = "qwen3_vl"
+    model_class = "Qwen3VLForConditionalGeneration"
+
+    def _processor_kwargs(self) -> dict:
+        # The same budget as Qwen2.5-VL's min/max_pixels, in this processor's terms.
+        return {"size": {"shortest_edge": MIN_PIXELS, "longest_edge": MAX_PIXELS}}
+
+    def build_inputs(self, image, prompt):
+        messages = [{"role": "user", "content": [
+            {"type": "image", "image": image},
+            {"type": "text", "text": prompt},
+        ]}]
+        return self.processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=True,
+            return_tensors="pt").to(self.model.device)
+
+    def _patch(self) -> int:
+        return getattr(self.model.config.vision_config, "patch_size", 16)
+
+    def _image_features(self, inputs):
+        """(merged image embeddings, one deepstack tensor per injected layer), each
+        (n_image_tokens, hidden)."""
+        import torch
+        out = self.model.model.get_image_features(inputs["pixel_values"], inputs["image_grid_thw"])
+        return (torch.cat(out.pooler_output, dim=0),
+                [torch.cat(f, dim=0) for f in out.deepstack_features])
+
+    def multimodal_embeds(self, inputs):
+        import torch
+        with torch.inference_mode():
+            embeds = self._embed()(inputs["input_ids"])
+            image_embeds, _ = self._image_features(inputs)
+            mask = (inputs["input_ids"] == self.model.config.image_token_id).unsqueeze(-1).expand_as(embeds)
+            return embeds.masked_scatter(mask, image_embeds.to(embeds.device, embeds.dtype))
+
+    @contextlib.contextmanager
+    def ablation_context(self, inputs, keep):
+        """The rotary positions of Qwen2.5-VL, plus the deepstack features of the kept
+        image tokens: without them the embeds-only run would lose DeepStack for every
+        image token, not just the removed ones. Injected on the prefill call only."""
+        import torch
+        is_image = inputs["input_ids"][0] == self.model.config.image_token_id
+        keep = keep.to(is_image.device)
+        with torch.inference_mode():
+            _, deepstack = self._image_features(inputs)
+        kept_feats = [f[keep[is_image].to(f.device)] for f in deepstack]
+        kept_mask = is_image[keep].unsqueeze(0)
+        lm = self.model.model.language_model
+        original = lm.forward
+
+        def forward(*a, past_key_values=None, visual_pos_masks=None,
+                    deepstack_visual_embeds=None, **kw):
+            if visual_pos_masks is None and (past_key_values is None
+                                             or past_key_values.get_seq_length() == 0):
+                visual_pos_masks, deepstack_visual_embeds = kept_mask, kept_feats
+            return original(*a, past_key_values=past_key_values, visual_pos_masks=visual_pos_masks,
+                            deepstack_visual_embeds=deepstack_visual_embeds, **kw)
+
+        with super().ablation_context(inputs, keep):
+            lm.forward = forward
+            try:
+                yield
+            finally:
+                del lm.forward                   # back to the class's method
+
+
 class MllamaAdapter(Adapter):
     """Llama 3.2 Vision. The image enters through cross-attention layers, not as
     tokens in the sequence, so there is no image-token grid: attention and token
@@ -288,5 +361,6 @@ class MllamaAdapter(Adapter):
 ADAPTERS: dict[str, type[Adapter]] = {
     Qwen25VLAdapter.family: Qwen25VLAdapter,
     Qwen2VLAdapter.family: Qwen2VLAdapter,
+    Qwen3VLAdapter.family: Qwen3VLAdapter,
     MllamaAdapter.family: MllamaAdapter,
 }
