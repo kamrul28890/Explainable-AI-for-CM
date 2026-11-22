@@ -101,3 +101,19 @@ def test_attention_rows_join_stage5_by_image_and_rule():
     assert got == {"a": "explanation_supported", "b": "no_usable_explanation",
                    "c": "not_measured"}
     assert rows[0]["attention_lift"] == "4.0000"
+
+
+def test_sinkfree_basis_writes_its_own_file():
+    assert stage9.output_name("m", "attention-sinkfree") == "completeness_attention-sinkfree_m.csv"
+
+
+def test_sinkfree_evidence_scores_rows_and_leaves_unknown_shapes_unmeasured():
+    regions = [{"image_id": "a", "rule_id": "rule_1", "verdict": "YES", "source": "model"},
+               {"image_id": "b", "rule_id": "rule_1", "verdict": "YES", "source": "model"}]
+    sinkfree = [{"image_id": "a", "rule_id": "rule_1", "mass_inside_region": "0.3",
+                 "region_area_fraction": "0.2", "n_sink_cells": "1", "sink_inside": "False"},
+                {"image_id": "b", "rule_id": "rule_1", "mass_inside_region": "",
+                 "region_area_fraction": "", "n_sink_cells": "", "sink_inside": ""}]
+    rows = stage9.build_attention_rows(regions, stage9.sinkfree_evidence(sinkfree))
+    assert {r["image_id"]: r["completeness"] for r in rows} == {
+        "a": "explanation_supported", "b": "not_measured"}

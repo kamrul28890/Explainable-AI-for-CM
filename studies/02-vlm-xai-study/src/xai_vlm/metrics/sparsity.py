@@ -78,6 +78,49 @@ def mass_inside_region(grid: np.ndarray, region: Box,
     return float(g[rs, cs].sum() / total)
 
 
+# Pre-registered 2026-11-22, before any probe ran: a sink holds more than 10x the
+# mass a cell would get if attention were spread evenly over the grid.
+SINK_FACTOR = 10
+
+
+def find_sinks(grids: list[np.ndarray], factor: float = SINK_FACTOR) -> list[tuple[int, int]]:
+    """Cells whose mean normalised mass over the probe grids exceeds factor x uniform."""
+    mean = np.mean([np.asarray(g, dtype=float) / np.sum(g) for g in grids], axis=0)
+    hot = np.argwhere(mean > factor / mean.size)
+    return [(int(r), int(c)) for r, c in hot]
+
+
+def mass_inside_region_sinkfree(grid: np.ndarray, region: Box, image_size: tuple[int, int],
+                                sinks: list[tuple[int, int]]) -> float:
+    """mass_inside_region with the sink cells removed from the grid first.
+
+    A sink is a cell that holds a large share of attention on content-free images
+    (scripts/22_sink_probe.py), so it says nothing about where the model looked.
+    Secondary analysis only (2026-11-22); the pre-registered score is the one above."""
+    g = np.array(grid, dtype=float)
+    for r, c in sinks:
+        g[r, c] = 0.0
+    return mass_inside_region(g, region, image_size)
+
+
+def region_area_fraction_sinkfree(grid_shape: tuple[int, int], region: Box,
+                                  image_size: tuple[int, int],
+                                  sinks: list[tuple[int, int]]) -> float:
+    """The area null over the image with the sink cells removed: (region area minus
+    its exact overlap with sink cells) / (image area minus the sink cells)."""
+    rows, cols = grid_shape
+    w, h = image_size
+    x0, y0, x1, y1 = region
+    cw, ch = w / cols, h / rows
+    inside = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    for r, c in sinks:
+        ox = max(0.0, min(x1, (c + 1) * cw) - max(x0, c * cw))
+        oy = max(0.0, min(y1, (r + 1) * ch) - max(y0, r * ch))
+        inside -= ox * oy
+    total = float(w) * float(h) - len(sinks) * cw * ch
+    return float(inside / total) if total > 0 else NAN
+
+
 def region_area_fraction(region: Box, image_size: tuple[int, int]) -> float:
     """Fraction of the image the region covers -- the null for mass_inside_region.
 

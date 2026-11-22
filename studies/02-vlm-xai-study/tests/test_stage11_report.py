@@ -402,3 +402,22 @@ def test_positions_preserved_rerun_gets_its_own_section(tmp_path):
 def test_no_positions_section_without_the_rerun(tmp_path):
     res = _descriptive_accuracy_csv(tmp_path)
     assert POS not in _sections(stage11.collect(res, "m", n_boot=200))
+
+
+def test_sink_corrected_attention_gets_secondary_sections(tmp_path):
+    _write(tmp_path / "sparsity_sinkfree_m.csv",
+           [{"image_id": f"i{i}", "rule_id": "rule_3", "mass_inside_region": "0.5",
+             "region_area_fraction": "0.4" if i < 30 else "0.6", "n_sink_cells": "1",
+             "sink_inside": "False"} for i in range(40)]
+           + [{"image_id": "u", "rule_id": "rule_3", "mass_inside_region": "",
+               "region_area_fraction": "", "n_sink_cells": "", "sink_inside": ""}])
+    _write(tmp_path / "completeness_attention-sinkfree_m.csv",
+           [{"image_id": f"i{i}", "completeness": "explanation_supported" if i < 30
+             else "explanation_weak", "attention_lift": "1.25"} for i in range(40)])
+    rows = stage11.collect(tmp_path, "m", n_boot=200)
+    s5 = _by_label(rows, "Stage 5 - sink-corrected (secondary)")
+    assert s5["attention exceeds area null"]["n"] == 40          # the unknown shape is not a miss
+    assert abs(s5["attention exceeds area null"]["point"] - 0.75) < 1e-9
+    assert abs(s5["rule_3"]["point"] - 0.75) < 1e-9
+    s9 = _by_label(rows, "Stage 9 - sink-corrected (secondary)")
+    assert abs(s9["explanation supported"]["point"] - 0.75) < 1e-9

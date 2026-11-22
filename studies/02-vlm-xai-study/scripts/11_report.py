@@ -38,6 +38,38 @@ def _truthy(v) -> bool:
     return str(v).strip().lower() == "true"
 
 
+def _attention_vs_null(scored: list[dict], pooled: str, by_rule: str, n_boot: int) -> list[dict]:
+    """Attention mass against the row's own area null, pooled then per rule."""
+    if not scored:
+        return []
+    beats = lambda r: float(r["mass_inside_region"]) > float(r["region_area_fraction"])  # noqa: E731
+    out = [{"section": pooled, **rate_row("attention exceeds area null",
+                                          [beats(r) for r in scored], n_boot)}]
+    for rule in sorted({r["rule_id"] for r in scored}):
+        out.append({"section": by_rule, **rate_row(
+            rule, [beats(r) for r in scored if r["rule_id"] == rule], n_boot)})
+    return out
+
+
+def _completeness_rows(comp: list[dict], sec: str, n_boot: int) -> list[dict]:
+    out = []
+    if not comp:
+        return out
+    for label, cat in (("explanation supported", "explanation_supported"),
+                       ("explanation weak", "explanation_weak"),
+                       ("no usable explanation", "no_usable_explanation")):
+        out.append({"section": sec, **rate_row(
+            label, [r["completeness"] == cat for r in comp], n_boot)})
+    # Crossing the chance line by a hair counts as `supported`; this shows how
+    # much of that rests on attention well clear of it.
+    named = [r for r in comp if r.get("attention_lift")]
+    if named:
+        out.append({"section": sec, **rate_row(
+            "lift >= 2x (regions only)",
+            [float(r["attention_lift"]) >= 2.0 for r in named], n_boot)})
+    return out
+
+
 def collect(res: Path, model: str, n_boot: int) -> list[dict]:
     """Every reportable rate, in the order the paper presents them."""
     rows: list[dict] = []
@@ -186,38 +218,22 @@ def collect(res: Path, model: str, n_boot: int) -> list[dict]:
                   if r.get("attention_available") == "True"
                   and r.get("mass_inside_region")
                   and r.get("region_area_fraction")]
-        if scored:
-            beats = [float(r["mass_inside_region"]) > float(r["region_area_fraction"])
-                     for r in scored]
-            rows.append({"section": "Stage 5 - sparsity", **rate_row(
-                "attention exceeds area null", beats, n_boot)})
+        rows += _attention_vs_null(scored, "Stage 5 - sparsity",
+                                   "Stage 5 - attention vs area null by rule", n_boot)
 
-            for rule in sorted({r["rule_id"] for r in scored}):
-                sub = [r for r in scored if r["rule_id"] == rule]
-                rows.append({"section": "Stage 5 - attention vs area null by rule",
-                             **rate_row(
-                                 rule,
-                                 [float(r["mass_inside_region"])
-                                  > float(r["region_area_fraction"]) for r in sub],
-                                 n_boot)})
+    # Secondary: the probe's sink cells removed from mass and null (23_sink_corrected).
+    # A blank row (grid shape the probe never saw) is not measured, not a miss.
+    sf = [r for r in _read(res / f"sparsity_sinkfree_{model}.csv")
+          if r.get("mass_inside_region") and r.get("region_area_fraction")]
+    rows += _attention_vs_null(sf, "Stage 5 - sink-corrected (secondary)",
+                               "Stage 5 - sink-corrected (secondary)", n_boot)
 
     # Stage 9 on the ATTENTION basis only. The ablation basis (completeness_{model}.csv)
     # is kept but never collected here: F7, its input has no discriminative power.
-    comp = _read(res / f"completeness_attention_{model}.csv")
-    if comp:
-        sec = "Stage 9 - completeness (attentional, not causal)"
-        for label, cat in (("explanation supported", "explanation_supported"),
-                           ("explanation weak", "explanation_weak"),
-                           ("no usable explanation", "no_usable_explanation")):
-            rows.append({"section": sec, **rate_row(
-                label, [r["completeness"] == cat for r in comp], n_boot)})
-        # Crossing the chance line by a hair counts as `supported`; this shows how
-        # much of that rests on attention well clear of it.
-        named = [r for r in comp if r.get("attention_lift")]
-        if named:
-            rows.append({"section": sec, **rate_row(
-                "lift >= 2x (regions only)",
-                [float(r["attention_lift"]) >= 2.0 for r in named], n_boot)})
+    rows += _completeness_rows(_read(res / f"completeness_attention_{model}.csv"),
+                               "Stage 9 - completeness (attentional, not causal)", n_boot)
+    rows += _completeness_rows(_read(res / f"completeness_attention-sinkfree_{model}.csv"),
+                               "Stage 9 - sink-corrected (secondary)", n_boot)
 
     rb = [r for r in _read(res / f"robustness_{model}.csv") if not r.get("error")]
     if rb:

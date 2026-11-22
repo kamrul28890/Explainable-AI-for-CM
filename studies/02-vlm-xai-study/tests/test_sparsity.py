@@ -61,3 +61,45 @@ def test_mass_inside_equals_area_fraction_for_uniform_attention():
     grid = np.ones((20, 20))
     got = mass_inside_region(grid, (0, 0, 50, 50), (100, 100))
     assert got == pytest.approx(region_area_fraction((0, 0, 50, 50), (100, 100)), abs=0.01)
+
+
+# --- sink-corrected scores (secondary analysis, 2026-11-22) -------------------
+from xai_vlm.metrics.sparsity import (  # noqa: E402
+    mass_inside_region_sinkfree,
+    region_area_fraction_sinkfree,
+)
+
+
+def test_sinkfree_with_no_sinks_equals_original():
+    rng = np.random.default_rng(0)
+    for _ in range(200):
+        rows, cols = rng.integers(4, 30, size=2)
+        g = rng.random((rows, cols))
+        w, h = 1200, 900
+        x0, y0 = rng.uniform(0, w - 1), rng.uniform(0, h - 1)
+        box = (x0, y0, rng.uniform(x0 + 1, w), rng.uniform(y0 + 1, h))
+        assert mass_inside_region_sinkfree(g, box, (w, h), []) == pytest.approx(
+            mass_inside_region(g, box, (w, h)), abs=1e-12)
+        assert region_area_fraction_sinkfree(g.shape, box, (w, h), []) == pytest.approx(
+            region_area_fraction(box, (w, h)), abs=1e-12)
+
+
+def test_sinkfree_removes_mass_and_area():
+    # Sink at (0, 3) holds half the mass; the other 15 cells share the rest. The
+    # region is the left half (8 cells) and does not touch the sink.
+    g = np.full((4, 4), 0.5 / 15)
+    g[0, 3] = 0.5
+    box, size = (0.0, 0.0, 600.0, 900.0), (1200, 900)
+    assert mass_inside_region(g, box, size) == pytest.approx(8 / 30)
+    assert region_area_fraction(box, size) == pytest.approx(0.5)
+    # Without the sink, uniform attention is scored as uniform: mass equals null.
+    assert mass_inside_region_sinkfree(g, box, size, [(0, 3)]) == pytest.approx(8 / 15)
+    assert region_area_fraction_sinkfree(g.shape, box, size, [(0, 3)]) == pytest.approx(8 / 15)
+
+
+def test_a_sink_inside_the_region_leaves_the_region_too():
+    g = np.full((4, 4), 1.0)
+    g[0, 0] = 100.0                                  # sink inside the region
+    box, size = (0.0, 0.0, 600.0, 450.0), (1200, 900)  # top-left quarter: 4 cells
+    assert mass_inside_region_sinkfree(g, box, size, [(0, 0)]) == pytest.approx(3 / 15)
+    assert region_area_fraction_sinkfree(g.shape, box, size, [(0, 0)]) == pytest.approx(3 / 15)

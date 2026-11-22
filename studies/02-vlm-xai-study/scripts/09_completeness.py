@@ -8,6 +8,8 @@ Joins Stage 3 (was an explanation offered?) with evidence that it mattered:
     --basis attention  Stage 5 attention inside the named region beyond its area
                        (the F7 redesign). Writes completeness_attention_{model}.csv.
                        An attentional claim, not a causal one.
+    --basis attention-sinkfree   the same with the probe's sink cells removed
+                       (scripts/23_sink_corrected.py). Secondary analysis only.
 
     python scripts/09_completeness.py --model qwen7b-4bit --basis attention
 """
@@ -37,8 +39,16 @@ ATTENTION_FIELDS = ["image_id", "rule_id", "verdict", "source", "attention_avail
 
 
 def output_name(model: str, basis: str) -> str:
-    """The ablation basis keeps the frozen name; the attention basis never touches it."""
-    return f"completeness_{model}.csv" if basis == "ablation"         else f"completeness_attention_{model}.csv"
+    """The ablation basis keeps the frozen name; the attention bases never touch it."""
+    if basis == "ablation":
+        return f"completeness_{model}.csv"
+    return f"completeness_{basis}_{model}.csv" if basis != "attention"         else f"completeness_attention_{model}.csv"
+
+
+def sinkfree_evidence(rows: list[dict]) -> list[dict]:
+    """Stage 5-shaped rows from sparsity_sinkfree_<model>.csv. Every row there had
+    attention; a blank score (grid shape the probe never saw) stays not_measured."""
+    return [{**r, "attention_available": "True"} for r in rows]
 
 
 def build_attention_rows(regions: list[dict], sparsity: list[dict]) -> list[dict]:
@@ -90,16 +100,19 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", default="qwen7b-4bit")
     ap.add_argument("--n-boot", type=int, default=10_000)
-    ap.add_argument("--basis", choices=("ablation", "attention"), default="ablation")
+    ap.add_argument("--basis", choices=("ablation", "attention", "attention-sinkfree"),
+                    default="ablation")
     args = ap.parse_args()
 
     res = config.RESULTS_DIR
     reg_path = res / f"regions_{args.model}.csv"
-    ev_path = res / (f"descriptive_accuracy_{args.model}.csv" if args.basis == "ablation"
-                     else f"sparsity_{args.model}.csv")
-    for path, stage in ((reg_path, "03_regions"),
-                        (ev_path, "04_descriptive_accuracy" if args.basis == "ablation"
-                         else "05_sparsity")):
+    ev_path, ev_stage = {
+        "ablation": (f"descriptive_accuracy_{args.model}.csv", "04_descriptive_accuracy"),
+        "attention": (f"sparsity_{args.model}.csv", "05_sparsity"),
+        "attention-sinkfree": (f"sparsity_sinkfree_{args.model}.csv", "23_sink_corrected"),
+    }[args.basis]
+    ev_path = res / ev_path
+    for path, stage in ((reg_path, "03_regions"), (ev_path, ev_stage)):
         if not path.exists():
             print(f"missing {path}; run scripts/{stage}.py.", file=sys.stderr)
             return 1
@@ -112,6 +125,8 @@ def main() -> int:
     if args.basis == "ablation":
         rows, fields = build_rows(regions, evidence), RESULT_FIELDS
     else:
+        if args.basis == "attention-sinkfree":
+            evidence = sinkfree_evidence(evidence)
         rows, fields = build_attention_rows(regions, evidence), ATTENTION_FIELDS
     out = res / output_name(args.model, args.basis)
     with out.open("w", newline="", encoding="utf-8") as fh:
