@@ -154,11 +154,14 @@ def collect(res: Path, model: str, n_boot: int) -> list[dict]:
     if da:
         yes = [r for r in da if r["baseline_verdict"] == "YES"]
         no = [r for r in da if r["baseline_verdict"] == "NO"]
+        # A tier with no image-token grid runs black only; its token columns are all
+        # blank and must not be read as "never flipped".
+        methods = ("black", "tokens") if any(r.get("flip_tokens") for r in da) else ("black",)
 
         # One section per table, both methods inside it. Interleaving the
         # sections would make render_latex open a fresh tabular per method and
         # emit four half-tables where the paper needs two.
-        for method in ("black", "tokens"):
+        for method in methods:
             if yes:
                 rows.append({"section": "Stage 4 - descriptive accuracy", **rate_row(
                     f"flip rate ({method})",
@@ -167,7 +170,7 @@ def collect(res: Path, model: str, n_boot: int) -> list[dict]:
         # Per rule, and YES rows only. The controls are rule-labelled too, so
         # pooling them in would fold the artefact floor into the signal that is
         # supposed to be measured against it.
-        for method in ("black", "tokens"):
+        for method in methods:
             for rule in sorted({r["rule_id"] for r in yes}):
                 sub = [r for r in yes if r["rule_id"] == rule]
                 rows.append({"section": f"Stage 4 - flip rate by rule ({method})",
@@ -175,7 +178,7 @@ def collect(res: Path, model: str, n_boot: int) -> list[dict]:
                                  rule, [_truthy(r[f"flip_{method}"]) for r in sub],
                                  n_boot)})
 
-        for method in ("black", "tokens"):
+        for method in methods:
             if no:
                 rows.append({"section": "Stage 4 - artefact floor", **rate_row(
                     f"NO->YES ({method})",
@@ -183,9 +186,10 @@ def collect(res: Path, model: str, n_boot: int) -> list[dict]:
         # The two maskings answer the same question about the same region.
         # Where they disagree, at least one of them is reporting the mask rather
         # than the model, so this belongs beside the floor.
-        rows.append({"section": "Stage 4 - artefact floor", **rate_row(
-            "methods disagree",
-            [_truthy(r["methods_disagree"]) for r in da], n_boot)})
+        if len(methods) > 1:
+            rows.append({"section": "Stage 4 - artefact floor", **rate_row(
+                "methods disagree",
+                [_truthy(r["methods_disagree"]) for r in da], n_boot)})
 
     # The token rows again, from the rerun with the clean run's 2-D positions kept
     # (XAI_ABLATION_POSITIONS=preserved, --out-tag pos). One section, so one table.

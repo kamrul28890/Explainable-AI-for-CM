@@ -319,3 +319,22 @@ def test_qwen2_vl_shares_qwen25s_inputs_and_grid_but_answers_in_0_to_1000():
     b = HFVLMBackend.for_testing("qwen2-2b", model=SimpleNamespace(config=None))
     assert "0 to 1000" in b._prompt("rule_1")
     assert b._parse(_reply("(500, 500, 750, 750)"), IMG, {}).region == pytest.approx(TRUE, abs=0.75)
+
+
+# ------------------------------------------------------------ LLaVA-OneVision
+def test_llava_onevision_is_registered_as_box_only():
+    """Roster 13. AnyRes tiles: no single row-major grid, so attention and token
+    ablation are not applicable (D4); boxes in 0-1 over the image."""
+    s = MODEL_TIERS["llavaov-7b"]
+    assert (s.family, s.box_convention, s.supports_attention, s.env, s.quantization) == \
+        ("llava_onevision", "norm1", False, "A", "none")
+    assert s.repo_id == "llava-hf/llava-onevision-qwen2-7b-ov-hf"
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["llavaov-7b", s.repo_id, "0d50680527681998e456c7b78950205bedd8a068"]
+               for line in lock.splitlines())
+    from xai_vlm.backends.hf import HFVLMBackend
+    b = HFVLMBackend.for_testing("llavaov-7b", model=SimpleNamespace(config=None))
+    assert b.adapter.grid({}) is None and b.adapter.patch_grid(None) == (0, 0)
+    assert b.adapter.prepare_image(Image.new("RGB", (1200, 900))).size[0] * \
+        b.adapter.prepare_image(Image.new("RGB", (1200, 900))).size[1] <= config.MAX_PIXELS
+    assert b._parse(_reply("(0.5, 0.5, 0.75, 0.75)"), IMG, {}).region == pytest.approx(TRUE, abs=0.75)

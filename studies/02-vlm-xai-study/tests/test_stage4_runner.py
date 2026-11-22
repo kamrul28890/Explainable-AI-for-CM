@@ -84,3 +84,29 @@ def test_fingerprint_includes_both_input_hashes(tmp_path):
     fp = stage4.build_fingerprint(m, b, r, "fake", 42, device="fake")
     assert "baseline_sha256" in fp and "regions_sha256" in fp
     assert fp["masking_methods"] == "black,tokens"
+
+
+# --- box-only tiers: no image-token grid, so no token ablation (2026-11-22) ----
+
+def test_a_tier_without_a_token_grid_masks_with_black_only():
+    assert stage4.methods_for("qwen7b-bf16") == ("black", "tokens")
+    assert stage4.methods_for("llavaov-7b") == ("black",)
+
+
+def test_black_only_rows_leave_the_token_columns_blank_and_are_healthy():
+    backend = FakeBackend(script={"rule_1": ["REASON: gone.\nREGION: NONE\nANSWER: NO"]})
+    work = stage4.make_work_fn(backend, _images, methods=("black",))
+    out = work(stage4.maskable_rows(_regions_rows())[0])
+    assert [c[2] for c in backend.calls if c[0] == "answer_masked"] == ["black"]
+    assert out["verdict_black"] == "NO" and out["flip_black"] is True
+    assert out["verdict_tokens"] == "" and out["flip_tokens"] == "" and out["methods_disagree"] == ""
+    assert stage4.row_ok(out, methods=("black",)) is True
+    assert stage4.row_ok(out) is False                  # both methods expected by default
+
+
+def test_the_fingerprint_records_the_methods_run(tmp_path):
+    for name in ("m.csv", "b.csv", "r.csv"):
+        (tmp_path / name).write_text("x\n", encoding="utf-8")
+    args = (tmp_path / "m.csv", tmp_path / "b.csv", tmp_path / "r.csv", "m", 42)
+    assert stage4.build_fingerprint(*args, device="cpu")["masking_methods"] == "black,tokens"
+    assert stage4.build_fingerprint(*args, device="cpu", methods=("black",))["masking_methods"] == "black"

@@ -421,3 +421,15 @@ def test_sink_corrected_attention_gets_secondary_sections(tmp_path):
     assert abs(s5["rule_3"]["point"] - 0.75) < 1e-9
     s9 = _by_label(rows, "Stage 9 - sink-corrected (secondary)")
     assert abs(s9["explanation supported"]["point"] - 0.75) < 1e-9
+
+
+def test_a_black_only_stage4_reports_no_token_rows(tmp_path):
+    rows = [_da_row(f"r{i}", "rule_1", "YES", i < 10, "") for i in range(40)]
+    rows += [_da_row(f"c{i}", "rule_1", "NO", i < 5, "") for i in range(40)]
+    for r in rows:
+        r["verdict_tokens"] = r["methods_disagree"] = ""
+    _write(tmp_path / "descriptive_accuracy_m.csv", rows)
+    labels = {(r["section"], r["label"]) for r in stage11.collect(tmp_path, "m", n_boot=200)}
+    assert ("Stage 4 - descriptive accuracy", "flip rate (black)") in labels
+    assert not [l for l in labels if "tokens" in l[1] or "(tokens)" in l[0]]
+    assert ("Stage 4 - artefact floor", "methods disagree") not in labels

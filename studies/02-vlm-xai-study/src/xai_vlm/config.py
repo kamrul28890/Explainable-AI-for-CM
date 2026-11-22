@@ -283,6 +283,15 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         box_convention="norm1000",
         env="B",
     ),
+    "llavaov-7b": ModelSpec(
+        name="llavaov-7b",
+        repo_id="llava-hf/llava-onevision-qwen2-7b-ov-hf",
+        quantization="none",
+        supports_attention=False,
+        notes="roster 13: standard academic baseline; AnyRes tiles, so box-only (D4)",
+        family="llava_onevision",
+        box_convention="norm1",
+    ),
     "llama32v-11b": ModelSpec(
         name="llama32v-11b",
         repo_id="meta-llama/Llama-3.2-11B-Vision-Instruct",

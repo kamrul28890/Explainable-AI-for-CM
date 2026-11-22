@@ -320,6 +320,46 @@ class Qwen3VLAdapter(Qwen25VLAdapter):
                 del lm.forward                   # back to the class's method
 
 
+class LlavaOnevisionAdapter(Adapter):
+    """LLaVA-OneVision (environment A). AnyRes: a base view plus tiles, joined by
+    newline tokens, so the image tokens form no single row-major grid. Attention
+    and token ablation are not applicable (D4); boxes come in 0-1 over the image.
+    The image gets the shared pixel budget (D3) before the processor tiles it."""
+
+    family = "llava_onevision"
+
+    def load(self, source, *, dtype, quantization_config, attn_implementation):
+        from transformers import AutoProcessor, LlavaOnevisionForConditionalGeneration
+        self.model = LlavaOnevisionForConditionalGeneration.from_pretrained(
+            source,
+            quantization_config=quantization_config,
+            **dtype_kwarg(dtype),
+            device_map="auto",
+            attn_implementation=attn_implementation,
+        )
+        self.model.eval()
+        self.processor = AutoProcessor.from_pretrained(source)
+
+    def build_inputs(self, image, prompt):
+        messages = [{"role": "user", "content": [
+            {"type": "image"},
+            {"type": "text", "text": prompt},
+        ]}]
+        text = self.processor.apply_chat_template(messages, add_generation_prompt=True)
+        inputs = self.processor(images=image, text=text, return_tensors="pt")
+        # The vision tower runs in the model's dtype; BatchFeature.to(dtype) casts
+        # only the floating-point tensors (pixel_values), never the token ids.
+        return inputs.to(self.model.device).to(self.model.dtype)
+
+    def image_token_positions(self, inputs):
+        image_token_id = getattr(self.model.config, "image_token_index", None)
+        ids = inputs["input_ids"][0]
+        return (ids == image_token_id).nonzero(as_tuple=True)[0]
+
+    def patch_grid(self, image):
+        return (0, 0)      # tiles: no single grid over the image
+
+
 class MllamaAdapter(Adapter):
     """Llama 3.2 Vision. The image enters through cross-attention layers, not as
     tokens in the sequence, so there is no image-token grid: attention and token
@@ -363,4 +403,5 @@ ADAPTERS: dict[str, type[Adapter]] = {
     Qwen2VLAdapter.family: Qwen2VLAdapter,
     Qwen3VLAdapter.family: Qwen3VLAdapter,
     MllamaAdapter.family: MllamaAdapter,
+    LlavaOnevisionAdapter.family: LlavaOnevisionAdapter,
 }

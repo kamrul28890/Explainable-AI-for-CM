@@ -133,8 +133,15 @@ def output_paths(results_dir: Path, model: str, tag) -> tuple[Path, Path]:
     return tagged_paths(results_dir, f"descriptive_accuracy_{model}", tag)
 
 
+def methods_for(model: str) -> tuple:
+    """Black and tokens, or black alone for a tier with no image-token grid (tiled
+    or slice encoders, roster D4): token ablation is not applicable there."""
+    spec = config.MODEL_TIERS.get(model)
+    return MASKING_METHODS if spec is None or spec.supports_attention else ("black",)
+
+
 def build_fingerprint(manifest_path, baseline_path, regions_path, model, seed, *,
-                      device: str) -> dict:
+                      device: str, methods: tuple = MASKING_METHODS) -> dict:
     """Everything that, if changed, makes previously written rows incomparable."""
     return {
         "manifest_sha256": manifest_sha256(Path(manifest_path)),
@@ -146,7 +153,7 @@ def build_fingerprint(manifest_path, baseline_path, regions_path, model, seed, *
         "attention_impl": config.ATTENTION_IMPL,
         "max_pixels": config.MAX_PIXELS,
         "generation": config.GENERATION,
-        "masking_methods": ",".join(MASKING_METHODS),
+        "masking_methods": ",".join(methods),
         "seed": seed,
         **config.region_frame_fingerprint(),
         **config.backend_fingerprint(model),
@@ -161,7 +168,7 @@ def _parse_box(text: str):
         return None
 
 
-def make_work_fn(backend, image_source):
+def make_work_fn(backend, image_source, methods: tuple = MASKING_METHODS):
     """One region row -> one result row carrying BOTH maskings.
 
     Both methods run inside a single work_fn call so the runner's
@@ -194,14 +201,15 @@ def make_work_fn(backend, image_source):
         # same function, so passing a pre-snapped box would be redundant.
         out["region_snapped"] = str(snap_to_patch_grid(box, image.size))
 
-        for method in MASKING_METHODS:
+        for method in methods:
             ans = backend.answer_masked(image, row["rule_id"], box, method=method)
             v = ans.verdict or ""
             out[f"verdict_{method}"] = v
             out[f"flip_{method}"] = is_flip(out["baseline_verdict"], v)
             out[f"latency_ms_{method}"] = ans.latency_ms
 
-        out["methods_disagree"] = out["flip_black"] != out["flip_tokens"]
+        if len(methods) > 1:
+            out["methods_disagree"] = out["flip_black"] != out["flip_tokens"]
         return out
 
     return work
@@ -301,25 +309,26 @@ def row_latency_s(out_row: dict) -> float:
     return sum(calls) / len(calls) / 1000.0 if calls else 0.0
 
 
-def row_ok(out_row: dict) -> bool:
-    """Both maskings produced a verdict.
+def row_ok(out_row: dict, methods: tuple = MASKING_METHODS) -> bool:
+    """Every masking this tier runs produced a verdict.
 
     Not `verdict`: that column is inherited from the regions CSV this stage reads
     its input from, so the default guard grades Stage 3's output and passes even
     if every masking call here came back empty.
     """
-    return bool(out_row.get("verdict_black")) and bool(out_row.get("verdict_tokens"))
+    return all(bool(out_row.get(f"verdict_{m}")) for m in methods)
 
 
 def run(*, work_rows, backend, image_source, out_csv, state_json, fingerprint,
-        resume, force_resume, checkpoint_every, rows=None) -> dict:
+        resume, force_resume, checkpoint_every, rows=None,
+        methods: tuple = MASKING_METHODS) -> dict:
     return run_stage(
         rows if rows is not None else work_rows,
-        make_work_fn(backend, image_source),
+        make_work_fn(backend, image_source, methods),
         Path(out_csv), Path(state_json), RESULT_FIELDS, fingerprint,
         resume=resume, force_resume=force_resume,
         checkpoint_every=checkpoint_every, progress_fn=_progress, guards=Guards(),
-        ok_fn=row_ok, latency_fn=row_latency_s,
+        ok_fn=lambda r: row_ok(r, methods), latency_fn=row_latency_s,
     )
 
 
@@ -359,7 +368,8 @@ def main() -> int:
     n_yes = sum(1 for r in work_rows if r["verdict"] == "YES")
     print(f"maskable rows: {len(work_rows)}  "
           f"({n_yes} YES, {len(work_rows) - n_yes} NO controls)")
-    print(f"calls: {len(work_rows) * len(MASKING_METHODS)}")
+    methods = methods_for(args.model)
+    print(f"masking: {', '.join(methods)}  calls: {len(work_rows) * len(methods)}")
 
     out_csv, state_json = output_paths(res, args.model, args.out_tag)
 
@@ -384,9 +394,9 @@ def main() -> int:
         work_rows=work_rows, backend=backend, image_source=image_source,
         out_csv=out_csv, state_json=state_json,
         fingerprint=build_fingerprint(manifest, baseline, regions, args.model, args.seed,
-                                      device=backend_device(backend)),
+                                      device=backend_device(backend), methods=methods),
         resume=args.resume, force_resume=args.force_resume,
-        checkpoint_every=args.checkpoint_every, rows=rows_with_images(),
+        checkpoint_every=args.checkpoint_every, rows=rows_with_images(), methods=methods,
     )
     print(f"\ndone={summary['done']}  skipped={summary['skipped']}  "
           f"errors={summary['errors']}")

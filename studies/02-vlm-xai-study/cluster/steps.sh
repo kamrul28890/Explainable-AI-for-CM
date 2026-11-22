@@ -8,6 +8,13 @@
 #           (Stage 1 --complement, sha-verified), Stage 2 on them, report
 #
 
+# has_grid -- the tier's image tokens form one grid (attention, token ablation).
+# A box-only tier (tiled or slice encoders, roster D4) skips Stage 5 and the
+# Stage 9 bases built on it; Stage 4 then masks with black only.
+has_grid() {
+    PYTHONPATH=src $PY -c "import sys; from xai_vlm import config; sys.exit(0 if config.resolve_tier('$MODEL').supports_attention else 1)"
+}
+
 # step NAME CMD... -- run once. Marker on success; 124 when out of time.
 step() {
     local name=$1; shift
@@ -84,8 +91,10 @@ report_now() {
     $PY scripts/11_report.py --model "$MODEL" --format latex --out "$XAI_RESULTS_DIR/report_$MODEL.tex"
 }
 chain_final() {
-    step stage9  $PY scripts/09_completeness.py --model "$MODEL"            || return $?
-    step stage9_attention $PY scripts/09_completeness.py --model "$MODEL" --basis attention || return $?
+    if has_grid; then
+        step stage9  $PY scripts/09_completeness.py --model "$MODEL"            || return $?
+        step stage9_attention $PY scripts/09_completeness.py --model "$MODEL" --basis attention || return $?
+    fi
     step stage10 $PY scripts/10_explanation_correctness.py --model "$MODEL" || return $?
     step stage11_text  $PY scripts/11_report.py --model "$MODEL" --format text \
         --out "$XAI_RESULTS_DIR/report_$MODEL.txt"                         || return $?
@@ -113,12 +122,13 @@ submit() {
 # the same moment exactly one of them submits `final`.
 after_chain() {
     case $1 in
-        base) for c in s4 s5 s6 s8; do echo "submitted $c: $(submit $c)"; done ;;
+        base) for c in s4 s6 s8 $(has_grid && echo s5); do echo "submitted $c: $(submit $c)"; done ;;
         s4|s5|s6|s8)
             if [[ -e $STATE/final.done ]]; then
                 report_now && echo "== report rebuilt with $1"
-            elif [[ -e $STATE/s4.done && -e $STATE/s5.done && -e $STATE/s6.done \
-                    && -e $STATE/s8.done ]] && mkdir "$STATE/final.lock" 2>/dev/null; then
+            elif [[ -e $STATE/s4.done && -e $STATE/s6.done && -e $STATE/s8.done ]] \
+                    && { [[ -e $STATE/s5.done ]] || ! has_grid; } \
+                    && mkdir "$STATE/final.lock" 2>/dev/null; then
                 echo "submitted final: $(submit final)"
             fi ;;
         comp) echo "== COMPLEMENT COMPLETE  $(date -Is)"
