@@ -26,7 +26,7 @@ from xai_vlm.metrics.descriptive_accuracy import (  # noqa: E402
     flip_rate,
     is_flip,
 )
-from xai_vlm.runner import Guards, backend_device, manifest_sha256, run_stage  # noqa: E402
+from xai_vlm.runner import Guards, backend_device, manifest_sha256, run_stage, tagged_paths  # noqa: E402
 
 RESULT_FIELDS = [
     "image_id", "rule_id", "baseline_verdict", "region", "region_snapped",
@@ -125,6 +125,12 @@ def stratified_sample(rows: list[dict], n_yes: int = SAMPLE_YES,
         out.extend(drawn[:max(target, used)])
 
     return out
+
+
+def output_paths(results_dir: Path, model: str, tag) -> tuple[Path, Path]:
+    """No tag gives the committed names; --out-tag pos writes the positions-preserved
+    rerun beside them (XAI_ABLATION_POSITIONS, recorded in the fingerprint)."""
+    return tagged_paths(results_dir, f"descriptive_accuracy_{model}", tag)
 
 
 def build_fingerprint(manifest_path, baseline_path, regions_path, model, seed, *,
@@ -326,6 +332,8 @@ def main() -> int:
     ap.add_argument("--sample", action="store_true",
                     help="run the pre-registered stratified subsample "
                          f"({SAMPLE_YES} YES + {SAMPLE_NO} controls) instead of all rows")
+    ap.add_argument("--out-tag", default=None,
+                    help="write descriptive_accuracy_<model>_<tag>.csv beside the committed file")
     args = ap.parse_args()
 
     res = config.RESULTS_DIR
@@ -351,8 +359,7 @@ def main() -> int:
           f"({n_yes} YES, {len(work_rows) - n_yes} NO controls)")
     print(f"calls: {len(work_rows) * len(MASKING_METHODS)}")
 
-    out_csv = res / f"descriptive_accuracy_{args.model}.csv"
-    state_json = res / f"descriptive_accuracy_{args.model}.state.json"
+    out_csv, state_json = output_paths(res, args.model, args.out_tag)
 
     from xai_pilot.data import load_construction_site
     from xai_vlm.backends.load import load_backend

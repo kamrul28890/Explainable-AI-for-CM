@@ -113,6 +113,16 @@ if BACKEND not in ("legacy", "hf"):
     raise ValueError(f"XAI_BACKEND must be 'legacy' or 'hf', not {BACKEND!r}")
 
 
+# WHICH POSITIONS A TOKEN-ABLATED REPLY IS GENERATED WITH (found 2026-11-22).
+# "legacy" generates from inputs_embeds alone, so Qwen's rotary index falls back to
+# 1-D text positions for every image token it keeps -- the frozen behaviour.
+# "preserved" pins the clean run's positions, kept columns only. Shared backend only.
+ABLATION_POSITIONS = os.environ.get("XAI_ABLATION_POSITIONS") or "legacy"  # empty means unset
+if ABLATION_POSITIONS not in ("legacy", "preserved"):
+    raise ValueError("XAI_ABLATION_POSITIONS must be 'legacy' or 'preserved', "
+                     f"not {ABLATION_POSITIONS!r}")
+
+
 def uses_legacy_backend(tier: str) -> bool:
     return BACKEND == "legacy" and resolve_tier(tier).legacy_region_frame
 
@@ -131,6 +141,8 @@ def backend_fingerprint(tier: str) -> dict:
     v = transformers_version()
     if v != FROZEN_TRANSFORMERS:
         fp["transformers"] = v
+    if ABLATION_POSITIONS != "legacy":
+        fp["ablation_positions"] = ABLATION_POSITIONS
     return fp
 
 

@@ -72,7 +72,7 @@ chain_s2() {
     step stage3 $PY scripts/03_regions.py --model "$MODEL"                  || return $?
     step stage7 $PY scripts/07_efficiency.py --model "$MODEL"               || return $?
 }
-chain_s4() { step stage4 $PY scripts/04_descriptive_accuracy.py --model "$MODEL" --resume; }
+chain_s4() { step stage4 $PY scripts/04_descriptive_accuracy.py --model "$MODEL" --resume ${S4_EXTRA:-}; }
 chain_s5() { step stage5 $PY scripts/05_sparsity.py --model "$MODEL" --resume ${S5_EXTRA:-}; }
 chain_s6() { step stage6 $PY scripts/06_stability.py --model "$MODEL" --resume; }
 chain_s8() { step stage8 $PY scripts/08_robustness.py --model "$MODEL" --resume; }

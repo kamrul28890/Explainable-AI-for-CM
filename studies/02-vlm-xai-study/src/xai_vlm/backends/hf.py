@@ -12,6 +12,7 @@ ablated replies and attention grids on the GPU.
 """
 from __future__ import annotations
 
+import contextlib
 import time
 from typing import Optional
 
@@ -210,6 +211,26 @@ class HFVLMBackend:
         return aggregate_attention(getattr(out, "attentions", None), prompt_len,
                                    positions, *grid)
 
+    def _generate_from_embeds(self, inputs, keep: torch.Tensor, **kw) -> str:
+        """The reply generated from the kept multimodal embeddings (keep: bool over
+        the sequence). With keep all True and XAI_ABLATION_POSITIONS=preserved this
+        must equal the clean reply byte for byte -- the GPU identity test."""
+        embeds = self.adapter.multimodal_embeds(inputs)
+        if embeds is None:
+            raise BackendUnavailable(f"token ablation not applicable to {self.name}: "
+                                     "no vision-feature merge")
+        keep = keep.to(embeds.device)
+        context = (self.adapter.ablation_context(inputs, keep)
+                   if _config.ABLATION_POSITIONS == "preserved" else contextlib.nullcontext())
+        with torch.inference_mode(), context:
+            out = self.model.generate(inputs_embeds=embeds[:, keep, :],
+                                      attention_mask=inputs["attention_mask"][:, keep],
+                                      **{**GENERATION, **kw})
+        # With inputs_embeds there is no prompt prefix in the output to strip.
+        return self.processor.batch_decode(
+            out, skip_special_tokens=True, clean_up_tokenization_spaces=False
+        )[0].strip()
+
     def _answer_token_ablated(self, image: Image.Image, rule_id: RuleId,
                               region: Box, **kw) -> Answer:
         inputs = self.adapter.build_inputs(self.adapter.prepare_image(image),
@@ -226,23 +247,11 @@ class HFVLMBackend:
             out.intervention = "tokens"
             return out
 
-        embeds = self.adapter.multimodal_embeds(inputs)
-        if embeds is None:
-            raise BackendUnavailable(f"token ablation not applicable to {self.name}: "
-                                     "no vision-feature merge")
-        mask = torch.ones(inputs["input_ids"].shape[1], dtype=torch.bool,
-                          device=embeds.device)
-        mask[drop] = False
+        keep = torch.ones(inputs["input_ids"].shape[1], dtype=torch.bool)
+        keep[drop.cpu()] = False
         t0 = time.perf_counter()
-        with torch.inference_mode():
-            out = self.model.generate(inputs_embeds=embeds[:, mask, :],
-                                      attention_mask=inputs["attention_mask"][:, mask],
-                                      **{**GENERATION, **kw})
+        raw = self._generate_from_embeds(inputs, keep, **kw)
         latency_ms = (time.perf_counter() - t0) * 1000.0
-        # With inputs_embeds there is no prompt prefix in the output to strip.
-        raw = self.processor.batch_decode(
-            out, skip_special_tokens=True, clean_up_tokenization_spaces=False
-        )[0].strip()
         parsed = self._parse(raw, image, inputs)
         return Answer.from_parsed(parsed, raw_text=raw, latency_ms=latency_ms,
                                   intervention="tokens")

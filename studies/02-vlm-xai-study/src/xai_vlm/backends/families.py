@@ -18,6 +18,7 @@ ablation are then reported as not applicable for it, never guessed (roster D4).
 """
 from __future__ import annotations
 
+import contextlib
 from typing import Optional
 
 from PIL import Image
@@ -90,6 +91,12 @@ class Adapter:
     def mask_block(self) -> int:
         """Pixel block a black mask is snapped outward to."""
         return 28
+
+    def ablation_context(self, inputs, keep):
+        """Context for generating from the kept embeddings only (keep: bool over the
+        sequence). Families whose model needs more than the embeddings to see the
+        kept tokens as the clean run saw them override this."""
+        return contextlib.nullcontext()
 
 
 class Qwen25VLAdapter(Adapter):
@@ -180,6 +187,45 @@ class Qwen25VLAdapter(Adapter):
 
     def mask_block(self):
         return self._patch() * self._merge()
+
+    def _rope_owner(self):
+        """The module that caches rope_deltas: model.model in transformers 5.x, the
+        ForConditionalGeneration itself in 4.49."""
+        inner = getattr(self.model, "model", None)
+        return inner if hasattr(inner, "rope_deltas") else self.model
+
+    @contextlib.contextmanager
+    def ablation_context(self, inputs, keep):
+        """Pin the clean run's 3-D rotary positions, kept columns only. Without this the
+        embeds-only prefill gets 1-D text positions (get_rope_index's no-input_ids
+        branch). Decoding continues after the last kept position, which is the last
+        prompt token's clean position, so the generated tokens keep theirs too."""
+        owner = self._rope_owner()
+        extra = {k: inputs[k] for k in ("mm_token_type_ids",) if k in inputs}  # 5.x only
+        full, _ = owner.get_rope_index(inputs["input_ids"], image_grid_thw=inputs["image_grid_thw"],
+                                       attention_mask=inputs["attention_mask"], **extra)
+        pos = full[:, :, keep.to(full.device)]
+        delta = (pos.max() + 1 - pos.shape[-1]).view(1, 1)
+        original_rope, original_3d = owner.get_rope_index, getattr(owner, "compute_3d_position_ids", None)
+
+        def get_rope_index(input_ids=None, *a, **kw):            # 4.49 prefill path
+            return (pos, delta) if input_ids is None else original_rope(input_ids, *a, **kw)
+
+        def compute_3d_position_ids(*a, past_key_values=None, **kw):   # 5.x prefill path
+            if past_key_values is None or past_key_values.get_seq_length() == 0:
+                owner.rope_deltas = delta
+                return pos
+            return original_3d(*a, past_key_values=past_key_values, **kw)
+
+        owner.get_rope_index = get_rope_index
+        if original_3d is not None:
+            owner.compute_3d_position_ids = compute_3d_position_ids
+        try:
+            yield
+        finally:
+            del owner.get_rope_index                             # back to the class's method
+            if original_3d is not None:
+                del owner.compute_3d_position_ids
 
     # transformers 4.49 keeps the vision tower at model.visual; 5.x moves it to
     # model.model.visual. get_input_embeddings() is model.model.embed_tokens in

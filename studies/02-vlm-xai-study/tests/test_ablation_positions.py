@@ -1,0 +1,119 @@
+"""Token ablation and the 2-D image positions (found 2026-11-22).
+
+The token-ablated reply is generated from inputs_embeds alone. Without input_ids
+and image_grid_thw, Qwen2.5-VL's get_rope_index falls back to 1-D text positions
+for every token, so the legacy ablation also strips the spatial position of every
+image token it keeps. XAI_ABLATION_POSITIONS=preserved pins the clean run's
+positions (kept columns only); legacy stays the default so frozen files reproduce.
+"""
+import os
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from xai_vlm import config
+from xai_vlm.config import MODEL_TIERS
+
+torch = pytest.importorskip("torch")
+SRC = Path(__file__).resolve().parents[1] / "src"
+
+
+def _flag_in_a_fresh_process(value):
+    """Read the flag as a fresh interpreter does. Not importlib.reload: reloading
+    config makes a new ModelSpec class and breaks isinstance checks in later tests."""
+    env = {k: v for k, v in os.environ.items() if k != "XAI_ABLATION_POSITIONS"}
+    if value is not None:
+        env["XAI_ABLATION_POSITIONS"] = value
+    return subprocess.run([sys.executable, "-c", "from xai_vlm import config; print(config.ABLATION_POSITIONS)"],
+                          env={**env, "PYTHONPATH": str(SRC)}, capture_output=True, text=True)
+
+
+def test_ablation_positions_flag_defaults_to_legacy():
+    assert _flag_in_a_fresh_process(None).stdout.strip() == "legacy"
+    assert _flag_in_a_fresh_process("").stdout.strip() == "legacy"     # `env X= cmd` clears it
+    assert _flag_in_a_fresh_process("preserved").stdout.strip() == "preserved"
+    bad = _flag_in_a_fresh_process("bogus")
+    assert bad.returncode != 0 and "ValueError" in bad.stderr
+
+
+def test_preserved_positions_are_fingerprinted_and_legacy_adds_nothing(monkeypatch):
+    monkeypatch.setattr(config, "BACKEND", "hf")
+    monkeypatch.setattr(config, "transformers_version", lambda: config.FROZEN_TRANSFORMERS)
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")
+    assert "ablation_positions" not in config.backend_fingerprint("qwen7b-bf16")
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+    assert config.backend_fingerprint("qwen7b-bf16")["ablation_positions"] == "preserved"
+
+
+def test_the_frozen_class_refuses_preserved_positions(monkeypatch):
+    # The fix lives in the shared backend only; a frozen tier must go through it.
+    from xai_vlm.backends.load import backend_class
+    monkeypatch.setattr(config, "BACKEND", "legacy")
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+    with pytest.raises(ValueError, match="XAI_BACKEND=hf"):
+        backend_class("qwen7b-bf16")
+    monkeypatch.setattr(config, "BACKEND", "hf")
+    backend_class("qwen7b-bf16")                         # fine through the shared class
+
+
+class _FakeRopeOwner:
+    """The two library layouts: 4.49 recomputes through get_rope_index at prefill
+    (input_ids is None on the embeds path); 5.x goes through compute_3d_position_ids."""
+
+    def __init__(self):
+        self.rope_deltas = None
+
+    def get_rope_index(self, input_ids=None, image_grid_thw=None, attention_mask=None, **kw):
+        n = (input_ids if input_ids is not None else attention_mask).shape[1]
+        # "full" positions: 3 x 1 x n, image tokens at 1..4 share small 2-D positions.
+        pos = torch.arange(n).view(1, 1, n).repeat(3, 1, 1)
+        if input_ids is not None:
+            pos[1, 0, 1:5] = torch.tensor([0, 0, 1, 1])
+        return pos, (pos.max() + 1 - n).view(1, 1)
+
+
+def _adapter_with(owner):
+    from xai_vlm.backends.families import Qwen25VLAdapter
+    a = Qwen25VLAdapter(MODEL_TIERS["qwen7b-bf16"])
+    a.model = SimpleNamespace(model=SimpleNamespace(), rope_deltas=None)
+    a._rope_owner = lambda: owner
+    return a
+
+
+def test_ablation_context_pins_the_kept_columns_of_the_clean_positions():
+    owner = _FakeRopeOwner()
+    a = _adapter_with(owner)
+    inputs = {"input_ids": torch.zeros(1, 8, dtype=torch.long),
+              "image_grid_thw": torch.tensor([[1, 4, 4]]),
+              "attention_mask": torch.ones(1, 8, dtype=torch.long)}
+    keep = torch.tensor([True, True, False, True, True, True, True, True])
+    full, _ = owner.get_rope_index(inputs["input_ids"], attention_mask=inputs["attention_mask"])
+    with a.ablation_context(inputs, keep):
+        pos, delta = owner.get_rope_index(None, attention_mask=torch.ones(1, 7))
+    assert torch.equal(pos, full[:, :, keep])
+    assert delta.item() == int(full[:, :, keep].max()) + 1 - 7
+    # Outside the context the library's own method is back.
+    pos, _ = owner.get_rope_index(None, attention_mask=torch.ones(1, 7))
+    assert pos.shape[-1] == 7 and torch.equal(pos[1, 0], torch.arange(7))
+
+
+def test_ablation_context_with_nothing_removed_gives_the_clean_positions():
+    owner = _FakeRopeOwner()
+    a = _adapter_with(owner)
+    inputs = {"input_ids": torch.zeros(1, 8, dtype=torch.long),
+              "image_grid_thw": torch.tensor([[1, 4, 4]]),
+              "attention_mask": torch.ones(1, 8, dtype=torch.long)}
+    full, full_delta = owner.get_rope_index(inputs["input_ids"], attention_mask=inputs["attention_mask"])
+    with a.ablation_context(inputs, torch.ones(8, dtype=torch.bool)):
+        pos, delta = owner.get_rope_index(None, attention_mask=torch.ones(1, 8))
+    assert torch.equal(pos, full) and torch.equal(delta, full_delta)
+
+
+def test_the_base_adapter_context_does_nothing():
+    from xai_vlm.backends.families import Adapter
+    a = Adapter(MODEL_TIERS["llama32v-11b"])
+    with a.ablation_context({}, torch.ones(3, dtype=torch.bool)):
+        pass

@@ -383,3 +383,22 @@ def test_survived_but_drifted_is_reported(tmp_path):
                     "Stage 8 - survived, but region moved > 10% of diagonal")
     assert abs(got["desaturate"]["point"] - 12 / 60) < 1e-9
     assert "blur" not in got          # no drift measured under blur in this fixture
+
+
+POS = "Stage 4 - token ablation, positions preserved"
+
+
+def test_positions_preserved_rerun_gets_its_own_section(tmp_path):
+    res = _descriptive_accuracy_csv(tmp_path)
+    (res / "descriptive_accuracy_m.csv").rename(res / "descriptive_accuracy_m_pos.csv")
+    _descriptive_accuracy_csv(tmp_path)          # the committed file, beside it
+    rows = [r for r in stage11.collect(res, "m", n_boot=200) if r["section"] == POS]
+    by_label = {r["label"]: r for r in rows}
+    assert set(by_label) == {"flip rate", "rule_1", "rule_4", "NO->YES (artefact floor)"}
+    assert by_label["rule_1"]["point"] == 4 / 40 and by_label["rule_4"]["point"] == 20 / 40
+    assert by_label["NO->YES (artefact floor)"]["point"] == 20 / 40
+
+
+def test_no_positions_section_without_the_rerun(tmp_path):
+    res = _descriptive_accuracy_csv(tmp_path)
+    assert POS not in _sections(stage11.collect(res, "m", n_boot=200))

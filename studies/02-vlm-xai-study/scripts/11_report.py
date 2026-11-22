@@ -155,6 +155,23 @@ def collect(res: Path, model: str, n_boot: int) -> list[dict]:
             "methods disagree",
             [_truthy(r["methods_disagree"]) for r in da], n_boot)})
 
+    # The token rows again, from the rerun with the clean run's 2-D positions kept
+    # (XAI_ABLATION_POSITIONS=preserved, --out-tag pos). One section, so one table.
+    pos = _read(res / f"descriptive_accuracy_{model}_pos.csv")
+    if pos:
+        section = "Stage 4 - token ablation, positions preserved"
+        yes = [r for r in pos if r["baseline_verdict"] == "YES"]
+        no = [r for r in pos if r["baseline_verdict"] == "NO"]
+        if yes:
+            rows.append({"section": section, **rate_row(
+                "flip rate", [_truthy(r["flip_tokens"]) for r in yes], n_boot)})
+        for rule in sorted({r["rule_id"] for r in yes}):
+            rows.append({"section": section, **rate_row(
+                rule, [_truthy(r["flip_tokens"]) for r in yes if r["rule_id"] == rule], n_boot)})
+        if no:
+            rows.append({"section": section, **rate_row(
+                "NO->YES (artefact floor)", [_truthy(r["flip_tokens"]) for r in no], n_boot)})
+
     sp = _read(res / f"sparsity_{model}.csv")
     if sp:
         # Raw attention mass is not interpretable on its own: a region covering

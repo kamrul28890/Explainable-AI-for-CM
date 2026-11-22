@@ -76,6 +76,19 @@ class CheckpointWriter:
             self._writer = None
 
 
+def tagged_paths(results_dir: Path, stem: str, tag: Optional[str]) -> tuple[Path, Path]:
+    """<stem>.csv and <stem>.state.json, or <stem>_<tag>.* when a tag is given.
+
+    A tag writes beside a committed file instead of resuming into it: resuming
+    would skip every row as already done, and --force-resume would mix rows from
+    two runs in one file every later stage reads."""
+    if tag is not None:
+        if not tag or any(c in tag for c in "/\\") or ".." in tag:
+            raise ValueError(f"--out-tag must be a plain name, got {tag!r}")
+        stem = f"{stem}_{tag}"
+    return results_dir / f"{stem}.csv", results_dir / f"{stem}.state.json"
+
+
 def manifest_sha256(path: Path) -> str:
     """Content hash of the manifest, read in binary so line endings count."""
     h = hashlib.sha256()

@@ -17,7 +17,7 @@ sys.path.insert(0, str(STUDY_ROOT / "src"))
 
 from xai_vlm import config  # noqa: E402
 from xai_vlm.parsing import ParseStats, parse_response  # noqa: E402
-from xai_vlm.runner import Guards, backend_device, manifest_sha256, run_stage  # noqa: E402
+from xai_vlm.runner import Guards, backend_device, manifest_sha256, run_stage, tagged_paths  # noqa: E402
 
 RESULT_FIELDS = [
     "image_id", "rule_id", "stratum", "is_negative_control", "expected",
@@ -47,12 +47,7 @@ def output_paths(results_dir: Path, model: str, tag: str | None) -> tuple[Path, 
     the frozen CSV would skip every row as already done, and with --force-resume
     would append rows from a different machine to a file every later stage reads.
     """
-    stem = f"baseline_{model}"
-    if tag is not None:
-        if not tag or any(c in tag for c in "/\\") or ".." in tag:
-            raise ValueError(f"--out-tag must be a plain name, got {tag!r}")
-        stem = f"{stem}_{tag}"
-    return results_dir / f"{stem}.csv", results_dir / f"{stem}.state.json"
+    return tagged_paths(results_dir, f"baseline_{model}", tag)
 
 
 def build_fingerprint(manifest_path: Path, model: str, seed: int, *, device: str) -> dict:
