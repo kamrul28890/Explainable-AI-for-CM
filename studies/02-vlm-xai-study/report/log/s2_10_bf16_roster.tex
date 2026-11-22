@@ -98,8 +98,22 @@ these tiers (F4).
 
 \textbf{Attention lands in the stated region at every size, with one exception.} The 3B and 7B models beat
 the area null on 97--98\% of rows. The 32B model beats it on 87.8\%, and the whole drop is rule~3 (59.6\%,
-against 92.5\% at 7B). Rules~1, 2 and 4 stay at 99\%. This is the first rule-specific attention failure in
-the study and is not yet explained; a look at the rule~3 grids is the next check.
+against 92.5\% at 7B). Rules~1, 2 and 4 stay at 99\%.
+
+\textbf{The cause is an attention sink, not the rule.} In the 32B grids one cell near the top-right corner
+(row~1, third column from the right, in 2,505 of 3,540 grids; an adjacent cell in most of the rest) is the
+heaviest cell in nearly every image and holds a median 35.7\% of all image attention (p25 32.8\%). Its
+position does not depend on the image or the question, so it carries no information about where the model
+looked. It matters only for rule~3 because rule~3 regions are large (median 26\% of the frame against
+1\% for the other rules): a region that must beat its own area as a null cannot do so when a third of the
+mass sits in a fixed cell outside it. With that one cell zeroed, rule~3 beats the null on 92.8\% of rows
+(7B: 92.5\%) and the pooled rate rises from 87.8 to 97.9\% (7B: 97.6\%). The 3B grids have no such cell
+(heaviest cell 4.6\% median; pooled 97.9 $\to$ 98.4\%). The 7B grids were not saved, so the 7B cannot
+be checked without rerunning Stage~5. \texttt{scripts/diag\_attention\_sink.py} reproduces these numbers
+and asserts that its unmodified scores equal the stored Stage~5 values on every row. Fixed high-mass
+positions of this kind are a known property of large transformers (attention sinks, register tokens).
+The reported Stage~5 and Stage~9 figures are left as computed; whether the metric should exclude sink
+cells is an open decision.
 
 \textbf{Larger models are far more stable.} At temperature 0.7, the five reruns all agree on 10.4\% of rows
 for 3B, 47.0\% for 7B and 72.9\% for 32B, and the majority overturns the greedy verdict on 40.4, 17.4 and
@@ -150,6 +164,9 @@ the form ``larger models explain better'' holds here; ``larger models detect bet
 \item The 32B tier gives the clearest case of a model that is right for the stated reason most of the time
 (47.6\% correct, 80\% attention-supported) while flagging 84\% of compliant images. Explanation quality and
 verdict accuracy have to be reported side by side.
-\item Next: the rule~3 attention grids at 32B, then the remaining roster models in bf16 (adapters and
-Stage~0 sizing per model), then the 8-bit arm.
+\item Attention metrics that compare mass with area are exposed to sinks, and sinks differ by model size
+within one family. Each new model's grids need the sink check before its Stage~5 and Stage~9 figures are
+read.
+\item Next: the remaining roster models in bf16 (adapters and Stage~0 sizing per model), then the 8-bit
+arm.
 \end{itemize}
