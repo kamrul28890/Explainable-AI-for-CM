@@ -309,6 +309,16 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         box_convention="norm1_padsq",
         token_ablation=False,
     ),
+    "internvl35-8b": ModelSpec(
+        name="internvl35-8b",
+        repo_id="OpenGVLab/InternVL3_5-8B-HF",
+        quantization="none",
+        supports_attention=False,
+        notes="roster 8: other lab, InternViT; dynamic tiles, so box-only (D4)",
+        family="internvl",
+        box_convention="norm1000",
+        env="B",
+    ),
     "llama32v-11b": ModelSpec(
         name="llama32v-11b",
         repo_id="meta-llama/Llama-3.2-11B-Vision-Instruct",

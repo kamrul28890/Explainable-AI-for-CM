@@ -356,3 +356,24 @@ def test_teacher_forcing_extends_per_token_type_ids_over_the_reply():
     assert rest["pixel_values"] is inputs["pixel_values"]
     # transformers 4.49 processors return no such ids: nothing changes.
     assert set(teacher_forcing_extras({"input_ids": 1, "attention_mask": 1, "pixel_values": 2}, 8)) == {"pixel_values"}
+
+
+# ------------------------------------------------------------------ InternVL3.5
+def test_internvl_is_registered_as_box_only_in_environment_b():
+    """Roster 8. Dynamic 448 px tiles plus a thumbnail: no single grid (D4)."""
+    s = MODEL_TIERS["internvl35-8b"]
+    assert (s.family, s.box_convention, s.supports_attention, s.env, s.quantization) == \
+        ("internvl", "norm1000", False, "B", "none")
+    assert s.repo_id == "OpenGVLab/InternVL3_5-8B-HF"
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["internvl35-8b", s.repo_id, "741a7d03020411e666c6109218ab71e08151ef86"]
+               for line in lock.splitlines())
+    from xai_vlm.backends.families import HFChatAdapter
+    from xai_vlm.backends.hf import HFVLMBackend
+    b = HFVLMBackend.for_testing("internvl35-8b", model=SimpleNamespace(config=None))
+    assert isinstance(b.adapter, HFChatAdapter)
+    assert b.adapter.model_class == "InternVLForConditionalGeneration"
+    assert b.adapter.grid({}) is None and b.adapter.patch_grid(None) == (0, 0)
+    out = b.adapter.prepare_image(Image.new("RGB", (1200, 900)))
+    assert out.size[0] * out.size[1] <= config.MAX_PIXELS
+    assert b._parse(_reply("(500, 500, 750, 750)"), IMG, {}).region == pytest.approx(TRUE, abs=0.75)

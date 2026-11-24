@@ -320,6 +320,49 @@ class Qwen3VLAdapter(Qwen25VLAdapter):
                 del lm.forward                   # back to the class's method
 
 
+class HFChatAdapter(Adapter):
+    """A model whose transformers 5.x processor takes the image inside the chat
+    message (apply_chat_template with tokenize=True) and tiles or slices it, so the
+    image tokens form no single grid: box-only (D4). Subclasses name the class."""
+
+    model_class = ""
+
+    def load(self, source, *, dtype, quantization_config, attn_implementation):
+        import transformers
+        from transformers import AutoProcessor
+        self.model = getattr(transformers, self.model_class).from_pretrained(
+            source,
+            quantization_config=quantization_config,
+            **dtype_kwarg(dtype),
+            device_map="auto",
+            attn_implementation=attn_implementation,
+        )
+        self.model.eval()
+        self.processor = AutoProcessor.from_pretrained(source)
+
+    def build_inputs(self, image, prompt):
+        messages = [{"role": "user", "content": [{"type": "image", "image": image},
+                                                 {"type": "text", "text": prompt}]}]
+        inputs = self.processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=True,
+            return_tensors="pt")
+        return inputs.to(self.model.device).to(self.model.dtype)   # dtype: floats only
+
+    def image_token_positions(self, inputs):
+        ids = inputs["input_ids"][0]
+        return (ids == self.model.config.image_token_id).nonzero(as_tuple=True)[0]
+
+    def patch_grid(self, image):
+        return (0, 0)      # tiles or slices: no single grid over the image
+
+
+class InternVLAdapter(HFChatAdapter):
+    """InternVL3.5 (environment B): 448 px tiles plus a thumbnail, boxes in 0-1000."""
+
+    family = "internvl"
+    model_class = "InternVLForConditionalGeneration"
+
+
 class LlavaAdapter(Adapter):
     """LLaVA-1.5 (environment A). The photo is padded to a centred square with the
     processor's mean colour (LLaVA-1.5's expand2square, how it was trained), so the
@@ -454,4 +497,5 @@ ADAPTERS: dict[str, type[Adapter]] = {
     MllamaAdapter.family: MllamaAdapter,
     LlavaOnevisionAdapter.family: LlavaOnevisionAdapter,
     LlavaAdapter.family: LlavaAdapter,
+    InternVLAdapter.family: InternVLAdapter,
 }
