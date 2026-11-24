@@ -38,10 +38,13 @@ def capture_prefill(module, fn):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", required=True)
+    ap.add_argument("--rp1", action="store_true",
+                    help="repetition_penalty=1.0 on both paths (tests the logits-processor hypothesis)")
     args = ap.parse_args()
     from xai_pilot.data import load_construction_site
     from xai_vlm.backends.hf import HFVLMBackend
     from xai_vlm.config import GENERATION
+    extra = {"repetition_penalty": 1.0} if args.rp1 else {}
     config.ABLATION_POSITIONS = "preserved"
     b = HFVLMBackend(tier=args.model)
     photo = next(r for r in itertools.islice(load_construction_site(split="test", streaming=True), 200)
@@ -54,11 +57,11 @@ def main() -> int:
 
     def clean():
         with torch.inference_mode():
-            return b.model.generate(**inputs, **GENERATION)
+            return b.model.generate(**inputs, **GENERATION, **extra)
 
     def embeds():
         keep = torch.ones(inputs["input_ids"].shape[1], dtype=torch.bool)
-        return b._generate_from_embeds(inputs, keep)
+        return b._generate_from_embeds(inputs, keep, **extra)
 
     a, out_a = capture_prefill(decoder, clean)
     e, out_e = capture_prefill(decoder, embeds)
