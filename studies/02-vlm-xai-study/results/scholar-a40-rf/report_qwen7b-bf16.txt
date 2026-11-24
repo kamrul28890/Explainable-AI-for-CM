@@ -83,12 +83,27 @@ Stage 5 - attention vs area null by rule
   rule_3                           92.5% [90.8, 94.2] (n=979)
   rule_4                           100.0% [100.0, 100.0] (n=238)
 
+Stage 5 - sink-corrected (secondary)
+------------------------------------
+  attention exceeds area null      99.0% [98.6, 99.3] (n=3086)
+  rule_1                           100.0% [100.0, 100.0] (n=1346)
+  rule_2                           100.0% [100.0, 100.0] (n=523)
+  rule_3                           96.8% [95.7, 97.9] (n=979)
+  rule_4                           100.0% [100.0, 100.0] (n=238)
+
 Stage 9 - completeness (attentional, not causal)
 ------------------------------------------------
   explanation supported            77.6% [76.3, 78.9] (n=3882)
   explanation weak                 1.9% [1.5, 2.3] (n=3882)
   no usable explanation            20.5% [19.2, 21.8] (n=3882)
   lift >= 2x (regions only)        78.7% [77.3, 80.1] (n=3086)
+
+Stage 9 - sink-corrected (secondary)
+------------------------------------
+  explanation supported            78.7% [77.4, 80.0] (n=3882)
+  explanation weak                 0.8% [0.5, 1.1] (n=3882)
+  no usable explanation            20.5% [19.2, 21.8] (n=3882)
+  lift >= 2x (regions only)        79.6% [78.2, 81.0] (n=3086)
 
 Stage 8 - verdict survives the perturbation
 -------------------------------------------
