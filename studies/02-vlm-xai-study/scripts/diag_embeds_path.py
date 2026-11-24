@@ -67,6 +67,13 @@ def main() -> int:
     e, out_e = capture_prefill(decoder, embeds)
     for k in sorted(set(a) | set(e)):
         va, ve = a.get(k), e.get(k)
+        if isinstance(va, (list, tuple)) and isinstance(ve, (list, tuple)) and va and torch.is_tensor(va[0]):
+            for i, (xa, xe) in enumerate(zip(va, ve)):
+                d = (xa.float() - xe.float()).abs().max().item() if xa.shape == xe.shape else float("nan")
+                print(f"{k}[{i}]".ljust(22), f"clean {tuple(xa.shape)}  embeds {tuple(xe.shape)}  max|diff| {d:.3g}")
+            if len(va) != len(ve):
+                print(f"{k:22s} lengths differ: clean {len(va)} embeds {len(ve)}")
+            continue
         if torch.is_tensor(va) and torch.is_tensor(ve):
             same_shape = va.shape == ve.shape
             diff = (va.float() - ve.float()).abs().max().item() if same_shape else float("nan")
@@ -75,6 +82,17 @@ def main() -> int:
         else:
             print(f"{k:22s} clean {type(va).__name__}={va if not hasattr(va, '__len__') else '...'}  "
                   f"embeds {type(ve).__name__}={ve if not hasattr(ve, '__len__') else '...'}")
+    import traceback
+    try:
+        g = b.attention(photo, "rule_1")
+        print("attention grid:", None if g is None else g.shape)
+        if g is None:      # repeat the teacher-forced pass to see what it raises
+            gen = b.model.generate(**inputs, **GENERATION)
+            from xai_vlm.backends.hf import teacher_forcing_extras
+            b.model(input_ids=gen, attention_mask=torch.ones_like(gen), output_attentions=True,
+                    **teacher_forcing_extras(inputs, gen.shape[1]))
+    except Exception:
+        traceback.print_exc(limit=6)
     clean_text = b.processor.batch_decode(out_a[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
     print("clean reply :", clean_text.strip().replace("\n", " | "))
     print("embeds reply:", out_e.replace("\n", " | "))
