@@ -320,6 +320,55 @@ class Qwen3VLAdapter(Qwen25VLAdapter):
                 del lm.forward                   # back to the class's method
 
 
+class LlavaAdapter(Adapter):
+    """LLaVA-1.5 (environment A). The photo is padded to a centred square with the
+    processor's mean colour (LLaVA-1.5's expand2square, how it was trained), so the
+    processor's 336 px resize keeps the whole photo instead of centre-cropping it.
+    576 image tokens = a 24x24 row-major grid over that square (norm1_padsq)."""
+
+    family = "llava"
+
+    def load(self, source, *, dtype, quantization_config, attn_implementation):
+        from transformers import AutoProcessor, LlavaForConditionalGeneration
+        self.model = LlavaForConditionalGeneration.from_pretrained(
+            source,
+            quantization_config=quantization_config,
+            **dtype_kwarg(dtype),
+            device_map="auto",
+            attn_implementation=attn_implementation,
+        )
+        self.model.eval()
+        self.processor = AutoProcessor.from_pretrained(source)
+
+    def prepare_image(self, image):
+        from xai_vlm.frames import pad_square_offset
+        side, dx, dy = pad_square_offset(image.size)
+        fill = tuple(int(v * 255) for v in self.processor.image_processor.image_mean)
+        square = Image.new("RGB", (side, side), fill)
+        square.paste(image, (dx, dy))
+        return square
+
+    def build_inputs(self, image, prompt):
+        messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
+        text = self.processor.apply_chat_template(messages, add_generation_prompt=True)
+        inputs = self.processor(images=image, text=text, return_tensors="pt")
+        return inputs.to(self.model.device).to(self.model.dtype)
+
+    def image_token_positions(self, inputs):
+        ids = inputs["input_ids"][0]
+        return (ids == self.model.config.image_token_index).nonzero(as_tuple=True)[0]
+
+    def _side(self) -> int:
+        vc = self.model.config.vision_config
+        return vc.image_size // vc.patch_size
+
+    def grid(self, inputs):
+        return (self._side(), self._side())
+
+    def patch_grid(self, image):
+        return (self._side(), self._side())
+
+
 class LlavaOnevisionAdapter(Adapter):
     """LLaVA-OneVision (environment A). AnyRes: a base view plus tiles, joined by
     newline tokens, so the image tokens form no single row-major grid. Attention
@@ -404,4 +453,5 @@ ADAPTERS: dict[str, type[Adapter]] = {
     Qwen3VLAdapter.family: Qwen3VLAdapter,
     MllamaAdapter.family: MllamaAdapter,
     LlavaOnevisionAdapter.family: LlavaOnevisionAdapter,
+    LlavaAdapter.family: LlavaAdapter,
 }

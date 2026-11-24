@@ -51,8 +51,28 @@ def region_from_reply(raw: str, image_size: tuple[int, int],
 #   input_px  pixels of the resized image the model was fed (Qwen2.5-VL)
 #   norm1000  0-1000 over the whole image (Qwen2-VL, Qwen3-VL, InternVL, GLM)
 #   norm1     0-1 over the whole image (LLaVA family)
+#   norm1_padsq  0-1 over the image padded to a centred square (LLaVA-1.5, which
+#             was trained on padded squares); its attention grid covers the square
 #   none      verdict-only model: the region is not scored, so it is dropped
-CONVENTIONS = ("input_px", "norm1000", "norm1", "none")
+CONVENTIONS = ("input_px", "norm1000", "norm1", "norm1_padsq", "none")
+
+
+def pad_square_offset(image_size: tuple[int, int]) -> tuple[int, int, int]:
+    """(side, dx, dy): the square LLaVA-1.5's expand2square pads to, and where the
+    photo is pasted in it."""
+    w, h = image_size
+    side = max(w, h)
+    return side, (side - w) // 2, (side - h) // 2
+
+
+def to_grid_frame(convention: str, region: Box, image_size: tuple[int, int]):
+    """(region, size) in the frame the model's image-token grid covers: the padded
+    square for norm1_padsq, the photo itself for every other convention."""
+    if convention != "norm1_padsq":
+        return region, image_size
+    side, dx, dy = pad_square_offset(image_size)
+    x0, y0, x1, y1 = region
+    return (x0 + dx, y0 + dy, x1 + dx, y1 + dy), (side, side)
 
 
 def parse_in_convention(raw: str, convention: str, image_size: tuple[int, int],
@@ -77,6 +97,13 @@ def parse_in_convention(raw: str, convention: str, image_size: tuple[int, int],
     if convention == "norm1000":
         frame = (1000, 1000)
         parsed = parse_response(raw, frame)
+    elif convention == "norm1_padsq":
+        parsed = parse_in_convention(raw, "norm1", (1, 1))      # unit square, clamped
+        if parsed.region is not None:
+            side, dx, dy = pad_square_offset(image_size)
+            x0, y0, x1, y1 = (v * side for v in parsed.region)
+            parsed.region = to_original((x0 - dx, y0 - dy, x1 - dx, y1 - dy), image_size, image_size)
+        return parsed
     else:
         # Not parse_response(raw, (1, 1)): its 0-1 heuristic would mark every
         # reply lenient. Parse unclamped, then clamp to the unit square here.

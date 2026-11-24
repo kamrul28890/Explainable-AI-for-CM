@@ -140,6 +140,7 @@ REGION_LINES = {
     "norm1": ("REGION: (x0, y0, x1, y1) coordinates of the single most relevant area "
               "as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE"),
 }
+REGION_LINES["norm1_padsq"] = REGION_LINES["norm1"]   # the model sees one square image
 assert _PIXEL_REGION_LINE in RESPONSE_FORMAT
 
 

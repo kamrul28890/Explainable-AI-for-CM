@@ -22,6 +22,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from xai_vlm import config  # noqa: E402
+from xai_vlm.frames import to_grid_frame  # noqa: E402
 from xai_vlm.metrics.sparsity import (  # noqa: E402
     _region_slice,
     mass_inside_region,
@@ -33,16 +34,18 @@ FIELDS = ["image_id", "rule_id", "mass_inside_region", "region_area_fraction",
           "n_sink_cells", "sink_inside"]
 
 
-def score_rows(grid_dir: Path, regions: list[dict], sparsity: list[dict], sinks: dict):
-    """(rows, n_unknown_shape). Only rows Stage 5 scored against a region."""
+def score_rows(grid_dir: Path, regions: list[dict], sparsity: list[dict], sinks: dict,
+               convention: str = "input_px"):
+    """(rows, n_unknown_shape). Only rows Stage 5 scored against a region, in the
+    frame the grid covers (frames.to_grid_frame), as Stage 5 scored them."""
     region_of = {(r["image_id"], r["rule_id"]): r for r in regions}
     rows, n_unknown = [], 0
     for sp in sparsity:
         if sp.get("mass_inside_region", "") in ("", "nan", None):
             continue
         reg = region_of[(sp["image_id"], sp["rule_id"])]
-        box = ast.literal_eval(reg["region"])
-        size = (int(reg["image_w"]), int(reg["image_h"]))
+        box, size = to_grid_frame(convention, ast.literal_eval(reg["region"]),
+                                  (int(reg["image_w"]), int(reg["image_h"])))
         g = np.load(grid_dir / f"{sp['image_id']}_{sp['rule_id']}.npy").astype(float)
         stored = float(sp["mass_inside_region"])
         assert abs(mass_inside_region(g, box, size) - stored) < 1e-4, (
@@ -78,7 +81,8 @@ def main() -> int:
     res, m = config.RESULTS_DIR, args.model
     sinks = json.loads((res / f"attention_sinks_{m}.json").read_text(encoding="utf-8"))
     rows, n_unknown = score_rows(res / f"attention_grids_{m}", _read(res / f"regions_{m}.csv"),
-                                 _read(res / f"sparsity_{m}.csv"), sinks)
+                                 _read(res / f"sparsity_{m}.csv"), sinks,
+                                 config.resolve_tier(m).box_convention)
     out = res / f"sparsity_sinkfree_{m}.csv"
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")

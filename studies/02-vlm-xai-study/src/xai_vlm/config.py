@@ -189,6 +189,10 @@ class ModelSpec:
     # True only for the tiers whose frozen results were read in the original
     # frame; they follow XAI_REGION_FRAME. Every other tier is always mapped.
     legacy_region_frame: bool = False
+    # False where the image-token grid exists but removing tokens would shift the
+    # positions of every later token (1-D rotary models such as LLaVA-1.5): Stage 4
+    # then masks with black only (2026-11-24).
+    token_ablation: bool = True
     # torch dtype the weights are loaded and computed in; empty means COMPUTE_DTYPE.
     # Only the fp32 check tier sets it (2026-11-22).
     dtype: str = ""
@@ -294,6 +298,16 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         notes="roster 13: standard academic baseline; AnyRes tiles, so box-only (D4)",
         family="llava_onevision",
         box_convention="norm1",
+    ),
+    "llava15-13b": ModelSpec(
+        name="llava15-13b",
+        repo_id="llava-hf/llava-1.5-13b-hf",
+        quantization="none",
+        supports_attention=True,
+        notes="roster 12: the dataset paper's open baseline; padded square, 24x24 grid",
+        family="llava",
+        box_convention="norm1_padsq",
+        token_ablation=False,
     ),
     "llama32v-11b": ModelSpec(
         name="llama32v-11b",

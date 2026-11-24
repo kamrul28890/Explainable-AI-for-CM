@@ -137,7 +137,9 @@ def methods_for(model: str) -> tuple:
     """Black and tokens, or black alone for a tier with no image-token grid (tiled
     or slice encoders, roster D4): token ablation is not applicable there."""
     spec = config.MODEL_TIERS.get(model)
-    return MASKING_METHODS if spec is None or spec.supports_attention else ("black",)
+    if spec is None or (spec.supports_attention and spec.token_ablation):
+        return MASKING_METHODS
+    return ("black",)
 
 
 def build_fingerprint(manifest_path, baseline_path, regions_path, model, seed, *,

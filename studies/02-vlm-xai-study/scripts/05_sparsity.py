@@ -38,7 +38,7 @@ def _parse_box(text: str):
         return None
 
 
-def make_work_fn(backend, image_source, grid_dir=None):
+def make_work_fn(backend, image_source, grid_dir=None, frame_fn=None):
     """One region row -> one sparsity result row.
 
     With `grid_dir`, each attention grid is also saved as
@@ -90,8 +90,11 @@ def make_work_fn(backend, image_source, grid_dir=None):
             w = int(row.get("image_w") or 0)
             h = int(row.get("image_h") or 0)
             if w and h:
-                out["mass_inside_region"] = round(mass_inside_region(grid, box, (w, h)), 4)
-                out["region_area_fraction"] = round(region_area_fraction(box, (w, h)), 4)
+                # The frame the grid covers (frames.to_grid_frame): the photo, or
+                # LLaVA-1.5's padded square. Identity for every frozen tier.
+                fbox, fsize = frame_fn(box, (w, h)) if frame_fn else (box, (w, h))
+                out["mass_inside_region"] = round(mass_inside_region(grid, fbox, fsize), 4)
+                out["region_area_fraction"] = round(region_area_fraction(fbox, fsize), 4)
         return out
 
     return work
@@ -196,11 +199,20 @@ def row_ok(out_row: dict) -> bool:
     return out_row.get("attention_available") == "True"
 
 
+def grid_frame_fn(model: str):
+    """None (the photo frame, every frozen tier) unless the tier's grid covers a
+    padded square (norm1_padsq, LLaVA-1.5)."""
+    from xai_vlm.frames import to_grid_frame
+    conv = config.resolve_tier(model).box_convention
+    return None if conv != "norm1_padsq" else (lambda box, size: to_grid_frame(conv, box, size))
+
+
 def run(*, work_rows, backend, image_source, out_csv, state_json, fingerprint,
-        resume, force_resume, checkpoint_every, rows=None, grid_dir=None) -> dict:
+        resume, force_resume, checkpoint_every, rows=None, grid_dir=None,
+        frame_fn=None) -> dict:
     return run_stage(
         rows if rows is not None else work_rows,
-        make_work_fn(backend, image_source, grid_dir),
+        make_work_fn(backend, image_source, grid_dir, frame_fn),
         Path(out_csv), Path(state_json), RESULT_FIELDS, fingerprint,
         resume=resume, force_resume=force_resume,
         checkpoint_every=checkpoint_every, progress_fn=_progress,
@@ -284,7 +296,7 @@ def main() -> int:
         out_csv=out_csv, state_json=state_json, fingerprint=fingerprint,
         resume=args.resume, force_resume=args.force_resume,
         checkpoint_every=args.checkpoint_every, rows=rows_with_images(),
-        grid_dir=grid_dir,
+        grid_dir=grid_dir, frame_fn=grid_frame_fn(args.model),
     )
     print(f"\ndone={summary['done']}  skipped={summary['skipped']}  "
           f"errors={summary['errors']}")
