@@ -192,3 +192,54 @@ def test_deepstack_hook_with_nothing_removed_supplies_every_feature():
     mask, ds = lm.calls[0]
     assert mask.tolist() == [[False, True, True, True, True, False, False, False]]
     assert all(torch.equal(d, f) for d, f in zip(ds, feats))
+
+
+# --- the logits processors' context (root cause of the failed identity check) --
+# Qwen2.5-VL ships repetition_penalty=1.05, applied over every token in input_ids.
+# generate(inputs_embeds=...) alone has an empty input_ids, so the penalty never saw
+# the prompt; the clean run's did. With the penalty at 1.0 the two replies were
+# byte-identical (diag job 494487), with it at 1.05 they were not (494486).
+
+class _FakeModel:
+    def __init__(self):
+        self.kw = None
+
+    def generate(self, **kw):
+        self.kw = kw
+        prompt = kw.get("input_ids")
+        new = torch.tensor([[90, 91]])
+        return new if prompt is None else torch.cat([prompt, new], dim=1)
+
+
+class _FakeProcessor:
+    def batch_decode(self, out, **kw):
+        return [" ".join(str(int(t)) for t in out[0])]
+
+
+def _embeds_backend():
+    from xai_vlm.backends.hf import HFVLMBackend
+    b = HFVLMBackend.for_testing("qwen7b-bf16", model=_FakeModel(), processor=_FakeProcessor())
+    b.adapter.multimodal_embeds = lambda inputs: torch.zeros(1, 4, 3)
+    return b
+
+
+_INPUTS = {"input_ids": torch.tensor([[1, 7, 7, 2]]), "attention_mask": torch.ones(1, 4, dtype=torch.long),
+           "image_grid_thw": torch.tensor([[1, 2, 2]])}
+
+
+def test_preserved_generation_sees_the_kept_prompt_ids(monkeypatch):
+    b = _embeds_backend()
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+    monkeypatch.setattr(b.adapter, "ablation_context", lambda inputs, keep: __import__("contextlib").nullcontext())
+    keep = torch.tensor([True, True, False, True])
+    reply = b._generate_from_embeds(_INPUTS, keep)
+    assert b.model.kw["input_ids"].tolist() == [[1, 7, 2]]
+    assert b.model.kw["inputs_embeds"].shape[1] == 3
+    assert reply == "90 91"                       # the prompt is stripped from the output
+
+
+def test_legacy_generation_is_unchanged(monkeypatch):
+    b = _embeds_backend()
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")
+    reply = b._generate_from_embeds(_INPUTS, torch.tensor([True, True, False, True]))
+    assert "input_ids" not in b.model.kw and reply == "90 91"

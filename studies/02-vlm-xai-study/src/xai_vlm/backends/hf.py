@@ -48,6 +48,18 @@ def cells_to_keep(region: Box, image_size: tuple[int, int], rows: int, cols: int
     return keep
 
 
+def teacher_forcing_extras(inputs, total_len: int) -> dict:
+    """The processor outputs other than input_ids/attention_mask, for one forward
+    pass over prompt + reply. Per-token type ids (transformers 5.x mm_token_type_ids)
+    are extended with zeros -- text -- over the reply, as generate() does."""
+    rest = {k: v for k, v in inputs.items() if k not in ("input_ids", "attention_mask")}
+    ids = rest.get("mm_token_type_ids")
+    if ids is not None and ids.shape[1] < total_len:
+        rest["mm_token_type_ids"] = torch.cat(
+            [ids, ids.new_zeros((ids.shape[0], total_len - ids.shape[1]))], dim=1)
+    return rest
+
+
 def aggregate_attention(layers, prompt_len: int, positions, rows: int,
                         cols: int) -> Optional[np.ndarray]:
     """Mean attention from generated tokens to image tokens, as a peak-normalised
@@ -200,7 +212,7 @@ class HFVLMBackend:
             generated = self.model.generate(**inputs, **{**GENERATION, **kw})
         if generated.shape[1] <= prompt_len:
             return None
-        rest = {k: v for k, v in inputs.items() if k not in ("input_ids", "attention_mask")}
+        rest = teacher_forcing_extras(inputs, generated.shape[1])
         try:
             with torch.inference_mode():
                 out = self.model(input_ids=generated,
@@ -220,13 +232,19 @@ class HFVLMBackend:
             raise BackendUnavailable(f"token ablation not applicable to {self.name}: "
                                      "no vision-feature merge")
         keep = keep.to(embeds.device)
-        context = (self.adapter.ablation_context(inputs, keep)
-                   if _config.ABLATION_POSITIONS == "preserved" else contextlib.nullcontext())
+        preserved = _config.ABLATION_POSITIONS == "preserved"
+        context = self.adapter.ablation_context(inputs, keep) if preserved else contextlib.nullcontext()
+        # Under preserved, the kept prompt ids go along too: the logits processors
+        # (Qwen2.5-VL's repetition_penalty=1.05) read them, as they do on the clean run.
+        # Legacy generated from the embeddings alone, so the penalty never saw the prompt.
+        ids = {"input_ids": inputs["input_ids"][:, keep.to(inputs["input_ids"].device)]} if preserved else {}
         with torch.inference_mode(), context:
             out = self.model.generate(inputs_embeds=embeds[:, keep, :],
                                       attention_mask=inputs["attention_mask"][:, keep],
-                                      **{**GENERATION, **kw})
-        # With inputs_embeds there is no prompt prefix in the output to strip.
+                                      **ids, **{**GENERATION, **kw})
+        if preserved:
+            out = out[:, ids["input_ids"].shape[1]:]     # generate() echoes the given ids
+        # With inputs_embeds alone there is no prompt prefix in the output to strip.
         return self.processor.batch_decode(
             out, skip_special_tokens=True, clean_up_tokenization_spaces=False
         )[0].strip()

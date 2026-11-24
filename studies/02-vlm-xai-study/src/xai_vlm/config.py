@@ -116,7 +116,10 @@ if BACKEND not in ("legacy", "hf"):
 # WHICH POSITIONS A TOKEN-ABLATED REPLY IS GENERATED WITH (found 2026-11-22).
 # "legacy" generates from inputs_embeds alone, so Qwen's rotary index falls back to
 # 1-D text positions for every image token it keeps -- the frozen behaviour.
-# "preserved" pins the clean run's positions, kept columns only. Shared backend only.
+# "preserved" pins the clean run's positions, kept columns only, and hands generate()
+# the kept prompt ids so its logits processors (Qwen2.5-VL's repetition_penalty=1.05)
+# see the prompt as on the clean run (found 2026-11-24, diag jobs 494486/494487).
+# Shared backend only.
 ABLATION_POSITIONS = os.environ.get("XAI_ABLATION_POSITIONS") or "legacy"  # empty means unset
 if ABLATION_POSITIONS not in ("legacy", "preserved"):
     raise ValueError("XAI_ABLATION_POSITIONS must be 'legacy' or 'preserved', "

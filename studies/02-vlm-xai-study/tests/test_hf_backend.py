@@ -338,3 +338,21 @@ def test_llava_onevision_is_registered_as_box_only():
     assert b.adapter.prepare_image(Image.new("RGB", (1200, 900))).size[0] * \
         b.adapter.prepare_image(Image.new("RGB", (1200, 900))).size[1] <= config.MAX_PIXELS
     assert b._parse(_reply("(0.5, 0.5, 0.75, 0.75)"), IMG, {}).region == pytest.approx(TRUE, abs=0.75)
+
+
+def test_teacher_forcing_extends_per_token_type_ids_over_the_reply():
+    """transformers 5.x processors return mm_token_type_ids (one per prompt token).
+    The attention read-out runs one forward over prompt + reply, so the ids must
+    cover the reply too -- as zeros (text), the way generate() extends them. Left at
+    prompt length, Qwen3-VL's get_rope_index raised IndexError (job 493492)."""
+    from xai_vlm.backends.hf import teacher_forcing_extras
+    inputs = {"input_ids": torch.zeros(1, 5, dtype=torch.long),
+              "attention_mask": torch.ones(1, 5, dtype=torch.long),
+              "mm_token_type_ids": torch.tensor([[0, 1, 1, 0, 0]]),
+              "pixel_values": torch.ones(2, 3)}
+    rest = teacher_forcing_extras(inputs, total_len=8)
+    assert set(rest) == {"mm_token_type_ids", "pixel_values"}
+    assert rest["mm_token_type_ids"].tolist() == [[0, 1, 1, 0, 0, 0, 0, 0]]
+    assert rest["pixel_values"] is inputs["pixel_values"]
+    # transformers 4.49 processors return no such ids: nothing changes.
+    assert set(teacher_forcing_extras({"input_ids": 1, "attention_mask": 1, "pixel_values": 2}, 8)) == {"pixel_values"}
