@@ -1,0 +1,12 @@
+== chain comp link 1  job 488520  successor 488523  host scholar-j003.rcac.purdue.edu
+== commit 3ed42bd  model qwen7b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- comp_build: start 2026-11-13T03:49:01-05:00  (budget 12900s)
+scanning test + train (metadata only) ...
+  10013 records
+
+REFUSING to overwrite /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/complement_manifest.csv.
+This manifest defines the sample for every later stage. Regenerating it invalidates every result already computed against it -- silently, because the old result files would still parse.
+If that is genuinely what you want, pass --force.
+-- comp_build: rc=2  2026-11-13T03:51:11-05:00
+chain comp failed rc=2 in job 488520

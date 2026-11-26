@@ -1,0 +1,173 @@
+== chain vo link 1  job 488529  successor 488586  host scholar-j003.rcac.purdue.edu
+== commit b5f610a  model llama32v-11b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-11-13T06:53:39-05:00  (budget 12900s)
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 52%]
+........................................................................ [ 69%]
+........................................................................ [ 86%]
+.......................................................                  [100%]
+=============================== warnings summary ===============================
+tests/test_hf_backend_gpu.py: 14 warnings
+  /scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- cpu_and_gpu_tests: rc=0  2026-11-13T06:55:31-05:00
+-- stage0: start 2026-11-13T06:55:31-05:00  (budget 12788s)
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:13<00:52, 13.23s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:22<00:32, 10.74s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:31<00:19,  9.89s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:38<00:09,  9.01s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:41<00:00,  6.60s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:41<00:00,  8.22s/it]
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+  0000161  exp=YES  got=NO  2.6s
+  0000163  exp=YES  got=YES  2.7s
+  0000328  exp=YES  got=YES  3.4s
+  0000072  exp=YES  got=NO  1.7s
+  0000005  exp=YES  got=YES  3.1s
+  0000068  exp=YES  got=YES  3.3s
+  0000039  exp=YES  got=YES  3.6s
+  0000118  exp=YES  got=YES  3.0s
+  0000095  exp=YES  got=YES  3.1s
+  0000233  exp=YES  got=YES  3.5s
+  0000102  exp=YES  got=YES  3.4s
+  0000132  exp=YES  got=YES  4.5s
+  0000229  exp=YES  got=YES  3.5s
+  0000019  exp=YES  got=YES  3.6s
+  0000059  exp=YES  got=YES  3.8s
+  0000135  exp=YES  got=YES  3.2s
+  0000009  exp=YES  got=YES  3.5s
+  0000046  exp=YES  got=YES  3.3s
+  0000007  exp=YES  got=YES  3.5s
+  0000116  exp=YES  got=YES  3.3s
+  0000001  exp=NO  got=NO  1.6s
+  0000002  exp=NO  got=YES  3.4s
+  0000010  exp=NO  got=NO  1.7s
+  0000013  exp=NO  got=YES  3.5s
+  0000014  exp=NO  got=NO  1.7s
+  0000015  exp=NO  got=YES  3.4s
+  0000017  exp=NO  got=NO  1.7s
+  0000018  exp=NO  got=YES  3.3s
+  0000022  exp=NO  got=YES  3.2s
+  0000023  exp=NO  got=YES  3.4s
+
+==================================================================
+small-object detection : 78%  (n=9)
+overall accuracy       : 73%
+  sensitivity          : 90%  (n=20)
+  specificity          : 40%  (n=10)
+  YES share of replies : 80%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 3.3s
+parse rate             : 100%
+peak VRAM              : 22.2 GB
+attention available    : False
+==================================================================
+VERDICT: GO, with small-object sensitivity as a stated limitation.
+NOTE: specificity 40% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: peak VRAM 22.2 GB is close to the limit; lower max_pixels.
+-- stage0: rc=0  2026-11-13T06:57:58-05:00
+-- stage1_verify: start 2026-11-13T06:57:58-05:00  (budget 12641s)
+manifest sha256 af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9
+-- stage1_verify: rc=0  2026-11-13T06:57:58-05:00
+-- stage2: start 2026-11-13T06:57:58-05:00  (budget 12641s)
+manifest: 3882 rows, 2556 distinct images
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.60s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:04,  1.57s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:04<00:03,  1.59s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.59s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.24s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.40s/it]
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+     100 done       0 skipped     0 errors  |  parse 100.0%  median 3.7s
+     200 done       0 skipped     0 errors  |  parse 100.0%  median 3.7s
+     300 done       0 skipped     0 errors  |  parse 100.0%  median 3.7s
+     400 done       0 skipped     0 errors  |  parse 100.0%  median 3.7s
+     500 done       0 skipped     0 errors  |  parse 100.0%  median 3.8s
+     600 done       0 skipped     0 errors  |  parse 99.5%  median 3.7s
+     700 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+     800 done       0 skipped     0 errors  |  parse 99.5%  median 3.7s
+     900 done       0 skipped     0 errors  |  parse 99.6%  median 3.7s
+    1000 done       0 skipped     0 errors  |  parse 99.6%  median 3.7s
+    1100 done       0 skipped     0 errors  |  parse 99.6%  median 3.7s
+    1200 done       0 skipped     0 errors  |  parse 99.6%  median 3.7s
+    1300 done       0 skipped     0 errors  |  parse 99.5%  median 3.7s
+    1400 done       0 skipped     0 errors  |  parse 99.5%  median 3.7s
+    1500 done       0 skipped     0 errors  |  parse 99.5%  median 3.7s
+    1600 done       0 skipped     0 errors  |  parse 99.5%  median 3.7s
+    1700 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    1800 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    1900 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    2000 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    2100 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    2200 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    2300 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    2400 done       0 skipped     0 errors  |  parse 99.3%  median 3.7s
+    2500 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    2600 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    2700 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    2800 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    2900 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    3000 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    3100 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    3200 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+    3300 done       0 skipped     0 errors  |  parse 99.4%  median 3.7s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 311, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 277, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 175, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 304, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 90, in work
+    answer = backend.answer(image, row["rule_id"])
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 160, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3214, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 2141, in forward
+    outputs = self.language_model(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 1945, in forward
+    outputs = self.model(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 1804, in forward
+    layer_outputs = decoder_layer(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 954, in forward
+    hidden_states, attn_weights, past_key_value = self.cross_attn(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 581, in forward
+    key_states = repeat_kv(key_states, self.num_key_value_groups)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 650, in repeat_kv
+    def repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:
+KeyboardInterrupt
+-- stage2: rc=124  2026-11-13T10:28:41-05:00
+== chain vo out of time; successor 488586 resumes

@@ -1,0 +1,123 @@
+== chain base link 1  job 489048  successor 489049  host scholar-j001.rcac.purdue.edu
+== commit d40875b  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-11-14T02:52:37-05:00  (budget 12900s)
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 69%]
+........................................................................ [ 86%]
+........................................................                 [100%]
+=============================== warnings summary ===============================
+tests/test_hf_backend_gpu.py: 14 warnings
+  /scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- cpu_and_gpu_tests: rc=0  2026-11-14T02:56:07-05:00
+-- stage0: start 2026-11-14T02:56:07-05:00  (budget 12690s)
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:09<02:37,  9.26s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:14<01:54,  7.13s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:20<01:35,  6.34s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:26<01:25,  6.14s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:31<01:17,  5.99s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:37<01:10,  5.91s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:43<01:04,  5.90s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:49<00:58,  5.83s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:54<00:52,  5.80s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:00<00:45,  5.72s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:06<00:40,  5.72s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:11<00:34,  5.70s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:17<00:28,  5.77s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:23<00:23,  5.83s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:29<00:17,  5.85s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:35<00:11,  5.88s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:41<00:06,  6.00s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:46<00:00,  5.57s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:46<00:00,  5.91s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  0000161  exp=YES  got=YES  9.0s
+  0000163  exp=YES  got=YES  6.8s
+  0000328  exp=YES  got=YES  6.4s
+  0000072  exp=YES  got=YES  7.1s
+  0000005  exp=YES  got=YES  7.0s
+  0000068  exp=YES  got=YES  6.4s
+  0000039  exp=YES  got=YES  7.5s
+  0000118  exp=YES  got=YES  6.6s
+  0000095  exp=YES  got=YES  7.5s
+  0000233  exp=YES  got=YES  7.0s
+  0000102  exp=YES  got=YES  6.6s
+  0000132  exp=YES  got=YES  6.6s
+  0000229  exp=YES  got=YES  17.5s
+  0000019  exp=YES  got=YES  6.3s
+  0000059  exp=YES  got=YES  7.0s
+  0000135  exp=YES  got=YES  6.3s
+  0000009  exp=YES  got=YES  6.4s
+  0000046  exp=YES  got=YES  7.0s
+  0000007  exp=YES  got=YES  6.2s
+  0000116  exp=YES  got=YES  7.1s
+  0000001  exp=NO  got=NO  4.2s
+  0000002  exp=NO  got=YES  7.1s
+  0000010  exp=NO  got=YES  7.6s
+  0000013  exp=NO  got=YES  8.3s
+  0000014  exp=NO  got=YES  7.1s
+  0000015  exp=NO  got=YES  7.6s
+  0000017  exp=NO  got=YES  7.5s
+  0000018  exp=NO  got=YES  6.6s
+  0000022  exp=NO  got=YES  7.9s
+  0000023  exp=NO  got=YES  7.4s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 70%
+  sensitivity          : 100%  (n=20)
+  specificity          : 10%  (n=10)
+  YES share of replies : 97%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 7.0s
+parse rate             : 100%
+peak VRAM              : 33.2 GB
+Qwen2_5_VLModel is using Qwen2_5_VLSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+attention available    : True
+==================================================================
+VERDICT: GO.
+NOTE: specificity 10% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: at 7.0s/call the full study is ~53h. Rescope: robustness subset -> stability subset -> third model. Never cut Stage 4.
+WARNING: peak VRAM 33.2 GB is close to the limit; lower max_pixels.
+-- stage0: rc=0  2026-11-14T03:01:58-05:00
+-- stage1_verify: start 2026-11-14T03:01:58-05:00  (budget 12339s)
+manifest sha256 af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9
+-- stage1_verify: rc=0  2026-11-14T03:01:58-05:00
+-- stage2: start 2026-11-14T03:01:58-05:00  (budget 12339s)
+manifest: 3882 rows, 2556 distinct images
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:01<00:22,  1.33s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:02<00:20,  1.25s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:03<00:19,  1.31s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:05<00:21,  1.57s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:07<00:18,  1.43s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:08<00:16,  1.38s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:09<00:14,  1.33s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:13<00:20,  2.08s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:16<00:23,  2.60s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [00:18<00:17,  2.19s/it]Loading checkpoint shards:  61%|██████    | 11/18 [00:19<00:13,  1.92s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [00:20<00:10,  1.73s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [00:22<00:07,  1.59s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [00:23<00:05,  1.49s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [00:24<00:04,  1.41s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [00:25<00:02,  1.37s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [00:27<00:01,  1.32s/it]Loading checkpoint shards: 100%|██████████| 18/18 [00:28<00:00,  1.24s/it]Loading checkpoint shards: 100%|██████████| 18/18 [00:28<00:00,  1.56s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     200 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     300 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     400 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     500 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     600 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     700 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     800 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+     900 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1000 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1100 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1200 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1300 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1400 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1500 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+    1600 done       0 skipped     0 errors  |  parse 100.0%  median 7.1s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 311, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 277, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 175, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 304, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 90, in work
+    answer = backend.answer(image, row["rule_id"])
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 160, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3200, in _sample
+    while self._has_unfinished_sequences(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2401, in _has_unfinished_sequences
+    elif this_peer_finished:
+KeyboardInterrupt
+-- stage2: rc=124  2026-11-14T06:27:39-05:00
+== chain base out of time; successor 489049 resumes

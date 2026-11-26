@@ -1,0 +1,27 @@
+== chain s6 link 3  job 490124  successor 490685  host scholar-j002.rcac.purdue.edu
+== commit 4ba671f  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- stage6: start 2026-11-16T05:23:42-05:00  (budget 12900s)
+stability subset: 800 rows (400 YES, 400 NO), seed 42
+calls: 4000 (5 reruns/row, temperature=0.7)
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:09<02:38,  9.30s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:14<01:53,  7.11s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:20<01:35,  6.36s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:26<01:27,  6.25s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:32<01:19,  6.08s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:37<01:11,  5.95s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:43<01:04,  5.84s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:49<00:58,  5.82s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:54<00:52,  5.79s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:00<00:46,  5.76s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:06<00:40,  5.79s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:12<00:34,  5.82s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:18<00:29,  5.90s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:24<00:23,  5.91s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:30<00:17,  5.90s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:36<00:11,  5.91s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:42<00:05,  5.88s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:46<00:00,  5.55s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:46<00:00,  5.94s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done     480 skipped     0 errors  |  median 7.2s
+     200 done     480 skipped     0 errors  |  median 7.2s
+     300 done     480 skipped     0 errors  |  median 7.2s
+
+done=320  skipped=480  errors=0
+peak VRAM: 33.29 GB
+
+==================================================================
+agreement rate  median 100.0%  p25 60.0%  p75 100.0%  (n=800)
+flickering regions : 229/800 (28.6%)
+  present in some reruns and absent in others -- worse than a
+  consistently missing region, because it is unpredictable
+mean centroid drift (normalised)  median 0.055  (n=558)
+errors : 0
+==================================================================
+-- stage6: rc=0  2026-11-16T08:27:23-05:00
+== chain s6 DONE

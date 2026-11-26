@@ -1,0 +1,277 @@
+commit ba34316  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/rf-validate
+NVIDIA A40
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_audit_adjudicate.py ________________
+tests/test_audit_adjudicate.py:13: in <module>
+    _spec.loader.exec_module(adj)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/14_audit_adjudicate.py:25: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_________________ ERROR collecting tests/test_audit_sample.py __________________
+tests/test_audit_sample.py:12: in <module>
+    _spec.loader.exec_module(audit)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/12_audit_sample.py:30: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+__________________ ERROR collecting tests/test_audit_score.py __________________
+tests/test_audit_score.py:15: in <module>
+    _spec.loader.exec_module(score)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/13_audit_score.py:33: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+______________ ERROR collecting tests/test_baseline_inference.py _______________
+tests/test_baseline_inference.py:17: in <module>
+    _spec.loader.exec_module(baseline)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/02_baseline_inference.py:18: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_________________ ERROR collecting tests/test_build_sample.py __________________
+tests/test_build_sample.py:15: in <module>
+    _spec.loader.exec_module(build_sample)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/01_build_sample.py:22: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_________________ ERROR collecting tests/test_completeness.py __________________
+tests/test_completeness.py:83: in <module>
+    _spec.loader.exec_module(stage9)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/09_completeness.py:22: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+____________________ ERROR collecting tests/test_config.py _____________________
+tests/test_config.py:2: in <module>
+    from xai_vlm.config import MAX_PIXELS, MODEL_TIERS, ModelSpec, resolve_tier
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+______________ ERROR collecting tests/test_device_fingerprint.py _______________
+tests/test_device_fingerprint.py:32: in <module>
+    baseline = _load("baseline_inference_dev", "02_baseline_inference.py")
+tests/test_device_fingerprint.py:28: in _load
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/02_baseline_inference.py:18: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+__________________ ERROR collecting tests/test_efficiency.py ___________________
+tests/test_efficiency.py:50: in <module>
+    _spec.loader.exec_module(stage7)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/07_efficiency.py:14: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+____________ ERROR collecting tests/test_explanation_correctness.py ____________
+tests/test_explanation_correctness.py:14: in <module>
+    _spec.loader.exec_module(stage10)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/10_explanation_correctness.py:20: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+____________________ ERROR collecting tests/test_frames.py _____________________
+tests/test_frames.py:11: in <module>
+    from xai_vlm import config, frames  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_________________ ERROR collecting tests/test_qwen_backend.py __________________
+tests/test_qwen_backend.py:8: in <module>
+    from xai_vlm.backends.qwen import QwenBackend
+src/xai_vlm/backends/qwen.py:18: in <module>
+    from xai_vlm import config as _config
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_______________ ERROR collecting tests/test_region_frame_fix.py ________________
+tests/test_region_frame_fix.py:14: in <module>
+    _spec.loader.exec_module(s17)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/17_region_frame_fix.py:29: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_____________ ERROR collecting tests/test_results_dir_and_pins.py ______________
+tests/test_results_dir_and_pins.py:11: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+__________________ ERROR collecting tests/test_rule4_audit.py __________________
+tests/test_rule4_audit.py:18: in <module>
+    s15 = _load("s15", "15_rule4_audit_sample.py")
+tests/test_rule4_audit.py:14: in _load
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/15_rule4_audit_sample.py:32: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+________________ ERROR collecting tests/test_stage11_report.py _________________
+tests/test_stage11_report.py:18: in <module>
+    _spec.loader.exec_module(stage11)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/11_report.py:23: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+________________ ERROR collecting tests/test_stage46_guards.py _________________
+tests/test_stage46_guards.py:25: in <module>
+    stage4 = _load("stage4_g", "04_descriptive_accuracy.py")
+tests/test_stage46_guards.py:21: in _load
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/04_descriptive_accuracy.py:21: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_________________ ERROR collecting tests/test_stage4_runner.py _________________
+tests/test_stage4_runner.py:16: in <module>
+    _spec.loader.exec_module(stage4)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/04_descriptive_accuracy.py:21: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_________________ ERROR collecting tests/test_stage5_guards.py _________________
+tests/test_stage5_guards.py:26: in <module>
+    _spec.loader.exec_module(stage5)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/05_sparsity.py:23: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+________________ ERROR collecting tests/test_stage5_sparsity.py ________________
+tests/test_stage5_sparsity.py:16: in <module>
+    _spec.loader.exec_module(stage5)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/05_sparsity.py:23: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_______________ ERROR collecting tests/test_stage6_stability.py ________________
+tests/test_stage6_stability.py:16: in <module>
+    _spec.loader.exec_module(stage6)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/06_stability.py:24: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+_______________ ERROR collecting tests/test_stage8_robustness.py _______________
+tests/test_stage8_robustness.py:17: in <module>
+    _spec.loader.exec_module(stage8)
+<frozen importlib._bootstrap_external>:883: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+scripts/08_robustness.py:33: in <module>
+    from xai_vlm import config  # noqa: E402
+src/xai_vlm/config.py:98: in <module>
+    raise ValueError(f"XAI_REGION_FRAME must be 'legacy' or 'rescaled', not {REGION_FRAME!r}")
+E   ValueError: XAI_REGION_FRAME must be 'legacy' or 'rescaled', not ''
+=========================== short test summary info ============================
+ERROR tests/test_audit_adjudicate.py - ValueError: XAI_REGION_FRAME must be '...
+ERROR tests/test_audit_sample.py - ValueError: XAI_REGION_FRAME must be 'lega...
+ERROR tests/test_audit_score.py - ValueError: XAI_REGION_FRAME must be 'legac...
+ERROR tests/test_baseline_inference.py - ValueError: XAI_REGION_FRAME must be...
+ERROR tests/test_build_sample.py - ValueError: XAI_REGION_FRAME must be 'lega...
+ERROR tests/test_completeness.py - ValueError: XAI_REGION_FRAME must be 'lega...
+ERROR tests/test_config.py - ValueError: XAI_REGION_FRAME must be 'legacy' or...
+ERROR tests/test_device_fingerprint.py - ValueError: XAI_REGION_FRAME must be...
+ERROR tests/test_efficiency.py - ValueError: XAI_REGION_FRAME must be 'legacy...
+ERROR tests/test_explanation_correctness.py - ValueError: XAI_REGION_FRAME mu...
+ERROR tests/test_frames.py - ValueError: XAI_REGION_FRAME must be 'legacy' or...
+ERROR tests/test_qwen_backend.py - ValueError: XAI_REGION_FRAME must be 'lega...
+ERROR tests/test_region_frame_fix.py - ValueError: XAI_REGION_FRAME must be '...
+ERROR tests/test_results_dir_and_pins.py - ValueError: XAI_REGION_FRAME must ...
+ERROR tests/test_rule4_audit.py - ValueError: XAI_REGION_FRAME must be 'legac...
+ERROR tests/test_stage11_report.py - ValueError: XAI_REGION_FRAME must be 'le...
+ERROR tests/test_stage46_guards.py - ValueError: XAI_REGION_FRAME must be 'le...
+ERROR tests/test_stage4_runner.py - ValueError: XAI_REGION_FRAME must be 'leg...
+ERROR tests/test_stage5_guards.py - ValueError: XAI_REGION_FRAME must be 'leg...
+ERROR tests/test_stage5_sparsity.py - ValueError: XAI_REGION_FRAME must be 'l...
+ERROR tests/test_stage6_stability.py - ValueError: XAI_REGION_FRAME must be '...
+ERROR tests/test_stage8_robustness.py - ValueError: XAI_REGION_FRAME must be ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 22 errors during collection !!!!!!!!!!!!!!!!!!!
+GPU tests failed
