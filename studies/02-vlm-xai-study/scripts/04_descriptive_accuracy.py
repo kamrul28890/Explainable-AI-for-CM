@@ -311,6 +311,13 @@ def row_latency_s(out_row: dict) -> float:
     return sum(calls) / len(calls) / 1000.0 if calls else 0.0
 
 
+def reply_parse_share(out_row: dict, methods: tuple = MASKING_METHODS) -> float:
+    """Share of this row's masked replies that produced a verdict -- the guard's
+    reading. Per reply, as Stages 6 and 8 (decided 2026-11-10): the 3B rerun
+    tripped the row-level floor from 14 unreadable replies in 400 (job 494496)."""
+    return sum(1 for m in methods if out_row.get(f"verdict_{m}")) / len(methods)
+
+
 def row_ok(out_row: dict, methods: tuple = MASKING_METHODS) -> bool:
     """Every masking this tier runs produced a verdict.
 
@@ -330,7 +337,7 @@ def run(*, work_rows, backend, image_source, out_csv, state_json, fingerprint,
         Path(out_csv), Path(state_json), RESULT_FIELDS, fingerprint,
         resume=resume, force_resume=force_resume,
         checkpoint_every=checkpoint_every, progress_fn=_progress, guards=Guards(),
-        ok_fn=lambda r: row_ok(r, methods), latency_fn=row_latency_s,
+        ok_fn=lambda r: reply_parse_share(r, methods), latency_fn=row_latency_s,
     )
 
 

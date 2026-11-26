@@ -54,10 +54,15 @@ def test_probe_keys_sinks_by_grid_shape():
     assert out["max_ratio"]["6x6"] > 10
 
 
-def test_two_sizes_with_one_grid_shape_are_probed_together():
+def test_one_size_per_grid_shape_is_probed():
+    """A sink is a grid position, so one size per grid shape suffices; the 32B ran
+    out of 4 h probing all 135 sizes (2,160 reads, job 494493). The shape comes from
+    the processor alone (patch_grid), before any attention is read."""
     fake = FakeBackend(patch_grid_size=(6, 6))
     out = probe_script.probe(fake, [(120, 90), (121, 90)], factor=10)
-    assert list(out["shapes"]) == ["6x6"] and out["n_grids"]["6x6"] == 32
+    assert list(out["shapes"]) == ["6x6"] and out["n_grids"]["6x6"] == 16
+    assert out["sizes"] == {"6x6": [120, 90]}
+    assert sum(1 for c in fake.calls if c[0] == "attention") == 16
 
 
 _spec23 = importlib.util.spec_from_file_location(

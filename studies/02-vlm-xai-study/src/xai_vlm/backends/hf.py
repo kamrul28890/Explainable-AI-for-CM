@@ -48,6 +48,23 @@ def cells_to_keep(region: Box, image_size: tuple[int, int], rows: int, cols: int
     return keep
 
 
+@contextlib.contextmanager
+def reading_attention(model):
+    """The eager kernel for the one teacher-forced pass that reads attention.
+    transformers 4.49 falls back to it on its own (the frozen grids were read so);
+    5.x sdpa returns no weights instead (job 494500), so switch and switch back."""
+    major = int((_config.transformers_version() or "4").split(".")[0])
+    if major < 5 or not hasattr(model, "set_attn_implementation"):
+        yield
+        return
+    before = model.config._attn_implementation
+    model.set_attn_implementation(_config.ATTENTION_IMPL_FOR_READING)
+    try:
+        yield
+    finally:
+        model.set_attn_implementation(before)
+
+
 def teacher_forcing_extras(inputs, total_len: int) -> dict:
     """The processor outputs other than input_ids/attention_mask, for one forward
     pass over prompt + reply. Per-token type ids (transformers 5.x mm_token_type_ids)
@@ -214,7 +231,7 @@ class HFVLMBackend:
             return None
         rest = teacher_forcing_extras(inputs, generated.shape[1])
         try:
-            with torch.inference_mode():
+            with torch.inference_mode(), reading_attention(self.model):
                 out = self.model(input_ids=generated,
                                  attention_mask=torch.ones_like(generated),
                                  output_attentions=True, **rest)

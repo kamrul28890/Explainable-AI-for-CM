@@ -243,3 +243,26 @@ def test_legacy_generation_is_unchanged(monkeypatch):
     monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")
     reply = b._generate_from_embeds(_INPUTS, torch.tensor([True, True, False, True]))
     assert "input_ids" not in b.model.kw and reply == "90 91"
+
+
+def test_qwen3vl_pins_the_up_front_generation_positions_too():
+    """transformers 5.20 computes Qwen3-VL's 4-row position ids once, in
+    _prepare_position_ids_for_generation; without mm_token_type_ids/image_grid_thw
+    (the embeds path) it falls back to text positions and rope_deltas 0 (diag
+    494500: max|diff| 474). The context returns [text row; 3-D rows], kept columns."""
+    a, lm, feats = _qwen3_adapter()
+    owner = _FakeRopeOwner()
+    a._rope_owner = lambda: owner
+    class _Gen(SimpleNamespace):                     # a class method, as on the real model
+        def _prepare_position_ids_for_generation(self, t, kw):
+            return "library"
+    a.model = _Gen(**vars(a.model))
+    keep = torch.tensor([True, True, False, True, True, True, True, True])
+    full, _ = owner.get_rope_index(_qwen3_inputs()["input_ids"], attention_mask=_qwen3_inputs()["attention_mask"])
+    with a.ablation_context(_qwen3_inputs(), keep):
+        pos = a.model._prepare_position_ids_for_generation(None, {})
+    assert pos.shape == (4, 1, 7)
+    assert pos[0, 0].tolist() == [0, 1, 3, 4, 5, 6, 7]          # clean text positions, kept
+    assert torch.equal(pos[1:], full[:, :, keep])
+    assert owner.rope_deltas.item() == int(full[:, :, keep].max()) + 1 - 7
+    assert a.model._prepare_position_ids_for_generation(None, {}) == "library"

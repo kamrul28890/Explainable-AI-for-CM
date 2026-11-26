@@ -377,3 +377,32 @@ def test_internvl_is_registered_as_box_only_in_environment_b():
     out = b.adapter.prepare_image(Image.new("RGB", (1200, 900)))
     assert out.size[0] * out.size[1] <= config.MAX_PIXELS
     assert b._parse(_reply("(500, 500, 750, 750)"), IMG, {}).region == pytest.approx(TRUE, abs=0.75)
+
+
+class _AttnModel:
+    def __init__(self):
+        self.calls, self.config = [], SimpleNamespace(_attn_implementation="sdpa")
+
+    def set_attn_implementation(self, impl):
+        self.calls.append(impl)
+        self.config._attn_implementation = impl
+
+
+def test_attention_is_read_under_eager_in_transformers_5(monkeypatch):
+    """5.x sdpa returns no attention weights (it no longer falls back, job 494500)."""
+    from xai_vlm.backends.hf import reading_attention
+    m = _AttnModel()
+    monkeypatch.setattr(config, "transformers_version", lambda: "5.20.2")
+    with reading_attention(m):
+        assert m.config._attn_implementation == "eager"
+    assert m.calls == ["eager", "sdpa"]
+
+
+def test_attention_reading_leaves_transformers_4_alone(monkeypatch):
+    """4.49 falls back to the manual kernel itself; the frozen grids were read so."""
+    from xai_vlm.backends.hf import reading_attention
+    m = _AttnModel()
+    monkeypatch.setattr(config, "transformers_version", lambda: "4.49.0")
+    with reading_attention(m):
+        pass
+    assert m.calls == []

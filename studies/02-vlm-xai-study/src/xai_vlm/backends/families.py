@@ -196,6 +196,16 @@ class Qwen25VLAdapter(Adapter):
         inner = getattr(self.model, "model", None)
         return inner if hasattr(inner, "rope_deltas") else self.model
 
+    def _kept_rope(self, inputs, keep):
+        """The clean run's 3-D rotary positions, kept columns only, and the rope
+        delta that makes decoding continue after the last kept position."""
+        extra = {k: inputs[k] for k in ("mm_token_type_ids",) if k in inputs}  # 5.x only
+        full, _ = self._rope_owner().get_rope_index(
+            inputs["input_ids"], image_grid_thw=inputs["image_grid_thw"],
+            attention_mask=inputs["attention_mask"], **extra)
+        pos = full[:, :, keep.to(full.device)]
+        return pos, (pos.max() + 1 - pos.shape[-1]).view(1, 1)
+
     @contextlib.contextmanager
     def ablation_context(self, inputs, keep):
         """Pin the clean run's 3-D rotary positions, kept columns only. Without this the
@@ -203,11 +213,7 @@ class Qwen25VLAdapter(Adapter):
         branch). Decoding continues after the last kept position, which is the last
         prompt token's clean position, so the generated tokens keep theirs too."""
         owner = self._rope_owner()
-        extra = {k: inputs[k] for k in ("mm_token_type_ids",) if k in inputs}  # 5.x only
-        full, _ = owner.get_rope_index(inputs["input_ids"], image_grid_thw=inputs["image_grid_thw"],
-                                       attention_mask=inputs["attention_mask"], **extra)
-        pos = full[:, :, keep.to(full.device)]
-        delta = (pos.max() + 1 - pos.shape[-1]).view(1, 1)
+        pos, delta = self._kept_rope(inputs, keep)
         original_rope, original_3d = owner.get_rope_index, getattr(owner, "compute_3d_position_ids", None)
 
         def get_rope_index(input_ids=None, *a, **kw):            # 4.49 prefill path
@@ -312,12 +318,25 @@ class Qwen3VLAdapter(Qwen25VLAdapter):
             return original(*a, past_key_values=past_key_values, visual_pos_masks=visual_pos_masks,
                             deepstack_visual_embeds=deepstack_visual_embeds, **kw)
 
+        # transformers 5.20 also builds the 4-row ids ([text; t, h, w]) once, before
+        # the first forward, in _prepare_position_ids_for_generation -- from text
+        # positions alone when there is no image_grid_thw (diag 494500).
+        pos, delta = self._kept_rope(inputs, keep)
+        text = torch.arange(keep.shape[0], device=pos.device)[keep.to(pos.device)].view(1, 1, -1)
+        owner = self._rope_owner()
+
+        def prepare_positions(inputs_tensor, model_kwargs):
+            owner.rope_deltas = delta
+            return torch.cat([text, pos], dim=0)
+
         with super().ablation_context(inputs, keep):
             lm.forward = forward
+            self.model._prepare_position_ids_for_generation = prepare_positions
             try:
                 yield
             finally:
-                del lm.forward                   # back to the class's method
+                del lm.forward                   # back to the class's methods
+                del self.model._prepare_position_ids_for_generation
 
 
 class HFChatAdapter(Adapter):

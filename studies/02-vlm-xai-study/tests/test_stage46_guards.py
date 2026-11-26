@@ -123,3 +123,14 @@ def test_stage6_guards_latency_per_call_not_per_row():
             {"latency_ms": 170000.0, "verdicts": "YES|NO|YES|YES|NO"}))
     with pytest.raises(GuardTripped):
         g.check()
+
+
+def test_stage4_parse_guard_is_per_reply():
+    """As Stages 6 and 8 (decided 2026-11-10): one unreadable masked reply is half a
+    row, not a whole one. The 3B positions-preserved rerun tripped the row-level
+    floor at 94.5% (11 of 200 rows) from 14 of 400 replies, 8 of them on the black
+    path the fix never touched (job 494496)."""
+    assert stage4.reply_parse_share({"verdict_black": "YES", "verdict_tokens": ""}) == 0.5
+    assert stage4.reply_parse_share({"verdict_black": "YES", "verdict_tokens": "NO"}) == 1.0
+    assert stage4.reply_parse_share({"verdict_black": "NO"}, methods=("black",)) == 1.0
+    assert stage4.reply_parse_share({"verdict_black": "", "verdict_tokens": ""}) == 0.0

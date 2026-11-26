@@ -36,9 +36,13 @@ def probe_images(size: tuple[int, int]) -> list[tuple[str, Image.Image]]:
 
 
 def probe(backend, sizes, factor: float = SINK_FACTOR) -> dict:
-    # Grouped by grid shape, not image size: two sizes can give one shape.
-    by_shape: dict[str, list[np.ndarray]] = {}
+    # One size per grid shape: a sink is a grid position, and the shape is read
+    # from the processor alone. All 135 sizes cost the 32B more than 4 h (job 494493).
+    first: dict[str, tuple[int, int]] = {}
     for size in sorted(set(sizes)):
+        first.setdefault("x".join(map(str, backend.patch_grid(Image.new("RGB", size)))), size)
+    by_shape: dict[str, list[np.ndarray]] = {}
+    for size in first.values():
         for _, img in probe_images(size):
             for rule_id in rules.RULE_IDS:
                 g = backend.attention(img, rule_id)
@@ -51,7 +55,8 @@ def probe(backend, sizes, factor: float = SINK_FACTOR) -> dict:
         shapes[key] = [list(c) for c in find_sinks(grids, factor)]
         max_ratio[key] = round(float(mean.max() * mean.size), 2)
     return {"factor": factor, "probes": list(PROBES), "shapes": shapes, "max_ratio": max_ratio,
-            "n_grids": {k: len(v) for k, v in by_shape.items()}}
+            "n_grids": {k: len(v) for k, v in by_shape.items()},
+            "sizes": {k: list(v) for k, v in first.items()}}
 
 
 def main() -> int:
