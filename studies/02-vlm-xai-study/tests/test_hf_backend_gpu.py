@@ -10,7 +10,12 @@ import pytest
 from xai_vlm import config, rules
 from xai_vlm.backends import Answer, Backend
 
-pytestmark = pytest.mark.gpu
+# The default test tier (Qwen2.5-VL-7B) is an environment-A model; an env B tier runs
+# this module through cluster/gpu_identity.sbatch with XAI_TEST_TIER set.
+pytestmark = [pytest.mark.gpu,
+              pytest.mark.skipif(not os.environ.get("XAI_TEST_TIER")
+                                 and config.transformers_version() != config.FROZEN_TRANSFORMERS,
+                                 reason="default Qwen2.5-VL test tier runs in environment A only")]
 
 
 @pytest.fixture(scope="module")

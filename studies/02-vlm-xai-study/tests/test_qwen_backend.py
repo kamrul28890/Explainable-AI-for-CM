@@ -7,7 +7,12 @@ from PIL import Image
 from xai_vlm.backends import Answer
 from xai_vlm.backends.qwen import QwenBackend
 
-pytestmark = pytest.mark.gpu
+from xai_vlm import config
+
+# The frozen QwenBackend is pinned to environment A (transformers 4.49); env B chains skip it.
+pytestmark = [pytest.mark.gpu,
+              pytest.mark.skipif(config.transformers_version() != config.FROZEN_TRANSFORMERS,
+                                 reason="frozen QwenBackend runs in environment A only")]
 
 
 @pytest.fixture(scope="module")

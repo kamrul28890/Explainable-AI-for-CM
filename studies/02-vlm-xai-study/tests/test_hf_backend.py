@@ -127,6 +127,7 @@ def test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers(monkeypatch):
     from xai_vlm.backends.load import backend_class
     from xai_vlm.backends.qwen import QwenBackend
     monkeypatch.setattr(config, "BACKEND", "legacy")
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")   # chains export preserved
     assert backend_class("qwen7b-4bit") is QwenBackend
     assert backend_class("qwen7b-bf16") is QwenBackend
     # New tiers have no frozen output, so they always take the shared backend.
@@ -137,6 +138,8 @@ def test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers(monkeypatch):
 
 def test_backend_fingerprint_is_empty_only_for_the_frozen_path(monkeypatch):
     monkeypatch.setattr(config, "BACKEND", "legacy")
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")
+    monkeypatch.setattr(config, "transformers_version", lambda: config.FROZEN_TRANSFORMERS)
     assert config.backend_fingerprint("qwen7b-4bit") == {}
     assert config.backend_fingerprint("qwen3b-bf16") == {"backend": "hf",
                                                          "box_convention": "input_px"}
@@ -146,6 +149,7 @@ def test_backend_fingerprint_is_empty_only_for_the_frozen_path(monkeypatch):
 
 def test_a_library_other_than_environment_As_is_fingerprinted(monkeypatch):
     monkeypatch.setattr(config, "BACKEND", "legacy")
+    monkeypatch.setattr(config, "ABLATION_POSITIONS", "legacy")
     monkeypatch.setattr(config, "transformers_version", lambda: config.FROZEN_TRANSFORMERS)
     assert config.backend_fingerprint("qwen7b-bf16") == {}
     monkeypatch.setattr(config, "transformers_version", lambda: "5.20.2")
