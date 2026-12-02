@@ -403,6 +403,41 @@ class InternVLAdapter(HFChatAdapter):
     model_class = "InternVLForConditionalGeneration"
 
 
+class Gemma4Adapter(HFChatAdapter):
+    """Gemma 4 (environment B), unified: no separate vision encoder. The processor
+    resizes to at most 280 soft tokens of 48 px (3x3 pooled 16 px patches) and gives
+    each its (x, y) cell, row-major, so the grid is read from those positions. Thinking
+    is switched off in the chat template (its default, stated explicitly)."""
+
+    family = "gemma4"
+    model_class = "Gemma4UnifiedForConditionalGeneration"
+
+    def build_inputs(self, image, prompt):
+        messages = [{"role": "user", "content": [{"type": "image", "image": image},
+                                                 {"type": "text", "text": prompt}]}]
+        inputs = self.processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=True,
+            return_tensors="pt", enable_thinking=False)
+        return inputs.to(self.model.device).to(self.model.dtype)   # dtype: floats only
+
+    def grid(self, inputs):
+        pos = inputs.get("image_position_ids") if hasattr(inputs, "get") else None
+        if pos is None:
+            return None
+        import torch
+        pos = pos[0][pos[0][:, 0] >= 0]                   # drop the -1 padding rows
+        rows, cols = int(pos[:, 1].max()) + 1, int(pos[:, 0].max()) + 1
+        index = pos[:, 1] * cols + pos[:, 0]
+        if len(pos) != rows * cols or not torch.equal(index.cpu(), torch.arange(len(pos))):
+            return None                                   # not row-major: refuse to guess
+        return rows, cols
+
+    def patch_grid(self, image):
+        if image is None:
+            return (0, 0)
+        return self.grid(self.build_inputs(self.prepare_image(image), "")) or (0, 0)
+
+
 class LlavaAdapter(Adapter):
     """LLaVA-1.5 (environment A). The photo is padded to a centred square with the
     processor's mean colour (LLaVA-1.5's expand2square, how it was trained), so the
@@ -539,4 +574,5 @@ ADAPTERS: dict[str, type[Adapter]] = {
     LlavaOnevisionAdapter.family: LlavaOnevisionAdapter,
     LlavaAdapter.family: LlavaAdapter,
     InternVLAdapter.family: InternVLAdapter,
+    Gemma4Adapter.family: Gemma4Adapter,
 }

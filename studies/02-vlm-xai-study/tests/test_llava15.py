@@ -50,7 +50,7 @@ def test_llava15_is_registered_with_attention_but_no_token_ablation():
     s = MODEL_TIERS["llava15-13b"]
     assert (s.family, s.box_convention, s.supports_attention, s.token_ablation, s.env) == \
         ("llava", "norm1_padsq", True, False, "A")
-    assert all(t.token_ablation for n, t in MODEL_TIERS.items() if n != "llava15-13b")
+    assert all(t.token_ablation for n, t in MODEL_TIERS.items() if n not in ("llava15-13b", "gemma4-12b"))
     lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
     assert any(line.split()[:3] == ["llava15-13b", "llava-hf/llava-1.5-13b-hf",
                                     "5dda2880bda009266dda7c4baff660b95ca64540"] for line in lock.splitlines())

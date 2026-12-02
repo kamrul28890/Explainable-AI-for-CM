@@ -410,3 +410,48 @@ def test_attention_reading_leaves_transformers_4_alone(monkeypatch):
     with reading_attention(m):
         pass
     assert m.calls == []
+
+
+def _gemma_positions(rows, cols, pad=0):
+    """Gemma 4's image_position_ids: (x, y) per soft token, row-major, -1 rows as padding."""
+    pos = [[x, y] for y in range(rows) for x in range(cols)] + [[-1, -1]] * pad
+    return torch.tensor([pos])
+
+
+def test_gemma4_is_registered_with_a_grid_but_no_token_ablation():
+    """Roster 10. Unified model: 48 px soft tokens, row-major (x, y) positions from the
+    processor; 1-D text positions, so no position-preserving token ablation (as LLaVA-1.5)."""
+    s = MODEL_TIERS["gemma4-12b"]
+    assert (s.family, s.box_convention, s.supports_attention, s.token_ablation, s.env) == \
+        ("gemma4", "norm1000", True, False, "B")
+    assert s.repo_id == "google/gemma-4-12b-it"
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["gemma4-12b", s.repo_id, "43c9d014b231474fa7212dbb48a762566c2b255d"]
+               for line in lock.splitlines())
+
+
+def test_gemma4_grid_is_read_from_the_processor_positions():
+    from xai_vlm.backends.hf import HFVLMBackend
+    a = HFVLMBackend.for_testing("gemma4-12b", model=SimpleNamespace(config=None)).adapter
+    assert a.grid({"image_position_ids": _gemma_positions(12, 16, pad=88)}) == (12, 16)
+    swapped = _gemma_positions(12, 16)[:, torch.randperm(192)]
+    assert a.grid({"image_position_ids": swapped}) is None     # not row-major: refuse to guess
+
+
+def test_gemma4_thinking_is_off_and_patch_grid_is_the_runs_grid():
+    from xai_vlm.backends.hf import HFVLMBackend
+    a = HFVLMBackend.for_testing("gemma4-12b", model=SimpleNamespace(config=None, device="cpu", dtype=None)).adapter
+    seen = {}
+
+    class _Proc:
+        def apply_chat_template(self, messages, **kw):
+            seen.update(kw)
+            return _Inputs(image_position_ids=_gemma_positions(15, 20))
+
+    class _Inputs(dict):                              # BatchFeature: .to() returns itself
+        def to(self, *a):
+            return self
+
+    a.processor = _Proc()
+    assert a.patch_grid(Image.new("RGB", (1200, 900))) == (15, 20)
+    assert seen["enable_thinking"] is False and seen["tokenize"] is True

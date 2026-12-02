@@ -301,6 +301,18 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         box_convention="norm1000",
         env="B",
     ),
+    "gemma4-12b": ModelSpec(
+        name="gemma4-12b",
+        repo_id="google/gemma-4-12b-it",
+        quantization="none",
+        supports_attention=True,
+        notes="roster 10: Google; unified (no separate vision encoder), 48 px soft "
+              "tokens on a row-major grid; 1-D text positions, so black-mask Stage 4 only",
+        family="gemma4",
+        box_convention="norm1000",
+        env="B",
+        token_ablation=False,
+    ),
     "llavaov-7b": ModelSpec(
         name="llavaov-7b",
         repo_id="llava-hf/llava-onevision-qwen2-7b-ov-hf",
