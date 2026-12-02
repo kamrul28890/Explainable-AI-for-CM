@@ -42,12 +42,15 @@ def probe(backend, sizes, factor: float = SINK_FACTOR) -> dict:
     for size in sorted(set(sizes)):
         first.setdefault("x".join(map(str, backend.patch_grid(Image.new("RGB", size)))), size)
     by_shape: dict[str, list[np.ndarray]] = {}
-    for size in first.values():
+    for key, size in first.items():
         for _, img in probe_images(size):
             for rule_id in rules.RULE_IDS:
                 g = backend.attention(img, rule_id)
                 if g is None:
                     raise RuntimeError(f"attention unavailable at size {size}")
+                if "x".join(map(str, g.shape)) != key:
+                    raise RuntimeError(f"size {size}: predicted {key}, measured "
+                                       f"{'x'.join(map(str, g.shape))}; patch_grid is wrong")
                 by_shape.setdefault("x".join(map(str, g.shape)), []).append(g)
     shapes, max_ratio = {}, {}
     for key, grids in by_shape.items():

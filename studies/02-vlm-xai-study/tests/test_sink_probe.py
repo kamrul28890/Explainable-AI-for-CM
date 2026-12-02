@@ -99,3 +99,13 @@ def test_sink_corrected_refuses_grids_that_do_not_reproduce_stage5(tmp_path):
     import pytest
     with pytest.raises(AssertionError):
         corrected.score_rows(*_tree(tmp_path, "0.9"))
+
+
+def test_probe_stops_when_the_measured_grid_is_not_the_predicted_one(monkeypatch):
+    """patch_grid(image) was a row or column off on 39 of 135 sizes (2026-12-02) and
+    the probe silently skipped real shapes; a mismatch must now stop it."""
+    import pytest
+    fake = FakeBackend(patch_grid_size=(6, 6))
+    monkeypatch.setattr(fake, "patch_grid", lambda image=None: (6, 7))
+    with pytest.raises(RuntimeError, match="predicted 6x7"):
+        probe_script.probe(fake, [(120, 90)], factor=10)
