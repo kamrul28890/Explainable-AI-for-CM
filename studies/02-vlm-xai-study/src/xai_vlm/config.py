@@ -290,6 +290,17 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         box_convention="norm1000",
         env="B",
     ),
+    "qwen35-9b": ModelSpec(
+        name="qwen35-9b",
+        repo_id="Qwen/Qwen3.5-9B",
+        quantization="none",
+        supports_attention=True,
+        notes="roster 7: newest Qwen, thinking off; hybrid, so attention is read from "
+              "its 8 softmax layers (the 24 linear-attention layers have no weights)",
+        family="qwen3_5",
+        box_convention="norm1000",
+        env="B",
+    ),
     "llavaov-7b": ModelSpec(
         name="llavaov-7b",
         repo_id="llava-hf/llava-onevision-qwen2-7b-ov-hf",

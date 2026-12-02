@@ -266,3 +266,43 @@ def test_qwen3vl_pins_the_up_front_generation_positions_too():
     assert torch.equal(pos[1:], full[:, :, keep])
     assert owner.rope_deltas.item() == int(full[:, :, keep].max()) + 1 - 7
     assert a.model._prepare_position_ids_for_generation(None, {}) == "library"
+
+
+# --- Qwen3.5: Qwen3-VL's processor and positions, no DeepStack (2026-12-02) ------
+
+def test_qwen35_registered():
+    spec = MODEL_TIERS["qwen35-9b"]
+    assert (spec.family, spec.box_convention, spec.env) == ("qwen3_5", "norm1000", "B")
+    assert spec.repo_id == "Qwen/Qwen3.5-9B" and spec.quantization == "none"
+    assert spec.supports_attention and spec.token_ablation
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["qwen35-9b", "Qwen/Qwen3.5-9B",
+                                    "c202236235762e1c871ad0ccb60c8ee5ba337b9a"]
+               for line in lock.splitlines())
+
+
+def test_qwen35_turns_thinking_off_in_the_chat_template():
+    from xai_vlm.backends.families import ADAPTERS
+    a = ADAPTERS["qwen3_5"](MODEL_TIERS["qwen35-9b"])
+    seen = {}
+
+    class _Proc:
+        def apply_chat_template(self, messages, **kw):
+            seen.update(kw)
+            return SimpleNamespace(to=lambda device: "inputs")
+
+    a.processor, a.model = _Proc(), SimpleNamespace(device="cpu")
+    assert a.build_inputs(object(), "q") == "inputs"
+    assert seen["enable_thinking"] is False and seen["tokenize"] is True
+
+
+def test_without_deepstack_the_language_model_is_left_alone():
+    """Qwen3.5 has no DeepStack layers; its language model takes no deepstack kwargs,
+    so the context must not wrap it -- only the positions are pinned."""
+    a, lm, _ = _qwen3_adapter()
+    a._image_features = lambda inputs: (torch.zeros(4, 2), [])
+    keep = torch.tensor([True, True, False, True, True, True, True, True])
+    with a.ablation_context(_qwen3_inputs(), keep):
+        assert "forward" not in vars(lm)
+        assert "_prepare_position_ids_for_generation" in vars(a.model)
+    assert "_prepare_position_ids_for_generation" not in vars(a.model)

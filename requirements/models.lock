@@ -58,3 +58,4 @@ qwen3vl-8b    Qwen/Qwen3-VL-8B-Instruct                   0c351dd01ed87e9c1b53cb
 llavaov-7b    llava-hf/llava-onevision-qwen2-7b-ov-hf     0d50680527681998e456c7b78950205bedd8a068  # downloaded to Scholar 2026-11-22 (dl_roster.log)
 llava15-13b   llava-hf/llava-1.5-13b-hf                   5dda2880bda009266dda7c4baff660b95ca64540  # downloaded to Scholar 2026-11-22 (dl_roster.log)
 internvl35-8b OpenGVLab/InternVL3_5-8B-HF                 741a7d03020411e666c6109218ab71e08151ef86  # downloaded to Scholar 2026-11-24 (dl_internvl35.log)
+qwen35-9b     Qwen/Qwen3.5-9B                             c202236235762e1c871ad0ccb60c8ee5ba337b9a  # on Scholar, revision verified from download metadata 2026-12-02

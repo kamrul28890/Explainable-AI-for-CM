@@ -286,7 +286,7 @@ class Qwen3VLAdapter(Qwen25VLAdapter):
         import torch
         out = self.model.model.get_image_features(inputs["pixel_values"], inputs["image_grid_thw"])
         return (torch.cat(out.pooler_output, dim=0),
-                [torch.cat(f, dim=0) for f in out.deepstack_features])
+                [torch.cat(f, dim=0) for f in getattr(out, "deepstack_features", None) or ()])
 
     def multimodal_embeds(self, inputs):
         import torch
@@ -331,13 +331,33 @@ class Qwen3VLAdapter(Qwen25VLAdapter):
             return torch.cat([text, pos], dim=0)
 
         with super().ablation_context(inputs, keep):
-            lm.forward = forward
+            if deepstack:                        # a model without DeepStack takes no such kwargs
+                lm.forward = forward
             self.model._prepare_position_ids_for_generation = prepare_positions
             try:
                 yield
             finally:
-                del lm.forward                   # back to the class's methods
+                if deepstack:
+                    del lm.forward               # back to the class's methods
                 del self.model._prepare_position_ids_for_generation
+
+
+class Qwen35Adapter(Qwen3VLAdapter):
+    """Qwen3.5 (environment B): Qwen3-VL's processor, 16 px patches and positions, no
+    DeepStack. Thinking is switched off in the chat template. Hybrid layers: only the
+    softmax-attention layers return attention weights, so Stage 5 reads those."""
+
+    family = "qwen3_5"
+    model_class = "Qwen3_5ForConditionalGeneration"
+
+    def build_inputs(self, image, prompt):
+        messages = [{"role": "user", "content": [
+            {"type": "image", "image": image},
+            {"type": "text", "text": prompt},
+        ]}]
+        return self.processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=True,
+            return_tensors="pt", enable_thinking=False).to(self.model.device)
 
 
 class HFChatAdapter(Adapter):
@@ -514,6 +534,7 @@ ADAPTERS: dict[str, type[Adapter]] = {
     Qwen25VLAdapter.family: Qwen25VLAdapter,
     Qwen2VLAdapter.family: Qwen2VLAdapter,
     Qwen3VLAdapter.family: Qwen3VLAdapter,
+    Qwen35Adapter.family: Qwen35Adapter,
     MllamaAdapter.family: MllamaAdapter,
     LlavaOnevisionAdapter.family: LlavaOnevisionAdapter,
     LlavaAdapter.family: LlavaAdapter,
