@@ -304,7 +304,9 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         repo_id="llava-hf/llava-1.5-13b-hf",
         quantization="none",
         supports_attention=True,
-        notes="roster 12: the dataset paper's open baseline; padded square, 24x24 grid",
+        # Runs the vo chain: all 3,882 Stage 2 replies were a bare "Yes"/"No", no
+        # REASON or REGION, so Stages 4/5/8/9/10 have nothing to score (2026-12-02).
+        notes="roster 12: the dataset paper's open baseline; verdict only in practice",
         family="llava",
         box_convention="norm1_padsq",
         token_ablation=False,

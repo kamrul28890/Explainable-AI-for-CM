@@ -168,8 +168,9 @@ class Qwen25VLAdapter(Adapter):
 
     def patch_grid(self, image):
         if image is not None:
-            return self.grid(self.processor.image_processor(images=[image],
-                                                            return_tensors="pt"))
+            # The run's own input path: the image processor alone skips the
+            # qwen_vl_utils pre-resize and is a row or column off on some sizes.
+            return self.grid(self.build_inputs(image, ""))
         block = self._patch() * self._merge()
         side = int((MAX_PIXELS ** 0.5) // block)
         return (side, side)

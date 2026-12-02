@@ -91,3 +91,23 @@ def test_qwen_backend_parse_rescales_only_under_the_flag(monkeypatch):
 def test_every_region_stage_fingerprints_the_flag(script):
     text = (STUDY_ROOT / "scripts" / f"{script}.py").read_text(encoding="utf-8")
     assert "**config.region_frame_fingerprint()" in text
+
+
+@pytest.mark.skipif(not (config.MODEL_DIR / "qwen7b-4bit").exists(), reason="needs local processor")
+@pytest.mark.parametrize("size", [(1200, 900), (852, 640), (1179, 532), (1196, 486)])
+def test_patch_grid_matches_the_grid_the_run_builds(size):
+    """patch_grid(image) must go through the same qwen_vl_utils pre-resize as the run:
+    the image processor alone is a row or column off on 39 of 135 sample sizes, and
+    the sink probe grouped sizes by it (2026-12-02)."""
+    pytest.importorskip("torch")
+    from types import SimpleNamespace
+    from PIL import Image
+    from transformers import AutoProcessor
+    from xai_vlm.backends.families import Qwen25VLAdapter
+    a = Qwen25VLAdapter.__new__(Qwen25VLAdapter)  # no weights: the processor is enough
+    a.processor = AutoProcessor.from_pretrained(str(config.MODEL_DIR / "qwen7b-4bit"),
+                                                **a._processor_kwargs())
+    a.model = SimpleNamespace(device="cpu", config=SimpleNamespace(
+        vision_config=SimpleNamespace(patch_size=14, spatial_merge_size=2)))
+    img = Image.new("RGB", size)
+    assert a.patch_grid(img) == a.grid(a.build_inputs(img, "x"))

@@ -192,9 +192,8 @@ class QwenBackend:
         and divmod(i, cols) then walks diagonally across the image.
         """
         if image is not None:
-            return self._grid_from_inputs(
-                self.processor.image_processor(images=[image], return_tensors="pt")
-            )
+            # The run's own input path (see Qwen25VLAdapter.patch_grid).
+            return self._grid_from_inputs(self._build_inputs(image, ""))
         # Nominal fallback. Approximate by construction: never map tokens to
         # pixels with this.
         block = getattr(self.model.config.vision_config, "patch_size", 14) * self._merge_size()
