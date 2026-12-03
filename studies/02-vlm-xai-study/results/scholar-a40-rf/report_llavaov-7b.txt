@@ -1,0 +1,68 @@
+Study 2 headline figures -- llavaov-7b
+bootstrap 95% CI, 10000 resamples, reporting floor n=30
+
+Stage 2 - baseline
+------------------
+  sensitivity                      98.6% [97.9, 99.2] (n=1327)
+  specificity                      6.2% [5.3, 7.2] (n=2555)
+  false-alarm rate                 93.1% [92.1, 94.1] (n=2555)
+  YES share                        95.0% [94.3, 95.7] (n=3882)
+  parse rate                       99.4% [99.1, 99.6] (n=3882)
+
+Stage 2 - sensitivity by rule
+-----------------------------
+  rule_1                           99.1% [98.5, 99.6] (n=1001)
+  rule_2                           96.4% [91.7, 100.0] (n=84)
+  rule_3                           96.5% [93.6, 98.8] (n=172)
+  rule_4                           98.6% [95.7, 100.0] (n=70)
+
+Stage 3 - regions
+-----------------
+  no-region rate (all)             98.0% [97.5, 98.4] (n=3882)
+  no-region rate (YES only)        98.2% [97.8, 98.6] (n=3687)
+
+Stage 10 - explanation correctness
+----------------------------------
+  explanation correct              17.4% [6.5, 28.3] (n=46)
+  similarity >= 0.60               45.7% [30.4, 58.7] (n=46)
+  hazard match                     100.0% [100.0, 100.0] (n=46)
+  IoU >= 0.30                      32.6% [19.6, 45.7] (n=46)
+  right answer, wrong reason       82.6% [71.7, 93.5] (n=46)
+
+Stage 10 - by quality_of_info
+-----------------------------
+  poor info                        15.8% [0.0, 31.6] (n=19)  <-- below reporting floor of 30; illustrative only
+  rich info                        18.5% [3.7, 33.3] (n=27)  <-- below reporting floor of 30; illustrative only
+
+Stage 4 - descriptive accuracy
+------------------------------
+  flip rate (black)                21.2% [12.1, 31.8] (n=66)
+
+Stage 4 - flip rate by rule (black)
+-----------------------------------
+  rule_1                           21.2% [12.1, 31.8] (n=66)
+
+Stage 4 - artefact floor
+------------------------
+  NO->YES (black)                  58.3% [33.3, 83.3] (n=12)  <-- below reporting floor of 30; illustrative only
+
+Stage 8 - verdict survives the perturbation
+-------------------------------------------
+  blur                             81.1% [78.5, 83.6] (n=969)
+  low_light                        97.6% [96.7, 98.6] (n=968)
+  occlusion                        96.0% [94.8, 97.3] (n=960)
+  contrast                         96.9% [95.7, 97.9] (n=963)
+  desaturate                       95.3% [94.0, 96.6] (n=966)
+
+Stage 8 - occlusion survival by hazard hidden
+---------------------------------------------
+  hazard >= 10% hidden             98.0% [96.1, 99.5] (n=203)
+  hazard < 10% hidden              94.5% [89.0, 98.9] (n=91)
+
+Stage 8 - survived, but region moved > 10% of diagonal
+------------------------------------------------------
+  blur                             58.8% [35.3, 82.4] (n=17)  <-- below reporting floor of 30; illustrative only
+  low_light                        11.1% [0.0, 25.9] (n=27)  <-- below reporting floor of 30; illustrative only
+  occlusion                        57.1% [38.1, 76.2] (n=21)  <-- below reporting floor of 30; illustrative only
+  contrast                         17.9% [3.6, 32.1] (n=28)  <-- below reporting floor of 30; illustrative only
+  desaturate                       13.0% [0.0, 30.4] (n=23)  <-- below reporting floor of 30; illustrative only

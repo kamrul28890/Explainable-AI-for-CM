@@ -1,0 +1,59 @@
+% Stage 2 - baseline
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+sensitivity & 72.7\% & [70.3, 75.1] & 1327 \\
+specificity & 50.5\% & [48.6, 52.4] & 2555 \\
+false-alarm rate & 49.5\% & [47.6, 51.4] & 2555 \\
+YES share & 57.4\% & [55.9, 58.9] & 3882 \\
+parse rate & 100.0\% & [100.0, 100.0] & 3882 \\
+\bottomrule
+\end{tabular}
+
+% Stage 2 - sensitivity by rule
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 74.5\% & [71.8, 77.1] & 1001 \\
+rule\_2 & 28.6\% & [19.0, 38.1] & 84 \\
+rule\_3 & 100.0\% & [100.0, 100.0] & 172 \\
+rule\_4 & 32.9\% & [21.4, 44.3] & 70 \\
+\bottomrule
+\end{tabular}
+
+% Stage 3 - regions
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+no-region rate (all) & 100.0\% & [100.0, 100.0] & 3882 \\
+no-region rate (YES only) & 100.0\% & [100.0, 100.0] & 2229 \\
+\bottomrule
+\end{tabular}
+
+% Stage 6 - stability
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+verdict unanimous (all reruns) & 10.5\% & [8.5, 12.6] & 800 \\
+flickering region & 3.4\% & [2.1, 4.6] & 800 \\
+region drift > 10% of diagonal$^{\dagger}$ & 66.7\% & [0.0, 100.0] & 3 \\
+unreadable reply & 3.2\% & [2.7, 3.8] & 4000 \\
+majority overturns baseline & 27.3\% & [24.1, 30.4] & 800 \\
+\bottomrule
+\end{tabular}
+
+% Stage 6 - unanimity by baseline verdict
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+baseline YES & 6.5\% & [4.2, 9.0] & 400 \\
+baseline NO & 14.5\% & [11.2, 18.0] & 400 \\
+\bottomrule
+\end{tabular}
+
+% $\dagger$ below the reporting floor of n=30; illustrative only

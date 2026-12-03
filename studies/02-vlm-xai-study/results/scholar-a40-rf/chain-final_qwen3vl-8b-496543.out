@@ -1,0 +1,81 @@
+== chain final link 1  job 496543  successor 496545  host scholar-j000.rcac.purdue.edu
+== commit 71db1158  model qwen3vl-8b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage9: start 2026-11-29T02:46:12-05:00  (budget 12899s)
+======================================================================
+BOUNDED COMPLETENESS, ablation basis  (n=3882)
+  no_usable_explanation    18.3%
+  explanation_supported    4.4%
+  explanation_weak         77.4%
+  not_measured             0.0%
+
+  among measured rows:
+    supported : 4.4% [3.7, 5.0] (n=3882)
+    weak      : 77.4% [76.1, 78.7] (n=3882)
+
+  `explanation_weak` is the result to read hardest: the model named
+  a region, the region did not matter, and a reader shown only that
+  region would have been misled about why the system decided.
+  NOT REPORTABLE (F7): the token-ablation flip it rests on has a
+  51.7% artefact floor against a 5.9% signal.
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/completeness_qwen3vl-8b.csv
+======================================================================
+-- stage9: rc=0  2026-11-29T02:46:35-05:00
+-- stage9_attention: start 2026-11-29T02:46:35-05:00  (budget 12876s)
+======================================================================
+BOUNDED COMPLETENESS, attention basis  (n=3882)
+  no_usable_explanation    18.3%
+  explanation_supported    78.5%
+  explanation_weak         3.3%
+  not_measured             0.0%
+
+  among measured rows:
+    supported : 78.5% [77.2, 79.8] (n=3882)
+    weak      : 3.3% [2.7, 3.8] (n=3882)
+
+  attention lift (mass / area, 1.0 = chance): median 8.84, >= 2x in 78.2% of regions
+  ATTENTIONAL, not causal: `supported` means the model looked inside
+  the region it named more than chance, not that the region drove the
+  answer. `weak`: it named a region and looked no more there than
+  anywhere else.
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/completeness_attention_qwen3vl-8b.csv
+======================================================================
+-- stage9_attention: rc=0  2026-11-29T02:46:37-05:00
+-- stage10: start 2026-11-29T02:46:37-05:00  (budget 12874s)
+loading annotations ...
+  2556 images
+scoring ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:   4%|▍         | 4/103 [00:00<00:03, 28.61it/s]Loading weights:  15%|█▍        | 15/103 [00:00<00:01, 67.96it/s]Loading weights:  22%|██▏       | 23/103 [00:00<00:01, 59.38it/s]Loading weights:  29%|██▉       | 30/103 [00:00<00:01, 61.34it/s]Loading weights:  41%|████      | 42/103 [00:00<00:00, 72.46it/s]Loading weights:  52%|█████▏    | 54/103 [00:00<00:00, 82.26it/s]Loading weights:  62%|██████▏   | 64/103 [00:00<00:00, 78.32it/s]Loading weights:  72%|███████▏  | 74/103 [00:01<00:00, 74.07it/s]Loading weights:  80%|███████▉  | 82/103 [00:01<00:00, 73.61it/s]Loading weights: 100%|██████████| 103/103 [00:01<00:00, 83.09it/s]
+
+==================================================================
+scored 1317 of 3882   undefined 2565
+     1815  no_annotation_box
+      748  verdict_no
+        2  no_region
+
+explanation CORRECT rate : 42.0%
+RIGHT ANSWER, WRONG REASON : 58.0% (764/1317)
+  the model was right, and could not say why correctly
+
+signal pass rates among scored rows:
+  similarity >= 0.6 : 60.4%
+  hazard match          : 96.0%
+  IoU >= 0.3          : 65.1%
+
+split by quality_of_info:
+  poor info    50.7%  (n=527)
+  rich info    36.2%  (n=790)
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/explanation_correctness_qwen3vl-8b.csv
+==================================================================
+-- stage10: rc=0  2026-11-29T02:51:49-05:00
+-- stage11_text: start 2026-11-29T02:51:49-05:00  (budget 12562s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen3vl-8b.txt
+-- stage11_text: rc=0  2026-11-29T02:52:06-05:00
+-- stage11_latex: start 2026-11-29T02:52:06-05:00  (budget 12545s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen3vl-8b.tex
+-- stage11_latex: rc=0  2026-11-29T02:52:23-05:00
+== chain final DONE
+== BATTERY COMPLETE  2026-11-29T02:52:23-05:00

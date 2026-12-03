@@ -1,0 +1,46 @@
+== chain s4 link 2  job 494666  successor 494838  host scholar-j003.rcac.purdue.edu
+== commit fc319c7e  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-pos
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- stage4: start 2026-11-24T21:17:57-05:00  (budget 12900s)
+maskable rows: 3540  (3476 YES, 64 NO controls)
+masking: black, tokens  calls: 7080
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:08<02:32,  8.99s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:14<01:52,  7.05s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:20<01:36,  6.42s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:26<01:26,  6.17s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:32<01:20,  6.15s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:38<01:12,  6.05s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:43<01:05,  5.92s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:49<00:58,  5.82s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:54<00:51,  5.75s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:00<00:46,  5.77s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:06<00:40,  5.77s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:12<00:34,  5.78s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:18<00:28,  5.74s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:23<00:22,  5.73s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:29<00:17,  5.87s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:38<00:13,  6.65s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:44<00:06,  6.44s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:49<00:00,  5.96s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:49<00:00,  6.07s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done     895 skipped     0 errors  |  median 7.2s
+     200 done     895 skipped     0 errors  |  median 7.1s
+     300 done     895 skipped     0 errors  |  median 7.1s
+     400 done     895 skipped     0 errors  |  median 7.1s
+     500 done     895 skipped     0 errors  |  median 7.1s
+     600 done     895 skipped     0 errors  |  median 7.1s
+     700 done     895 skipped     0 errors  |  median 7.1s
+     800 done     895 skipped     0 errors  |  median 7.1s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 423, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 395, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 327, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 317, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 207, in work
+    ans = backend.answer_masked(image, row["rule_id"], box, method=method)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 190, in answer_masked
+    out = self.answer(masked, rule_id, **kw)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 173, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3200, in _sample
+    while self._has_unfinished_sequences(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2401, in _has_unfinished_sequences
+    elif this_peer_finished:
+KeyboardInterrupt
+-- stage4: rc=124  2026-11-25T00:52:59-05:00
+== chain s4 out of time; successor 494838 resumes

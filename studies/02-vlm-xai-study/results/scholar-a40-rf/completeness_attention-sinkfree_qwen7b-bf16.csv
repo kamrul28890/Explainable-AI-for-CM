@@ -82,8 +82,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0000286,rule_3,YES,model,True,0.6258,0.4487,1.3947,explanation_supported
 0000312,rule_3,YES,model,True,0.8431,0.7793,1.0819,explanation_supported
 0000325,rule_1,YES,model,True,0.252,0.0104,24.2308,explanation_supported
-0000327,rule_4,YES,model,True,0.2101,0.0078,26.9359,explanation_supported
-0000327,rule_1,YES,model,True,0.2273,0.0065,34.9692,explanation_supported
+0000327,rule_4,YES,model,True,0.2094,0.0078,26.8462,explanation_supported
+0000327,rule_1,YES,model,True,0.2264,0.0065,34.8308,explanation_supported
 0000328,rule_1,YES,model,True,0.0709,0.0045,15.7556,explanation_supported
 0000328,rule_2,NO,model,True,0.1428,0.0028,51.0000,explanation_supported
 0000328,rule_3,YES,model,True,0.2412,0.0881,2.7378,explanation_supported
@@ -143,8 +143,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0000503,rule_4,NO,none,,,,,no_usable_explanation
 0000505,rule_1,NO,none,,,,,no_usable_explanation
 0000505,rule_3,YES,model,True,0.5929,0.5448,1.0883,explanation_supported
-0000507,rule_1,YES,model,True,0.3289,0.0495,6.6444,explanation_supported
-0000507,rule_2,YES,model,True,0.24,0.0408,5.8824,explanation_supported
+0000507,rule_1,YES,model,True,0.3319,0.0496,6.6915,explanation_supported
+0000507,rule_2,YES,model,True,0.2423,0.0409,5.9242,explanation_supported
 0000513,rule_1,YES,model,True,0.2145,0.0051,42.0588,explanation_supported
 0000513,rule_3,NO,none,,,,,no_usable_explanation
 0000519,rule_2,NO,none,,,,,no_usable_explanation
@@ -230,7 +230,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0000842,rule_4,YES,model,True,0.2071,0.0096,21.5729,explanation_supported
 0000843,rule_3,NO,none,,,,,no_usable_explanation
 0000845,rule_3,YES,model,True,0.4305,0.2928,1.4703,explanation_supported
-0000848,rule_1,YES,model,True,0.4092,0.1151,3.5552,explanation_supported
+0000848,rule_1,YES,model,True,0.408,0.1149,3.5509,explanation_supported
 0000863,rule_1,NO,model,True,0.4204,0.0438,9.5982,explanation_supported
 0000863,rule_3,YES,model,True,0.2642,0.044,6.0045,explanation_supported
 0000871,rule_3,YES,model,True,0.3503,0.2677,1.3086,explanation_supported
@@ -280,7 +280,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0000993,rule_1,YES,model,True,0.0588,0.0026,22.6154,explanation_supported
 0000997,rule_4,NO,model,True,0.2872,0.0638,4.5016,explanation_supported
 0000998,rule_4,YES,model,True,0.2617,0.0221,11.8416,explanation_supported
-0001013,rule_3,YES,model,True,0.8002,0.8275,0.9670,explanation_weak
+0001013,rule_3,YES,model,True,0.7998,0.8261,0.9682,explanation_weak
 0001033,rule_4,NO,model,True,0.1749,0.0076,23.0132,explanation_supported
 0001033,rule_3,YES,model,True,0.446,0.2313,1.9282,explanation_supported
 0001034,rule_1,YES,model,True,0.1922,0.0012,160.1667,explanation_supported
@@ -346,7 +346,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0001162,rule_2,NO,none,,,,,no_usable_explanation
 0001164,rule_1,YES,model,True,0.3761,0.0252,14.9246,explanation_supported
 0001164,rule_4,YES,model,True,0.2598,0.0256,10.1484,explanation_supported
-0001168,rule_3,YES,model,True,0.2246,0.0214,10.4953,explanation_supported
+0001168,rule_3,YES,model,True,0.2238,0.0214,10.4579,explanation_supported
 0001174,rule_3,YES,model,True,0.1459,0.0013,112.2308,explanation_supported
 0001179,rule_2,NO,none,,,,,no_usable_explanation
 0001194,rule_3,NO,none,,,,,no_usable_explanation
@@ -358,8 +358,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0001217,rule_1,NO,model,True,0.2716,0.0478,5.6820,explanation_supported
 0001223,rule_3,YES,model,True,0.0851,0.0246,3.4593,explanation_supported
 0001225,rule_3,YES,model,True,0.6212,0.4041,1.5372,explanation_supported
-0001229,rule_3,YES,model,True,0.2596,0.0751,3.4567,explanation_supported
-0001229,rule_2,YES,model,True,0.2213,0.0207,10.6908,explanation_supported
+0001229,rule_3,YES,model,True,0.2593,0.075,3.4573,explanation_supported
+0001229,rule_2,YES,model,True,0.221,0.0207,10.6763,explanation_supported
 0001230,rule_1,NO,none,,,,,no_usable_explanation
 0001232,rule_1,NO,none,,,,,no_usable_explanation
 0001237,rule_1,YES,model,True,0.1895,0.0182,10.4121,explanation_supported
@@ -577,8 +577,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0001873,rule_1,YES,model,True,0.1867,0.0076,24.5658,explanation_supported
 0001873,rule_3,YES,model,True,0.224,0.0499,4.4890,explanation_supported
 0001874,rule_1,YES,model,True,0.4142,0.0903,4.5869,explanation_supported
-0001892,rule_1,YES,model,True,0.1784,0.0019,93.8947,explanation_supported
-0001892,rule_2,YES,model,True,0.2365,0.002,118.2500,explanation_supported
+0001892,rule_1,YES,model,True,0.1777,0.0019,93.5263,explanation_supported
+0001892,rule_2,YES,model,True,0.2355,0.002,117.7500,explanation_supported
 0001899,rule_1,NO,none,,,,,no_usable_explanation
 0001900,rule_2,YES,model,True,0.1089,0.0069,15.7826,explanation_supported
 0001900,rule_1,YES,model,True,0.1833,0.0095,19.2947,explanation_supported
@@ -623,7 +623,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0002045,rule_3,YES,model,True,0.2416,0.1081,2.2350,explanation_supported
 0002048,rule_1,YES,model,True,0.1883,0.0023,81.8696,explanation_supported
 0002048,rule_2,NO,none,,,,,no_usable_explanation
-0002058,rule_3,YES,model,True,0.6134,0.5628,1.0899,explanation_supported
+0002058,rule_3,YES,model,True,0.6021,0.5619,1.0715,explanation_supported
 0002062,rule_1,NO,model,True,0.0482,0.0011,43.8182,explanation_supported
 0002062,rule_4,YES,model,True,0.1265,0.0089,14.2135,explanation_supported
 0002066,rule_3,YES,model,True,0.4046,0.22,1.8391,explanation_supported
@@ -746,12 +746,12 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0002495,rule_2,NO,model,True,0.322,0.1156,2.7855,explanation_supported
 0002525,rule_1,YES,model,True,0.1866,0.0035,53.3143,explanation_supported
 0002525,rule_3,YES,model,True,0.4546,0.1789,2.5411,explanation_supported
-0002526,rule_1,YES,model,True,0.2792,0.0564,4.9504,explanation_supported
-0002526,rule_3,YES,model,True,0.4886,0.3334,1.4655,explanation_supported
+0002526,rule_1,YES,model,True,0.278,0.0563,4.9378,explanation_supported
+0002526,rule_3,YES,model,True,0.4848,0.3328,1.4567,explanation_supported
 0002529,rule_1,YES,model,True,0.6301,0.5048,1.2482,explanation_supported
 0002534,rule_3,YES,model,True,0.4949,0.3361,1.4725,explanation_supported
 0002534,rule_4,YES,model,True,0.1402,0.001,140.2000,explanation_supported
-0002537,rule_1,YES,model,True,0.0883,0.0022,40.1364,explanation_supported
+0002537,rule_1,YES,model,True,0.0879,0.0022,39.9545,explanation_supported
 0002564,rule_1,YES,model,True,0.132,0.0013,101.5385,explanation_supported
 0002564,rule_2,NO,model,True,0.1592,0.0081,19.6543,explanation_supported
 0002570,rule_1,NO,model,True,0.3004,0.0115,26.1217,explanation_supported
@@ -806,8 +806,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0002753,rule_1,YES,model,True,0.2559,0.013,19.6846,explanation_supported
 0002753,rule_2,YES,model,True,0.2533,0.0166,15.2590,explanation_supported
 0002762,rule_1,YES,model,True,0.3654,0.0851,4.2938,explanation_supported
-0002815,rule_2,YES,model,True,0.2026,0.0114,17.7719,explanation_supported
-0002815,rule_1,YES,model,True,0.1464,0.0087,16.8276,explanation_supported
+0002815,rule_2,YES,model,True,0.2022,0.0113,17.8938,explanation_supported
+0002815,rule_1,YES,model,True,0.146,0.0087,16.7816,explanation_supported
 0002835,rule_1,NO,none,,,,,no_usable_explanation
 0002848,rule_1,YES,none,,,,,no_usable_explanation
 0002848,rule_2,NO,none,,,,,no_usable_explanation
@@ -937,8 +937,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0003461,rule_3,YES,model,True,0.4007,0.2911,1.3765,explanation_supported
 0003468,rule_1,YES,model,True,0.1579,0.0053,29.7925,explanation_supported
 0003468,rule_2,NO,model,True,0.1098,0.0029,37.8621,explanation_supported
-0003479,rule_2,YES,model,True,0.322,0.0421,7.6485,explanation_supported
-0003479,rule_3,YES,model,True,0.2661,0.044,6.0477,explanation_supported
+0003479,rule_2,YES,model,True,0.3208,0.042,7.6381,explanation_supported
+0003479,rule_3,YES,model,True,0.2652,0.0439,6.0410,explanation_supported
 0003487,rule_1,YES,model,True,0.362,0.0118,30.6780,explanation_supported
 0003487,rule_2,NO,none,,,,,no_usable_explanation
 0003491,rule_1,YES,model,True,0.2417,0.0041,58.9512,explanation_supported
@@ -954,7 +954,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0003583,rule_3,YES,model,True,0.3412,0.1074,3.1769,explanation_supported
 0003583,rule_1,YES,model,True,0.2637,0.0299,8.8194,explanation_supported
 0003585,rule_1,NO,model,True,0.1934,0.0205,9.4341,explanation_supported
-0003597,rule_3,YES,model,True,0.3312,0.1482,2.2348,explanation_supported
+0003597,rule_3,YES,model,True,0.3291,0.1479,2.2252,explanation_supported
 0003601,rule_2,YES,model,True,0.1858,0.0138,13.4638,explanation_supported
 0003611,rule_3,YES,model,True,0.7237,0.5892,1.2283,explanation_supported
 0003613,rule_3,YES,model,True,0.5097,0.319,1.5978,explanation_supported
@@ -975,7 +975,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0003683,rule_3,YES,model,True,0.4947,0.3622,1.3658,explanation_supported
 0003684,rule_1,YES,model,True,0.1871,0.0017,110.0588,explanation_supported
 0003684,rule_2,NO,none,,,,,no_usable_explanation
-0003697,rule_1,YES,model,True,0.1731,0.0094,18.4149,explanation_supported
+0003697,rule_1,YES,model,True,0.1722,0.0094,18.3191,explanation_supported
 0003718,rule_1,NO,none,,,,,no_usable_explanation
 0003718,rule_3,YES,model,True,0.3635,0.2366,1.5363,explanation_supported
 0003729,rule_1,YES,model,True,0.0966,0.0058,16.6552,explanation_supported
@@ -1004,7 +1004,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0003883,rule_4,NO,model,True,0.1752,0.0102,17.1765,explanation_supported
 0003886,rule_4,YES,model,True,0.0637,0.0206,3.0922,explanation_supported
 0003887,rule_2,NO,none,,,,,no_usable_explanation
-0003903,rule_3,YES,model,True,0.3071,0.2141,1.4344,explanation_supported
+0003903,rule_3,YES,model,True,0.3063,0.2138,1.4326,explanation_supported
 0003906,rule_3,YES,model,True,0.2155,0.0199,10.8291,explanation_supported
 0003911,rule_3,YES,model,True,0.577,0.4433,1.3016,explanation_supported
 0003913,rule_4,NO,none,,,,,no_usable_explanation
@@ -1144,8 +1144,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0004459,rule_3,NO,none,,,,,no_usable_explanation
 0004471,rule_1,YES,model,True,0.1699,0.007,24.2714,explanation_supported
 0004471,rule_2,YES,model,True,0.2089,0.0246,8.4919,explanation_supported
-0004472,rule_1,YES,model,True,0.2712,0.0455,5.9604,explanation_supported
-0004472,rule_2,YES,model,True,0.2355,0.0118,19.9576,explanation_supported
+0004472,rule_1,YES,model,True,0.2705,0.0454,5.9581,explanation_supported
+0004472,rule_2,YES,model,True,0.2349,0.0118,19.9068,explanation_supported
 0004476,rule_2,YES,model,True,0.1738,0.0361,4.8144,explanation_supported
 0004488,rule_1,YES,model,True,0.1137,0.0006,189.5000,explanation_supported
 0004488,rule_3,YES,model,True,0.1095,0.0033,33.1818,explanation_supported
@@ -1437,7 +1437,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0005626,rule_1,YES,model,True,0.2545,0.0262,9.7137,explanation_supported
 0005639,rule_2,NO,none,,,,,no_usable_explanation
 0005650,rule_1,YES,model,True,0.2119,0.0146,14.5137,explanation_supported
-0005662,rule_2,YES,model,True,0.2547,0.0143,17.8112,explanation_supported
+0005662,rule_2,YES,model,True,0.2533,0.0143,17.7133,explanation_supported
 0005671,rule_1,YES,model,True,0.3013,0.0223,13.5112,explanation_supported
 0005671,rule_2,YES,model,True,0.2302,0.0401,5.7406,explanation_supported
 0005675,rule_3,YES,model,True,0.2628,0.0418,6.2871,explanation_supported
@@ -1500,8 +1500,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0005886,rule_2,YES,model,True,0.1919,0.0028,68.5357,explanation_supported
 0005886,rule_4,YES,model,True,0.1277,0.0028,45.6071,explanation_supported
 0005888,rule_4,NO,none,,,,,no_usable_explanation
-0005890,rule_1,YES,model,True,0.2661,0.0328,8.1128,explanation_supported
-0005890,rule_2,YES,model,True,0.2208,0.0166,13.3012,explanation_supported
+0005890,rule_1,YES,model,True,0.265,0.0328,8.0793,explanation_supported
+0005890,rule_2,YES,model,True,0.2198,0.0166,13.2410,explanation_supported
 0005894,rule_1,YES,model,True,0.2745,0.0577,4.7574,explanation_supported
 0005894,rule_2,YES,model,True,0.3146,0.1036,3.0367,explanation_supported
 0005896,rule_1,YES,model,True,0.3162,0.0301,10.5050,explanation_supported
@@ -1550,8 +1550,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0006035,rule_2,NO,none,,,,,no_usable_explanation
 0006036,rule_1,YES,model,True,0.2116,0.0023,92.0000,explanation_supported
 0006036,rule_2,NO,none,,,,,no_usable_explanation
-0006042,rule_1,YES,model,True,0.2832,0.0324,8.7407,explanation_supported
-0006042,rule_4,YES,model,True,0.273,0.0584,4.6747,explanation_supported
+0006042,rule_1,YES,model,True,0.2822,0.0323,8.7368,explanation_supported
+0006042,rule_4,YES,model,True,0.2722,0.0583,4.6690,explanation_supported
 0006046,rule_1,NO,none,,,,,no_usable_explanation
 0006065,rule_2,YES,model,True,0.2315,0.0146,15.8562,explanation_supported
 0006075,rule_1,NO,none,,,,,no_usable_explanation
@@ -1591,7 +1591,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0006165,rule_3,NO,none,,,,,no_usable_explanation
 0006180,rule_4,YES,model,True,0.1585,0.0006,264.1667,explanation_supported
 0006196,rule_3,YES,model,True,0.7716,0.7376,1.0461,explanation_supported
-0006201,rule_1,YES,model,True,0.1728,0.0007,246.8571,explanation_supported
+0006201,rule_1,YES,model,True,0.1717,0.0007,245.2857,explanation_supported
 0006204,rule_3,YES,model,True,0.2968,0.1341,2.2133,explanation_supported
 0006210,rule_1,YES,model,True,0.2313,0.0183,12.6393,explanation_supported
 0006221,rule_3,YES,model,True,0.4004,0.3564,1.1235,explanation_supported
@@ -1678,7 +1678,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0006533,rule_1,YES,model,True,0.2342,0.0539,4.3451,explanation_supported
 0006533,rule_3,YES,model,True,0.5982,0.4001,1.4951,explanation_supported
 0006540,rule_3,YES,model,True,0.6614,0.5052,1.3092,explanation_supported
-0006544,rule_2,NO,model,True,0.2506,0.0457,5.4836,explanation_supported
+0006544,rule_2,NO,model,True,0.2486,0.0457,5.4398,explanation_supported
 0006545,rule_1,YES,model,True,0.2766,0.0049,56.4490,explanation_supported
 0006547,rule_1,NO,none,,,,,no_usable_explanation
 0006549,rule_1,YES,model,True,0.2466,0.0108,22.8333,explanation_supported
@@ -1709,7 +1709,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0006599,rule_1,YES,model,True,0.314,0.031,10.1290,explanation_supported
 0006599,rule_4,YES,model,True,0.2158,0.0312,6.9167,explanation_supported
 0006604,rule_2,NO,none,,,,,no_usable_explanation
-0006606,rule_1,YES,model,True,0.362,0.0875,4.1371,explanation_supported
+0006606,rule_1,YES,model,True,0.3616,0.0873,4.1420,explanation_supported
 0006606,rule_2,NO,none,,,,,no_usable_explanation
 0006608,rule_1,YES,model,True,0.2448,0.0054,45.3333,explanation_supported
 0006608,rule_4,NO,model,True,0.1581,0.0054,29.2778,explanation_supported
@@ -1719,7 +1719,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0006624,rule_2,NO,none,,,,,no_usable_explanation
 0006629,rule_1,YES,model,True,0.1286,0.0138,9.3188,explanation_supported
 0006629,rule_3,YES,model,True,0.7633,0.7408,1.0304,explanation_supported
-0006631,rule_2,YES,model,True,0.1612,0.0034,47.4118,explanation_supported
+0006631,rule_2,YES,model,True,0.1608,0.0034,47.2941,explanation_supported
 0006634,rule_2,NO,none,,,,,no_usable_explanation
 0006637,rule_4,NO,none,,,,,no_usable_explanation
 0006638,rule_1,YES,model,True,0.0581,0.0021,27.6667,explanation_supported
@@ -1755,8 +1755,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0006715,rule_2,YES,model,True,0.1198,0.0068,17.6176,explanation_supported
 0006715,rule_3,YES,model,True,0.4963,0.3386,1.4657,explanation_supported
 0006716,rule_3,YES,model,True,0.62,0.4778,1.2976,explanation_supported
-0006719,rule_1,YES,model,True,0.363,0.0906,4.0066,explanation_supported
-0006719,rule_3,YES,model,True,0.0892,0.0131,6.8092,explanation_supported
+0006719,rule_1,YES,model,True,0.3624,0.0905,4.0044,explanation_supported
+0006719,rule_3,YES,model,True,0.089,0.0131,6.7939,explanation_supported
 0006723,rule_1,YES,model,True,0.4353,0.1856,2.3454,explanation_supported
 0006723,rule_3,YES,model,True,0.4523,0.3227,1.4016,explanation_supported
 0006724,rule_4,NO,none,,,,,no_usable_explanation
@@ -1969,7 +1969,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0007359,rule_1,YES,model,True,0.1482,0.0006,247.0000,explanation_supported
 0007365,rule_1,YES,model,True,0.26,0.0452,5.7522,explanation_supported
 0007365,rule_2,NO,none,,,,,no_usable_explanation
-0007367,rule_1,YES,model,True,0.2294,0.0052,44.1154,explanation_supported
+0007367,rule_1,YES,model,True,0.2287,0.0052,43.9808,explanation_supported
 0007369,rule_3,YES,model,True,0.6978,0.6641,1.0507,explanation_supported
 0007369,rule_1,YES,model,True,0.3856,0.0315,12.2413,explanation_supported
 0007384,rule_4,NO,model,True,0.1791,0.0015,119.4000,explanation_supported
@@ -1978,8 +1978,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0007399,rule_3,YES,model,True,0.2339,0.0145,16.1310,explanation_supported
 0007403,rule_2,YES,model,True,0.1471,0.0028,52.5357,explanation_supported
 0007403,rule_3,YES,model,True,0.1873,0.0239,7.8368,explanation_supported
-0007408,rule_1,YES,model,True,0.2433,0.0087,27.9655,explanation_supported
-0007408,rule_2,YES,model,True,0.2206,0.0088,25.0682,explanation_supported
+0007408,rule_1,YES,model,True,0.2427,0.0087,27.8966,explanation_supported
+0007408,rule_2,YES,model,True,0.22,0.0088,25.0000,explanation_supported
 0007409,rule_1,YES,model,True,0.3161,0.0105,30.1048,explanation_supported
 0007409,rule_2,YES,model,True,0.2766,0.017,16.2706,explanation_supported
 0007453,rule_2,YES,model,True,0.2787,0.0442,6.3054,explanation_supported
@@ -2008,7 +2008,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0007529,rule_1,NO,none,,,,,no_usable_explanation
 0007531,rule_1,YES,model,True,0.2143,0.001,214.3000,explanation_supported
 0007531,rule_3,YES,model,True,0.5003,0.3779,1.3239,explanation_supported
-0007533,rule_2,YES,model,True,0.2804,0.0459,6.1089,explanation_supported
+0007533,rule_2,YES,model,True,0.2791,0.0458,6.0939,explanation_supported
 0007535,rule_1,YES,model,True,0.2303,0.0135,17.0593,explanation_supported
 0007538,rule_1,NO,none,,,,,no_usable_explanation
 0007541,rule_2,YES,model,True,0.1424,0.0146,9.7534,explanation_supported
@@ -2026,7 +2026,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0007563,rule_3,YES,model,True,0.2799,0.1022,2.7387,explanation_supported
 0007564,rule_2,YES,model,True,0.1784,0.0189,9.4392,explanation_supported
 0007564,rule_1,YES,model,True,0.1666,0.0022,75.7273,explanation_supported
-0007568,rule_2,YES,model,True,0.27,0.1009,2.6759,explanation_supported
+0007568,rule_2,YES,model,True,0.2655,0.1007,2.6365,explanation_supported
 0007585,rule_4,NO,none,,,,,no_usable_explanation
 0007586,rule_3,YES,model,True,0.324,0.1076,3.0112,explanation_supported
 0007592,rule_3,YES,model,True,0.3326,0.2442,1.3620,explanation_supported
@@ -2051,8 +2051,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0007672,rule_2,NO,none,,,,,no_usable_explanation
 0007674,rule_1,YES,model,True,0.2917,0.0354,8.2401,explanation_supported
 0007674,rule_2,YES,model,True,0.274,0.0354,7.7401,explanation_supported
-0007675,rule_2,YES,model,True,0.2696,0.0351,7.6809,explanation_supported
-0007675,rule_3,YES,model,True,0.7036,0.535,1.3151,explanation_supported
+0007675,rule_2,YES,model,True,0.2686,0.035,7.6743,explanation_supported
+0007675,rule_3,YES,model,True,0.6989,0.5341,1.3086,explanation_supported
 0007700,rule_1,YES,model,True,0.3452,0.0919,3.7563,explanation_supported
 0007700,rule_2,YES,model,True,0.291,0.0926,3.1425,explanation_supported
 0007710,rule_3,YES,model,True,0.4524,0.3131,1.4449,explanation_supported
@@ -2103,8 +2103,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0007910,rule_1,YES,model,True,0.11,0.0082,13.4146,explanation_supported
 0007911,rule_1,YES,model,True,0.2738,0.057,4.8035,explanation_supported
 0007911,rule_3,YES,model,True,0.3935,0.161,2.4441,explanation_supported
-0007918,rule_1,YES,model,True,0.4944,0.234,2.1128,explanation_supported
-0007918,rule_2,YES,model,True,0.4462,0.234,1.9068,explanation_supported
+0007918,rule_1,YES,model,True,0.4908,0.2336,2.1010,explanation_supported
+0007918,rule_2,YES,model,True,0.4431,0.2336,1.8968,explanation_supported
 0007925,rule_1,YES,model,True,0.2041,0.0106,19.2547,explanation_supported
 0007925,rule_2,NO,none,,,,,no_usable_explanation
 0007931,rule_1,NO,model,True,0.2321,0.0036,64.4722,explanation_supported
@@ -2223,7 +2223,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0008309,rule_2,YES,model,True,0.0932,0.0016,58.2500,explanation_supported
 0008319,rule_1,YES,model,True,0.2901,0.0355,8.1718,explanation_supported
 0008319,rule_3,YES,model,True,0.5122,0.3591,1.4263,explanation_supported
-0008325,rule_3,YES,model,True,0.3458,0.1818,1.9021,explanation_supported
+0008325,rule_3,YES,model,True,0.3434,0.1815,1.8920,explanation_supported
 0008328,rule_1,NO,model,True,0.1081,0.0008,135.1250,explanation_supported
 0008329,rule_1,YES,model,True,0.1095,0.0021,52.1429,explanation_supported
 0008329,rule_3,YES,model,True,0.4732,0.3561,1.3288,explanation_supported
@@ -2244,8 +2244,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0008386,rule_2,YES,model,True,0.183,0.0045,40.6667,explanation_supported
 0008386,rule_1,YES,model,True,0.1927,0.0053,36.3585,explanation_supported
 0008401,rule_1,YES,model,True,0.0927,0.0022,42.1364,explanation_supported
-0008429,rule_2,YES,model,True,0.2975,0.0937,3.1750,explanation_supported
-0008429,rule_1,YES,model,True,0.3197,0.0937,3.4120,explanation_supported
+0008429,rule_2,YES,model,True,0.2971,0.0935,3.1775,explanation_supported
+0008429,rule_1,YES,model,True,0.3193,0.0935,3.4150,explanation_supported
 0008436,rule_1,YES,model,True,0.2596,0.0113,22.9735,explanation_supported
 0008439,rule_3,YES,model,True,0.7252,0.596,1.2168,explanation_supported
 0008439,rule_2,YES,model,True,0.1525,0.0082,18.5976,explanation_supported
@@ -2346,7 +2346,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0008739,rule_1,YES,model,True,0.3906,0.1474,2.6499,explanation_supported
 0008739,rule_3,YES,model,True,0.2945,0.2219,1.3272,explanation_supported
 0008743,rule_1,NO,none,,,,,no_usable_explanation
-0008755,rule_1,YES,model,True,0.3694,0.085,4.3459,explanation_supported
+0008755,rule_1,YES,model,True,0.3686,0.0849,4.3416,explanation_supported
 0008764,rule_3,YES,model,True,0.3489,0.2218,1.5730,explanation_supported
 0008771,rule_2,NO,none,,,,,no_usable_explanation
 0008774,rule_1,NO,none,,,,,no_usable_explanation
@@ -2429,8 +2429,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0009046,rule_1,YES,model,True,0.2219,0.015,14.7933,explanation_supported
 0009046,rule_2,NO,none,,,,,no_usable_explanation
 0009047,rule_2,NO,none,,,,,no_usable_explanation
-0009062,rule_1,YES,model,True,0.1755,0.0016,109.6875,explanation_supported
-0009062,rule_3,YES,model,True,0.1519,0.012,12.6583,explanation_supported
+0009062,rule_1,YES,model,True,0.1746,0.0016,109.1250,explanation_supported
+0009062,rule_3,YES,model,True,0.1511,0.012,12.5917,explanation_supported
 0009063,rule_1,YES,model,True,0.185,0.0021,88.0952,explanation_supported
 0009063,rule_3,YES,model,True,0.2238,0.0687,3.2576,explanation_supported
 0009076,rule_2,YES,model,True,0.2845,0.0485,5.8660,explanation_supported
@@ -2449,8 +2449,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0009121,rule_2,YES,model,True,0.1628,0.0068,23.9412,explanation_supported
 0009122,rule_1,NO,none,,,,,no_usable_explanation
 0009130,rule_1,YES,model,True,0.3236,0.0052,62.2308,explanation_supported
-0009131,rule_1,YES,model,True,0.3824,0.0583,6.5592,explanation_supported
-0009131,rule_3,YES,model,True,0.3667,0.3261,1.1245,explanation_supported
+0009131,rule_1,YES,model,True,0.3803,0.0582,6.5344,explanation_supported
+0009131,rule_3,YES,model,True,0.3637,0.3256,1.1170,explanation_supported
 0009139,rule_1,YES,model,True,0.28,0.0192,14.5833,explanation_supported
 0009144,rule_1,YES,model,True,0.3795,0.0354,10.7203,explanation_supported
 0009144,rule_4,NO,model,True,0.3422,0.0404,8.4703,explanation_supported
@@ -2567,7 +2567,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0009594,rule_2,YES,model,True,0.2226,0.0133,16.7368,explanation_supported
 0009595,rule_1,YES,model,True,0.2759,0.0102,27.0490,explanation_supported
 0009595,rule_3,YES,model,True,1.0,1.0,1.0000,explanation_weak
-0009599,rule_2,NO,model,True,0.2456,0.0431,5.6984,explanation_supported
+0009599,rule_2,NO,model,True,0.2447,0.043,5.6907,explanation_supported
 0009603,rule_1,YES,model,True,0.3595,0.1034,3.4768,explanation_supported
 0009603,rule_2,YES,model,True,0.1753,0.021,8.3476,explanation_supported
 0009608,rule_4,YES,model,True,0.1619,0.0021,77.0952,explanation_supported
@@ -2578,8 +2578,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0009613,rule_3,YES,model,True,0.6597,0.5763,1.1447,explanation_supported
 0009615,rule_1,YES,model,True,0.2159,0.0028,77.1071,explanation_supported
 0009615,rule_4,NO,model,True,0.183,0.0028,65.3571,explanation_supported
-0009617,rule_1,YES,model,True,0.3907,0.0216,18.0880,explanation_supported
-0009617,rule_3,YES,model,True,0.7473,0.7385,1.0119,explanation_supported
+0009617,rule_1,YES,model,True,0.397,0.0216,18.3796,explanation_supported
+0009617,rule_3,YES,model,True,0.7519,0.7402,1.0158,explanation_supported
 0009618,rule_2,YES,model,True,0.1222,0.001,122.2000,explanation_supported
 0009619,rule_1,YES,model,True,0.1424,0.0061,23.3443,explanation_supported
 0009619,rule_2,NO,none,,,,,no_usable_explanation
@@ -2821,8 +2821,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0010433,rule_3,YES,model,True,0.3487,0.2337,1.4921,explanation_supported
 0010437,rule_1,YES,model,True,0.1502,0.0027,55.6296,explanation_supported
 0010437,rule_3,YES,model,True,0.3074,0.1048,2.9332,explanation_supported
-0010442,rule_1,YES,model,True,0.2655,0.0531,5.0000,explanation_supported
-0010442,rule_3,YES,model,True,0.2664,0.0834,3.1942,explanation_supported
+0010442,rule_1,YES,model,True,0.2676,0.0532,5.0301,explanation_supported
+0010442,rule_3,YES,model,True,0.2686,0.0836,3.2129,explanation_supported
 0010454,rule_1,YES,model,True,0.2645,0.0694,3.8112,explanation_supported
 0010454,rule_2,YES,model,True,0.3625,0.1077,3.3658,explanation_supported
 0010461,rule_3,YES,model,True,0.2682,0.0482,5.5643,explanation_supported
@@ -3007,7 +3007,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0011103,rule_2,NO,none,,,,,no_usable_explanation
 0011107,rule_1,YES,none,,,,,no_usable_explanation
 0011107,rule_2,YES,model,True,0.2386,0.0307,7.7720,explanation_supported
-0011108,rule_1,YES,model,True,0.1597,0.0069,23.1449,explanation_supported
+0011108,rule_1,YES,model,True,0.1578,0.0069,22.8696,explanation_supported
 0011113,rule_1,YES,model,True,0.2092,0.0032,65.3750,explanation_supported
 0011113,rule_2,YES,model,True,0.1336,0.0043,31.0698,explanation_supported
 0011128,rule_2,NO,model,True,0.7884,0.7279,1.0831,explanation_supported
@@ -3125,7 +3125,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0011522,rule_3,YES,model,True,0.5445,0.4835,1.1262,explanation_supported
 0011523,rule_1,NO,model,True,0.0227,0.002,11.3500,explanation_supported
 0011523,rule_3,YES,model,True,0.0066,0.0006,11.0000,explanation_supported
-0011524,rule_3,YES,model,True,0.1404,0.0244,5.7541,explanation_supported
+0011524,rule_3,YES,model,True,0.1396,0.0243,5.7449,explanation_supported
 0011531,rule_1,NO,model,True,0.3149,0.0375,8.3973,explanation_supported
 0011531,rule_2,YES,model,True,0.2625,0.0375,7.0000,explanation_supported
 0011532,rule_1,YES,model,True,0.2357,0.0169,13.9467,explanation_supported
@@ -3142,7 +3142,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0011569,rule_2,YES,model,True,0.2324,0.0128,18.1562,explanation_supported
 0011573,rule_1,YES,model,True,0.1821,0.0012,151.7500,explanation_supported
 0011573,rule_3,YES,model,True,0.5852,0.3854,1.5184,explanation_supported
-0011575,rule_3,YES,model,True,0.0829,0.0375,2.2107,explanation_supported
+0011575,rule_3,YES,model,True,0.0823,0.0374,2.2005,explanation_supported
 0011579,rule_2,NO,model,True,0.2544,0.0122,20.8525,explanation_supported
 0011583,rule_1,YES,model,True,0.378,0.111,3.4054,explanation_supported
 0011583,rule_3,YES,model,True,0.141,0.0498,2.8313,explanation_supported
@@ -3214,8 +3214,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0011837,rule_1,YES,model,True,0.1191,0.0018,66.1667,explanation_supported
 0011838,rule_3,YES,model,True,0.3201,0.201,1.5925,explanation_supported
 0011838,rule_1,YES,model,True,0.1902,0.0046,41.3478,explanation_supported
-0011839,rule_1,YES,model,True,0.3186,0.0367,8.6812,explanation_supported
-0011839,rule_3,YES,model,True,0.1984,0.0464,4.2759,explanation_supported
+0011839,rule_1,YES,model,True,0.318,0.0366,8.6885,explanation_supported
+0011839,rule_3,YES,model,True,0.1981,0.0463,4.2786,explanation_supported
 0011841,rule_1,YES,model,True,0.2901,0.0198,14.6515,explanation_supported
 0011845,rule_1,NO,none,,,,,no_usable_explanation
 0011854,rule_1,YES,model,True,0.0128,0.0021,6.0952,explanation_supported
@@ -3334,8 +3334,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0012236,rule_3,YES,model,True,0.6359,0.4505,1.4115,explanation_supported
 0012241,rule_2,YES,model,True,0.1968,0.006,32.8000,explanation_supported
 0012241,rule_1,YES,model,True,0.2427,0.0144,16.8542,explanation_supported
-0012243,rule_1,YES,model,True,0.2217,0.0019,116.6842,explanation_supported
-0012243,rule_3,YES,model,True,0.3935,0.3689,1.0667,explanation_supported
+0012243,rule_1,YES,model,True,0.2213,0.0019,116.4737,explanation_supported
+0012243,rule_3,YES,model,True,0.3926,0.3683,1.0660,explanation_supported
 0012252,rule_1,YES,model,True,0.2463,0.0063,39.0952,explanation_supported
 0012252,rule_2,NO,model,True,0.1185,0.0024,49.3750,explanation_supported
 0012255,rule_2,NO,none,,,,,no_usable_explanation
@@ -3372,7 +3372,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0012371,rule_1,YES,model,True,0.0634,0.0042,15.0952,explanation_supported
 0012371,rule_2,NO,none,,,,,no_usable_explanation
 0012372,rule_2,NO,none,,,,,no_usable_explanation
-0012379,rule_3,YES,model,True,0.1317,0.0126,10.4524,explanation_supported
+0012379,rule_3,YES,model,True,0.131,0.0126,10.3968,explanation_supported
 0012382,rule_2,YES,model,True,0.121,0.0047,25.7447,explanation_supported
 0012383,rule_1,YES,model,True,0.3599,0.0171,21.0468,explanation_supported
 0012383,rule_2,YES,model,True,0.2772,0.0171,16.2105,explanation_supported
@@ -3467,7 +3467,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0012682,rule_2,NO,none,,,,,no_usable_explanation
 0012683,rule_3,YES,model,True,0.7865,0.7425,1.0593,explanation_supported
 0012683,rule_2,YES,model,True,0.2254,0.086,2.6209,explanation_supported
-0012684,rule_3,YES,model,True,0.5632,0.5033,1.1190,explanation_supported
+0012684,rule_3,YES,model,True,0.552,0.5024,1.0987,explanation_supported
 0012685,rule_2,NO,none,,,,,no_usable_explanation
 0012689,rule_1,NO,none,,,,,no_usable_explanation
 0012691,rule_2,NO,none,,,,,no_usable_explanation
@@ -3701,8 +3701,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0013534,rule_3,YES,model,True,0.1857,0.0807,2.3011,explanation_supported
 0013535,rule_1,YES,model,True,0.1739,0.0032,54.3438,explanation_supported
 0013535,rule_2,YES,model,True,0.1305,0.0033,39.5455,explanation_supported
-0013537,rule_1,YES,model,True,0.2883,0.0177,16.2881,explanation_supported
-0013537,rule_2,YES,model,True,0.2656,0.0176,15.0909,explanation_supported
+0013537,rule_1,YES,model,True,0.2896,0.0178,16.2697,explanation_supported
+0013537,rule_2,YES,model,True,0.2669,0.0176,15.1648,explanation_supported
 0013538,rule_3,YES,model,True,0.348,0.2056,1.6926,explanation_supported
 0013540,rule_1,YES,model,True,0.2222,0.015,14.8133,explanation_supported
 0013540,rule_3,YES,model,True,0.6336,0.5721,1.1075,explanation_supported
@@ -3718,7 +3718,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0013590,rule_2,NO,none,,,,,no_usable_explanation
 0013593,rule_4,YES,model,True,0.2481,0.0011,225.5455,explanation_supported
 0013593,rule_1,NO,model,True,0.1756,0.0011,159.6364,explanation_supported
-0013602,rule_3,YES,model,True,0.4135,0.232,1.7823,explanation_supported
+0013602,rule_3,YES,model,True,0.4105,0.2316,1.7725,explanation_supported
 0013606,rule_1,YES,model,True,0.5288,0.1923,2.7499,explanation_supported
 0013606,rule_3,YES,model,True,0.4081,0.1947,2.0960,explanation_supported
 0013609,rule_1,YES,model,True,0.2148,0.0117,18.3590,explanation_supported
@@ -3734,7 +3734,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0013627,rule_1,YES,model,True,0.18,0.0076,23.6842,explanation_supported
 0013630,rule_1,YES,model,True,0.2199,0.0077,28.5584,explanation_supported
 0013630,rule_2,NO,none,,,,,no_usable_explanation
-0013631,rule_3,YES,model,True,0.2237,0.0168,13.3155,explanation_supported
+0013631,rule_3,YES,model,True,0.2225,0.0168,13.2440,explanation_supported
 0013639,rule_3,YES,model,True,0.1504,0.0144,10.4444,explanation_supported
 0013640,rule_1,YES,model,True,0.1774,0.0019,93.3684,explanation_supported
 0013640,rule_3,YES,model,True,0.2301,0.0786,2.9275,explanation_supported
@@ -3755,8 +3755,8 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0013677,rule_3,YES,model,True,0.3479,0.1879,1.8515,explanation_supported
 0013685,rule_1,NO,model,True,0.2356,0.0126,18.6984,explanation_supported
 0013685,rule_3,YES,none,,,,,no_usable_explanation
-0013686,rule_1,YES,model,True,0.3343,0.0304,10.9967,explanation_supported
-0013686,rule_2,YES,model,True,0.2913,0.0304,9.5822,explanation_supported
+0013686,rule_1,YES,model,True,0.3335,0.0304,10.9704,explanation_supported
+0013686,rule_2,YES,model,True,0.2908,0.0304,9.5658,explanation_supported
 0013692,rule_2,YES,none,,,,,no_usable_explanation
 0013694,rule_1,YES,model,True,0.2507,0.0032,78.3437,explanation_supported
 0013696,rule_2,YES,model,True,0.184,0.0037,49.7297,explanation_supported
@@ -3797,7 +3797,7 @@ image_id,rule_id,verdict,source,attention_available,mass_inside_region,region_ar
 0013795,rule_1,YES,model,True,0.1649,0.0016,103.0625,explanation_supported
 0013795,rule_2,NO,none,,,,,no_usable_explanation
 0013796,rule_1,YES,model,True,0.2219,0.019,11.6789,explanation_supported
-0013797,rule_3,YES,model,True,0.5834,0.4331,1.3470,explanation_supported
+0013797,rule_3,YES,model,True,0.5775,0.4324,1.3356,explanation_supported
 0013799,rule_3,YES,model,True,0.2662,0.0956,2.7845,explanation_supported
 0013807,rule_4,YES,model,True,0.1937,0.007,27.6714,explanation_supported
 0013807,rule_2,YES,model,True,0.1959,0.0072,27.2083,explanation_supported

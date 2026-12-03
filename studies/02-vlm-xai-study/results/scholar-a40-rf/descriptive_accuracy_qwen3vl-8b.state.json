@@ -1,0 +1,21 @@
+{
+  "ablation_positions": "preserved",
+  "attention_impl": "sdpa",
+  "backend": "hf",
+  "baseline_sha256": "a68c7a8c5e34f9bcf6f99d2b25fc37940152cdb6173205a1e3c841c1f3bc98af",
+  "box_convention": "norm1000",
+  "compute_dtype": "bfloat16",
+  "device": "NVIDIA A40",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "num_beams": 1
+  },
+  "manifest_sha256": "af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9",
+  "masking_methods": "black,tokens",
+  "max_pixels": 501760,
+  "model": "qwen3vl-8b",
+  "regions_sha256": "8f382724608cdf4a12b344986291187ac4823fa37ca91de9abefef754de40ae0",
+  "seed": 42,
+  "transformers": "5.20.2"
+}

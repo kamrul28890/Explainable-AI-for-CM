@@ -1,0 +1,35 @@
+Study 2 headline figures -- llava15-13b
+bootstrap 95% CI, 10000 resamples, reporting floor n=30
+
+Stage 2 - baseline
+------------------
+  sensitivity                      72.7% [70.3, 75.1] (n=1327)
+  specificity                      50.5% [48.6, 52.4] (n=2555)
+  false-alarm rate                 49.5% [47.6, 51.4] (n=2555)
+  YES share                        57.4% [55.9, 58.9] (n=3882)
+  parse rate                       100.0% [100.0, 100.0] (n=3882)
+
+Stage 2 - sensitivity by rule
+-----------------------------
+  rule_1                           74.5% [71.8, 77.1] (n=1001)
+  rule_2                           28.6% [19.0, 38.1] (n=84)
+  rule_3                           100.0% [100.0, 100.0] (n=172)
+  rule_4                           32.9% [21.4, 44.3] (n=70)
+
+Stage 3 - regions
+-----------------
+  no-region rate (all)             100.0% [100.0, 100.0] (n=3882)
+  no-region rate (YES only)        100.0% [100.0, 100.0] (n=2229)
+
+Stage 6 - stability
+-------------------
+  verdict unanimous (all reruns)   10.5% [8.5, 12.6] (n=800)
+  flickering region                3.4% [2.1, 4.6] (n=800)
+  region drift > 10% of diagonal   66.7% [0.0, 100.0] (n=3)  <-- below reporting floor of 30; illustrative only
+  unreadable reply                 3.2% [2.7, 3.8] (n=4000)
+  majority overturns baseline      27.3% [24.1, 30.4] (n=800)
+
+Stage 6 - unanimity by baseline verdict
+---------------------------------------
+  baseline YES                     6.5% [4.2, 9.0] (n=400)
+  baseline NO                      14.5% [11.2, 18.0] (n=400)

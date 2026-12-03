@@ -1,0 +1,12 @@
+== internvl35-8b: n=1320 YES rows with an annotated box; x1<x0 or y1<y0 in 0; median norm1000 area 0.0050 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.126   IoU>=0.3 12.8%
+  orig px xyxy     mean IoU 0.037   IoU>=0.3 1.5%
+  448px xyxy       mean IoU 0.009   IoU>=0.3 0.6%
+  norm1000 xywh    mean IoU 0.096   IoU>=0.3 8.1%
+  norm1000 yxyx    mean IoU 0.022   IoU>=0.3 0.7%
+== qwen3vl-8b: n=1317 YES rows with an annotated box; x1<x0 or y1<y0 in 0; median norm1000 area 0.0124 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.486   IoU>=0.3 65.0%
+  orig px xyxy     mean IoU 0.095   IoU>=0.3 11.1%
+  448px xyxy       mean IoU 0.006   IoU>=0.3 0.2%
+  norm1000 xywh    mean IoU 0.103   IoU>=0.3 9.6%
+  norm1000 yxyx    mean IoU 0.067   IoU>=0.3 5.9%

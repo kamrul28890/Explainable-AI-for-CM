@@ -1,0 +1,104 @@
+== chain s4 link 1  job 496332  successor 496338  host scholar-j003.rcac.purdue.edu
+== commit 71db1158  model qwen3vl-8b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage4: start 2026-11-28T16:43:05-05:00  (budget 12900s)
+maskable rows: 3173  (3132 YES, 41 NO controls)
+masking: black, tokens  calls: 6346
+loading qwen3vl-8b ...
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:03<40:20,  3.23s/it]Loading weights:   1%|          | 5/750 [00:03<06:26,  1.93it/s]Loading weights:   1%|          | 7/750 [00:03<04:26,  2.79it/s]Loading weights:   1%|▏         | 10/750 [00:03<02:42,  4.55it/s]Loading weights:   2%|▏         | 13/750 [00:03<01:48,  6.77it/s]Loading weights:   2%|▏         | 16/750 [00:04<01:48,  6.75it/s]Loading weights:   3%|▎         | 22/750 [00:04<01:04, 11.32it/s]Loading weights:   3%|▎         | 26/750 [00:04<00:50, 14.20it/s]Loading weights:   4%|▍         | 29/750 [00:04<00:52, 13.68it/s]Loading weights:   5%|▍         | 35/750 [00:04<00:35, 20.29it/s]Loading weights:   5%|▌         | 39/750 [00:05<00:45, 15.68it/s]Loading weights:   6%|▌         | 45/750 [00:05<00:32, 21.80it/s]Loading weights:   7%|▋         | 49/750 [00:05<00:36, 19.09it/s]Loading weights:   7%|▋         | 52/750 [00:05<00:34, 20.46it/s]Loading weights:   8%|▊         | 57/750 [00:05<00:27, 25.26it/s]Loading weights:   8%|▊         | 61/750 [00:06<00:41, 16.41it/s]Loading weights:   9%|▉         | 68/750 [00:06<00:29, 23.40it/s]Loading weights:  10%|▉         | 72/750 [00:07<00:42, 15.97it/s]Loading weights:  10%|█         | 78/750 [00:07<00:33, 20.20it/s]Loading weights:  11%|█         | 82/750 [00:07<00:37, 17.98it/s]Loading weights:  11%|█▏        | 85/750 [00:07<00:34, 19.15it/s]Loading weights:  12%|█▏        | 88/750 [00:07<00:38, 17.20it/s]Loading weights:  12%|█▏        | 91/750 [00:07<00:34, 18.97it/s]Loading weights:  13%|█▎        | 94/750 [00:08<00:50, 12.90it/s]Loading weights:  13%|█▎        | 98/750 [00:08<00:42, 15.41it/s]Loading weights:  14%|█▎        | 103/750 [00:08<00:47, 13.61it/s]Loading weights:  14%|█▍        | 105/750 [00:09<00:50, 12.75it/s]Loading weights:  15%|█▍        | 110/750 [00:09<00:37, 17.24it/s]Loading weights:  15%|█▌        | 114/750 [00:09<00:50, 12.71it/s]Loading weights:  15%|█▌        | 116/750 [00:09<00:51, 12.31it/s]Loading weights:  16%|█▌        | 121/750 [00:10<00:39, 15.98it/s]Loading weights:  17%|█▋        | 125/750 [00:10<00:35, 17.82it/s]Loading weights:  17%|█▋        | 128/750 [00:10<00:43, 14.33it/s]Loading weights:  17%|█▋        | 131/750 [00:10<00:42, 14.64it/s]Loading weights:  18%|█▊        | 136/750 [00:11<00:34, 17.76it/s]Loading weights:  18%|█▊        | 138/750 [00:11<00:42, 14.36it/s]Loading weights:  19%|█▉        | 145/750 [00:11<00:26, 22.53it/s]Loading weights:  20%|█▉        | 148/750 [00:12<00:58, 10.30it/s]Loading weights:  21%|██        | 155/750 [00:12<00:38, 15.64it/s]Loading weights:  21%|██        | 159/750 [00:12<00:42, 13.89it/s]Loading weights:  22%|██▏       | 162/750 [00:12<00:39, 14.81it/s]Loading weights:  22%|██▏       | 167/750 [00:13<00:31, 18.58it/s]Loading weights:  23%|██▎       | 170/750 [00:13<00:34, 16.75it/s]Loading weights:  23%|██▎       | 173/750 [00:13<00:32, 17.95it/s]Loading weights:  24%|██▍       | 179/750 [00:13<00:23, 24.02it/s]Loading weights:  24%|██▍       | 182/750 [00:13<00:33, 16.71it/s]Loading weights:  25%|██▌       | 188/750 [00:14<00:25, 21.83it/s]Loading weights:  25%|██▌       | 191/750 [00:14<00:27, 20.29it/s]Loading weights:  26%|██▌       | 194/750 [00:14<00:34, 16.07it/s]Loading weights:  27%|██▋       | 199/750 [00:14<00:26, 20.72it/s]Loading weights:  27%|██▋       | 202/750 [00:14<00:24, 22.21it/s]Loading weights:  27%|██▋       | 205/750 [00:15<00:34, 15.76it/s]Loading weights:  28%|██▊       | 210/750 [00:15<00:27, 19.86it/s]Loading weights:  28%|██▊       | 213/750 [00:15<00:26, 20.09it/s]Loading weights:  29%|██▉       | 216/750 [00:15<00:29, 17.92it/s]Loading weights:  30%|██▉       | 222/750 [00:15<00:21, 25.02it/s]Loading weights:  30%|███       | 226/750 [00:16<00:33, 15.80it/s]Loading weights:  31%|███       | 231/750 [00:16<00:25, 20.37it/s]Loading weights:  31%|███▏      | 235/750 [00:16<00:26, 19.71it/s]Loading weights:  32%|███▏      | 238/750 [00:16<00:35, 14.33it/s]Loading weights:  32%|███▏      | 243/750 [00:17<00:27, 18.76it/s]Loading weights:  33%|███▎      | 246/750 [00:17<00:27, 18.60it/s]Loading weights:  33%|███▎      | 249/750 [00:17<00:34, 14.62it/s]Loading weights:  34%|███▎      | 253/750 [00:17<00:28, 17.39it/s]Loading weights:  34%|███▍      | 257/750 [00:17<00:25, 19.34it/s]Loading weights:  35%|███▍      | 260/750 [00:18<00:30, 15.97it/s]Loading weights:  35%|███▌      | 265/750 [00:18<00:24, 20.10it/s]Loading weights:  36%|███▌      | 268/750 [00:18<00:23, 20.11it/s]Loading weights:  36%|███▌      | 271/750 [00:18<00:28, 16.60it/s]Loading weights:  37%|███▋      | 275/750 [00:18<00:24, 19.32it/s]Loading weights:  37%|███▋      | 279/750 [00:19<00:23, 19.74it/s]Loading weights:  38%|███▊      | 282/750 [00:19<00:30, 15.10it/s]Loading weights:  38%|███▊      | 286/750 [00:19<00:24, 18.88it/s]Loading weights:  39%|███▊      | 290/750 [00:19<00:20, 22.14it/s]Loading weights:  39%|███▉      | 293/750 [00:19<00:24, 18.67it/s]Loading weights:  40%|███▉      | 299/750 [00:19<00:17, 25.92it/s]Loading weights:  40%|████      | 303/750 [00:20<00:27, 16.50it/s]Loading weights:  41%|████      | 307/750 [00:20<00:27, 15.96it/s]Loading weights:  42%|████▏     | 312/750 [00:20<00:22, 19.20it/s]Loading weights:  42%|████▏     | 315/750 [00:21<00:28, 15.46it/s]Loading weights:  43%|████▎     | 321/750 [00:21<00:20, 20.79it/s]Loading weights:  43%|████▎     | 324/750 [00:21<00:31, 13.43it/s]Loading weights:  44%|████▎     | 327/750 [00:21<00:30, 13.91it/s]Loading weights:  44%|████▍     | 330/750 [00:22<00:27, 15.50it/s]Loading weights:  45%|████▍     | 334/750 [00:22<00:24, 17.09it/s]Loading weights:  45%|████▍     | 337/750 [00:22<00:28, 14.31it/s]Loading weights:  46%|████▌     | 342/750 [00:22<00:21, 18.59it/s]Loading weights:  46%|████▌     | 345/750 [00:22<00:21, 19.24it/s]Loading weights:  46%|████▋     | 348/750 [00:23<00:23, 17.16it/s]Loading weights:  47%|████▋     | 354/750 [00:23<00:17, 23.16it/s]Loading weights:  48%|████▊     | 357/750 [00:23<00:22, 17.60it/s]Loading weights:  48%|████▊     | 360/750 [00:23<00:20, 19.09it/s]Loading weights:  49%|████▊     | 364/750 [00:23<00:20, 19.25it/s]Loading weights:  49%|████▉     | 367/750 [00:24<00:20, 18.40it/s]Loading weights:  49%|████▉     | 370/750 [00:24<00:26, 14.62it/s]Loading weights:  50%|█████     | 375/750 [00:24<00:18, 19.84it/s]Loading weights:  50%|█████     | 378/750 [00:24<00:20, 18.48it/s]Loading weights:  51%|█████     | 381/750 [00:25<00:29, 12.69it/s]Loading weights:  52%|█████▏    | 387/750 [00:25<00:19, 18.69it/s]Loading weights:  52%|█████▏    | 390/750 [00:25<00:23, 15.44it/s]Loading weights:  52%|█████▏    | 393/750 [00:25<00:24, 14.40it/s]Loading weights:  53%|█████▎    | 397/750 [00:25<00:19, 17.91it/s]Loading weights:  54%|█████▍    | 407/750 [00:26<00:10, 31.97it/s]Loading weights:  56%|█████▌    | 420/750 [00:26<00:06, 50.61it/s]Loading weights:  57%|█████▋    | 429/750 [00:26<00:07, 44.69it/s]Loading weights:  59%|█████▊    | 439/750 [00:26<00:06, 48.68it/s]Loading weights:  59%|█████▉    | 445/750 [00:26<00:09, 32.28it/s]Loading weights:  61%|██████    | 459/750 [00:27<00:06, 47.24it/s]Loading weights:  63%|██████▎   | 471/750 [00:27<00:04, 59.30it/s]Loading weights:  67%|██████▋   | 499/750 [00:27<00:02, 102.07it/s]Loading weights:  70%|███████   | 525/750 [00:27<00:01, 134.27it/s]Loading weights:  72%|███████▏  | 543/750 [00:27<00:01, 134.78it/s]Loading weights:  75%|███████▌  | 563/750 [00:27<00:01, 147.51it/s]Loading weights:  79%|███████▉  | 596/750 [00:27<00:00, 190.30it/s]Loading weights:  84%|████████▍ | 632/750 [00:27<00:00, 229.55it/s]Loading weights:  88%|████████▊ | 659/750 [00:27<00:00, 222.13it/s]Loading weights:  91%|█████████ | 683/750 [00:28<00:00, 219.43it/s]Loading weights:  94%|█████████▍| 706/750 [00:28<00:00, 202.75it/s]Loading weights:  97%|█████████▋| 728/750 [00:28<00:00, 151.91it/s]Loading weights:  99%|█████████▉| 746/750 [00:28<00:00, 99.90it/s] Loading weights: 100%|██████████| 750/750 [00:28<00:00, 25.99it/s]
+     100 done       0 skipped     0 errors  |  median 2.2s
+     200 done       0 skipped     0 errors  |  median 2.1s
+     300 done       0 skipped     0 errors  |  median 2.1s
+     400 done       0 skipped     0 errors  |  median 2.1s
+     500 done       0 skipped     0 errors  |  median 2.1s
+     600 done       0 skipped     0 errors  |  median 2.1s
+     700 done       0 skipped     0 errors  |  median 2.1s
+     800 done       0 skipped     0 errors  |  median 2.1s
+     900 done       0 skipped     0 errors  |  median 2.1s
+    1000 done       0 skipped     0 errors  |  median 2.1s
+    1100 done       0 skipped     0 errors  |  median 2.1s
+    1200 done       0 skipped     0 errors  |  median 2.1s
+    1300 done       0 skipped     0 errors  |  median 2.1s
+    1400 done       0 skipped     0 errors  |  median 2.1s
+    1500 done       0 skipped     0 errors  |  median 2.1s
+    1600 done       0 skipped     0 errors  |  median 2.1s
+    1700 done       0 skipped     0 errors  |  median 2.1s
+    1800 done       0 skipped     0 errors  |  median 2.1s
+    1900 done       0 skipped     0 errors  |  median 2.1s
+    2000 done       0 skipped     0 errors  |  median 2.1s
+    2100 done       0 skipped     0 errors  |  median 2.1s
+    2200 done       0 skipped     0 errors  |  median 2.1s
+    2300 done       0 skipped     0 errors  |  median 2.1s
+    2400 done       0 skipped     0 errors  |  median 2.1s
+    2500 done       0 skipped     0 errors  |  median 2.1s
+    2600 done       0 skipped     0 errors  |  median 2.1s
+    2700 done       0 skipped     0 errors  |  median 2.1s
+    2800 done       0 skipped     0 errors  |  median 2.1s
+    2900 done       0 skipped     0 errors  |  median 2.1s
+    3000 done       0 skipped     0 errors  |  median 2.1s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 430, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 402, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 334, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 317, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 207, in work
+    ans = backend.answer_masked(image, row["rule_id"], box, method=method)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 207, in answer_masked
+    out = self.answer(masked, rule_id, **kw)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 190, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/generation/utils.py", line 2989, in generate
+    result = decoding_method(
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/generation/utils.py", line 3217, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1364, in forward
+    outputs = self.model(
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1239, in forward
+    outputs = self.language_model(
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 822, in forward
+    layer_outputs = decoder_layer(
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 591, in forward
+    hidden_states = self.post_attention_layernorm(hidden_states)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 433, in forward
+    return self.weight * hidden_states.to(input_dtype)
+  File "/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1954, in __getattr__
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+KeyboardInterrupt
+-- stage4: rc=124  2026-11-28T20:18:06-05:00
+== chain s4 out of time; successor 496338 resumes

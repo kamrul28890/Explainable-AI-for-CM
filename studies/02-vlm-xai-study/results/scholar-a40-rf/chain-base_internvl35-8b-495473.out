@@ -1,0 +1,592 @@
+== chain base link 1  job 495473  successor 495551  host scholar-j000.rcac.purdue.edu
+== commit 94fb8582  model internvl35-8b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-11-26T05:57:46-05:00  (budget 12899s)
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+..........................................FFF........................... [ 44%]
+FFx..........................................................FF.FFF..... [ 59%]
+........................................................................ [ 74%]
+........................................................................ [ 89%]
+.....................................................                    [100%]
+=================================== FAILURES ===================================
+___________ test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14c7a6ac8370>
+
+    def test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers(monkeypatch):
+        from xai_vlm.backends.hf import HFVLMBackend
+        from xai_vlm.backends.load import backend_class
+        from xai_vlm.backends.qwen import QwenBackend
+        monkeypatch.setattr(config, "BACKEND", "legacy")
+>       assert backend_class("qwen7b-4bit") is QwenBackend
+
+tests/test_hf_backend.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tier = 'qwen7b-4bit'
+
+    def backend_class(tier: str):
+        config.resolve_tier(tier)          # an unknown tier fails before any import
+        if config.uses_legacy_backend(tier):
+            if config.ABLATION_POSITIONS != "legacy":
+>               raise ValueError(f"XAI_ABLATION_POSITIONS={config.ABLATION_POSITIONS} is only "
+                                 f"implemented in the shared backend; run {tier} with XAI_BACKEND=hf")
+E               ValueError: XAI_ABLATION_POSITIONS=preserved is only implemented in the shared backend; run qwen7b-4bit with XAI_BACKEND=hf
+
+src/xai_vlm/backends/load.py:15: ValueError
+__________ test_backend_fingerprint_is_empty_only_for_the_frozen_path __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14c7880979a0>
+
+    def test_backend_fingerprint_is_empty_only_for_the_frozen_path(monkeypatch):
+        monkeypatch.setattr(config, "BACKEND", "legacy")
+>       assert config.backend_fingerprint("qwen7b-4bit") == {}
+E       AssertionError: assert {'transformer...: 'preserved'} == {}
+E         
+E         Left contains 2 more items:
+E         {'ablation_positions': 'preserved', 'transformers': '5.20.2'}
+E         Use -v to get more diff
+
+tests/test_hf_backend.py:140: AssertionError
+__________ test_a_library_other_than_environment_As_is_fingerprinted ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14c7880e3fd0>
+
+    def test_a_library_other_than_environment_As_is_fingerprinted(monkeypatch):
+        monkeypatch.setattr(config, "BACKEND", "legacy")
+        monkeypatch.setattr(config, "transformers_version", lambda: config.FROZEN_TRANSFORMERS)
+>       assert config.backend_fingerprint("qwen7b-bf16") == {}
+E       AssertionError: assert {'ablation_po...: 'preserved'} == {}
+E         
+E         Left contains 1 more item:
+E         {'ablation_positions': 'preserved'}
+E         Use -v to get more diff
+
+tests/test_hf_backend.py:150: AssertionError
+____________________ test_token_ablation_records_provenance ____________________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x14c7a6e9ead0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C5AD5D3400>
+
+    def test_token_ablation_records_provenance(backend, photo):
+>       a = backend.answer_masked(photo, "rule_1", (100, 100, 400, 400), method="tokens")
+
+tests/test_hf_backend_gpu.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/hf.py:211: in answer_masked
+    return self._answer_token_ablated(image, rule_id, snapped, **kw)
+src/xai_vlm/backends/hf.py:288: in _answer_token_ablated
+    raw = self._generate_from_embeds(inputs, keep, **kw)
+src/xai_vlm/backends/hf.py:247: in _generate_from_embeds
+    embeds = self.adapter.multimodal_embeds(inputs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xai_vlm.backends.families.Qwen25VLAdapter object at 0x14c7a6e9ec80>
+inputs = {'input_ids': tensor([[151644,   8948,    198,   2610,    525,    264,  10950,  17847,     13,
+         151645,    198...  ..., -0.4279, -0.3426, -0.1720]],
+       device='cuda:0'), 'image_grid_thw': tensor([[ 1, 42, 58]], device='cuda:0')}
+
+    def multimodal_embeds(self, inputs):
+        # See QwenBackend._multimodal_embeds: the placeholder embeddings must be
+        # replaced by the vision features, under inference mode (memory).
+        import torch
+        with torch.inference_mode():
+            embeds = self._embed()(inputs["input_ids"])
+            image_embeds = self._visual()(
+                inputs["pixel_values"], grid_thw=inputs["image_grid_thw"]
+>           ).to(embeds.device, embeds.dtype)
+E           AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'to'
+
+src/xai_vlm/backends/families.py:185: AttributeError
+___________ test_embeds_path_with_nothing_removed_is_the_clean_reply ___________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x14c7a6e9ead0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C5AD5E2E30>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14c5ad5e23b0>
+
+    def test_embeds_path_with_nothing_removed_is_the_clean_reply(backend, photo, monkeypatch):
+        # Calls the embeds path directly: _answer_token_ablated short-cuts to answer()
+        # when nothing is dropped, so going through it would pass trivially.
+        monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+>       for rule_id, (embeds_reply, clean_reply) in _embeds_replies(backend, photo).items():
+
+tests/test_hf_backend_gpu.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_hf_backend_gpu.py:72: in _embeds_replies
+    out[rule_id] = (backend._generate_from_embeds(inputs, keep),
+src/xai_vlm/backends/hf.py:247: in _generate_from_embeds
+    embeds = self.adapter.multimodal_embeds(inputs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xai_vlm.backends.families.Qwen25VLAdapter object at 0x14c7a6e9ec80>
+inputs = {'input_ids': tensor([[151644,   8948,    198,   2610,    525,    264,  10950,  17847,     13,
+         151645,    198...  ..., -0.4279, -0.3426, -0.1720]],
+       device='cuda:0'), 'image_grid_thw': tensor([[ 1, 42, 58]], device='cuda:0')}
+
+    def multimodal_embeds(self, inputs):
+        # See QwenBackend._multimodal_embeds: the placeholder embeddings must be
+        # replaced by the vision features, under inference mode (memory).
+        import torch
+        with torch.inference_mode():
+            embeds = self._embed()(inputs["input_ids"])
+            image_embeds = self._visual()(
+                inputs["pixel_values"], grid_thw=inputs["image_grid_thw"]
+>           ).to(embeds.device, embeds.dtype)
+E           AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'to'
+
+src/xai_vlm/backends/families.py:185: AttributeError
+_____________ test_attention_is_a_normalised_grid_or_honestly_none _____________
+
+backend = <xai_vlm.backends.qwen.QwenBackend object at 0x14c5ad5cd180>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C78443E5F0>
+
+    def test_attention_is_a_normalised_grid_or_honestly_none(backend, photo):
+>       att = backend.attention(photo, "rule_1")
+
+tests/test_qwen_backend.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/qwen.py:284: in attention
+    out = self.model(
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/utils/generic.py:943: in wrapper
+    output = func(self, *args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1382: in forward
+    outputs = self.model(
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/utils/generic.py:943: in wrapper
+    output = func(self, *args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1239: in forward
+    position_ids = self.compute_3d_position_ids(
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1149: in compute_3d_position_ids
+    position_ids, rope_deltas = self.get_rope_index(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen2_5_VLModel(
+  (visual): Qwen2_5_VisionTransformerPretrainedModel(
+    (patch_embed): Qwen2_5_VisionPatchEmbed(
+  ...06)
+      )
+    )
+    (norm): Qwen2_5_VLRMSNorm((3584,), eps=1e-06)
+    (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+  )
+)
+input_ids = tensor([[151644,   8948,    198,   2610,    525,    264,  10950,  17847,     13,
+         151645,    198, 151644,    8...1,
+            220,     19,     20,     17,    340,  11692,  39351,     25,  14080,
+         151645]], device='cuda:0')
+mm_token_type_ids = tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1..., 0,
+         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+         0, 0]], device='cuda:0')
+image_grid_thw = tensor([[ 1, 42, 58]], device='cuda:0'), video_grid_thw = None
+second_per_grid_ts = <list_iterator object at 0x14c5ad595690>
+attention_mask = tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1... 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+       device='cuda:0')
+kwargs = {}
+
+    def get_rope_index(
+        self,
+        input_ids: torch.LongTensor,
+        mm_token_type_ids: torch.IntTensor,
+        image_grid_thw: torch.LongTensor | None = None,
+        video_grid_thw: torch.LongTensor | None = None,
+        second_per_grid_ts: torch.Tensor | None = None,
+        attention_mask: torch.Tensor | None = None,
+        **kwargs,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """
+        Calculate the 3D rope index based on image and video's sizes. The utility expects a `vision + text`
+        sequence and will error out otherwise. For pure text sequence, please rely on model's auto-inferred
+        position ids. In a mixed vision + text sequence, vision tokens use 3D RoPE (temporal, height, width)
+        while text tokens use standard 1D RoPE.
+    
+        Example:
+            Temporal patches: 3; Height patches: 2; Width patches: 2
+            Each vision input results in (temporal x height × width) positions. Here: 3 x 2 × 2 = 12 positions total.
+    
+            Temporal position IDs are spaced by:
+                `interval = tokens_per_second * temporal_patch_size / fps`
+    
+                If fps = 1; tokens_per_second = 25; temporal_patch_size = 2, temporal IDs increase by 50 for each temporal patch:
+                `[0, 0, 0, 0, 50, 50, 50, 50, 100, 100, 100, 100]`
+    
+            Height IDs repeat per row: `[0, 0, 1, 1, ...]`
+            Width IDs alternate per column: `[0, 1, 0, 1, ...]`
+            Text tokens follow standard 1D RoPE and the position IDs grow consequently with a step of `1`
+    
+        Args:
+            input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`):
+                Indices of input sequence tokens in the vocabulary. Padding will be ignored by default should you provide
+                it.
+            mm_token_type_ids (`torch.IntTensor` of shape `(batch_size, sequence_length)`):
+                Token type ids matching each modality to a different value in the input sequence, i.e. text (0), image (1), video (2).
+            image_grid_thw (`torch.LongTensor` of shape `(num_images, 3)`, *optional*):
+                The temporal, height and width of feature shape of each image in LLM.
+            video_grid_thw (`torch.LongTensor` of shape `(num_videos, 3)`, *optional*):
+                The temporal, height and width of feature shape of each video in LLM.
+            second_per_grid_ts (`torch.Tensor` of shape `(num_videos)`, *optional*):
+                The time interval (in seconds) for each grid along the temporal dimension in the 3D position IDs.
+            attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*):
+                Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:
+    
+                - 1 for tokens that are **not masked**,
+                - 0 for tokens that are **masked**.
+    
+        Returns:
+            position_ids (`torch.LongTensor` of shape `(3, batch_size, sequence_length)`)
+            mrope_position_deltas (`torch.Tensor` of shape `(batch_size)`)
+        """
+        spatial_merge_size = self.config.vision_config.spatial_merge_size
+        tokens_per_second = self.config.vision_config.tokens_per_second
+    
+        mrope_position_deltas = []
+        position_ids = torch.zeros(
+            3,
+            input_ids.shape[0],
+            input_ids.shape[1],
+            dtype=input_ids.dtype,
+            device=input_ids.device,
+        )
+        grid_iters = {
+            1: iter(image_grid_thw) if image_grid_thw is not None else None,
+            2: iter(video_grid_thw) if video_grid_thw is not None else None,
+        }
+        second_per_grid_ts = (
+            iter(second_per_grid_ts) if second_per_grid_ts is not None else iter([1] * input_ids.shape[1])
+        )
+        for batch_idx, current_input_ids in enumerate(input_ids):
+            input_token_type = mm_token_type_ids[batch_idx]
+            if attention_mask is not None:
+                current_input_ids = current_input_ids[attention_mask[batch_idx].bool()]
+>               input_token_type = input_token_type[attention_mask[batch_idx].bool()]
+E               IndexError: The shape of the mask [766] at index 0 does not match the shape of the indexed tensor [722] at index 0
+
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1015: IndexError
+----------------------------- Captured stderr call -----------------------------
+[transformers] `sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+------------------------------ Captured log call -------------------------------
+WARNING  transformers.integrations.sdpa_attention:logging.py:340 `sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+____________ test_attention_grid_matches_the_images_real_token_grid ____________
+
+backend = <xai_vlm.backends.qwen.QwenBackend object at 0x14c5ad5cd180>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C604C72710>
+
+    def test_attention_grid_matches_the_images_real_token_grid(backend, photo):
+        # The map must be the image's actual grid (21x29 for 1200x900 at the pinned
+        # budget), not a square derived from the pixel budget. A square map would
+        # misplace every attention value below the first row.
+>       att = backend.attention(photo, "rule_1")
+
+tests/test_qwen_backend.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/qwen.py:284: in attention
+    out = self.model(
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/utils/generic.py:943: in wrapper
+    output = func(self, *args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1382: in forward
+    outputs = self.model(
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/utils/generic.py:943: in wrapper
+    output = func(self, *args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1239: in forward
+    position_ids = self.compute_3d_position_ids(
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1149: in compute_3d_position_ids
+    position_ids, rope_deltas = self.get_rope_index(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen2_5_VLModel(
+  (visual): Qwen2_5_VisionTransformerPretrainedModel(
+    (patch_embed): Qwen2_5_VisionPatchEmbed(
+  ...06)
+      )
+    )
+    (norm): Qwen2_5_VLRMSNorm((3584,), eps=1e-06)
+    (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+  )
+)
+input_ids = tensor([[151644,   8948,    198,   2610,    525,    264,  10950,  17847,     13,
+         151645,    198, 151644,    8...1,
+            220,     19,     20,     17,    340,  11692,  39351,     25,  14080,
+         151645]], device='cuda:0')
+mm_token_type_ids = tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1..., 0,
+         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+         0, 0]], device='cuda:0')
+image_grid_thw = tensor([[ 1, 42, 58]], device='cuda:0'), video_grid_thw = None
+second_per_grid_ts = <list_iterator object at 0x14c604c70df0>
+attention_mask = tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1... 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+       device='cuda:0')
+kwargs = {}
+
+    def get_rope_index(
+        self,
+        input_ids: torch.LongTensor,
+        mm_token_type_ids: torch.IntTensor,
+        image_grid_thw: torch.LongTensor | None = None,
+        video_grid_thw: torch.LongTensor | None = None,
+        second_per_grid_ts: torch.Tensor | None = None,
+        attention_mask: torch.Tensor | None = None,
+        **kwargs,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """
+        Calculate the 3D rope index based on image and video's sizes. The utility expects a `vision + text`
+        sequence and will error out otherwise. For pure text sequence, please rely on model's auto-inferred
+        position ids. In a mixed vision + text sequence, vision tokens use 3D RoPE (temporal, height, width)
+        while text tokens use standard 1D RoPE.
+    
+        Example:
+            Temporal patches: 3; Height patches: 2; Width patches: 2
+            Each vision input results in (temporal x height × width) positions. Here: 3 x 2 × 2 = 12 positions total.
+    
+            Temporal position IDs are spaced by:
+                `interval = tokens_per_second * temporal_patch_size / fps`
+    
+                If fps = 1; tokens_per_second = 25; temporal_patch_size = 2, temporal IDs increase by 50 for each temporal patch:
+                `[0, 0, 0, 0, 50, 50, 50, 50, 100, 100, 100, 100]`
+    
+            Height IDs repeat per row: `[0, 0, 1, 1, ...]`
+            Width IDs alternate per column: `[0, 1, 0, 1, ...]`
+            Text tokens follow standard 1D RoPE and the position IDs grow consequently with a step of `1`
+    
+        Args:
+            input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`):
+                Indices of input sequence tokens in the vocabulary. Padding will be ignored by default should you provide
+                it.
+            mm_token_type_ids (`torch.IntTensor` of shape `(batch_size, sequence_length)`):
+                Token type ids matching each modality to a different value in the input sequence, i.e. text (0), image (1), video (2).
+            image_grid_thw (`torch.LongTensor` of shape `(num_images, 3)`, *optional*):
+                The temporal, height and width of feature shape of each image in LLM.
+            video_grid_thw (`torch.LongTensor` of shape `(num_videos, 3)`, *optional*):
+                The temporal, height and width of feature shape of each video in LLM.
+            second_per_grid_ts (`torch.Tensor` of shape `(num_videos)`, *optional*):
+                The time interval (in seconds) for each grid along the temporal dimension in the 3D position IDs.
+            attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*):
+                Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:
+    
+                - 1 for tokens that are **not masked**,
+                - 0 for tokens that are **masked**.
+    
+        Returns:
+            position_ids (`torch.LongTensor` of shape `(3, batch_size, sequence_length)`)
+            mrope_position_deltas (`torch.Tensor` of shape `(batch_size)`)
+        """
+        spatial_merge_size = self.config.vision_config.spatial_merge_size
+        tokens_per_second = self.config.vision_config.tokens_per_second
+    
+        mrope_position_deltas = []
+        position_ids = torch.zeros(
+            3,
+            input_ids.shape[0],
+            input_ids.shape[1],
+            dtype=input_ids.dtype,
+            device=input_ids.device,
+        )
+        grid_iters = {
+            1: iter(image_grid_thw) if image_grid_thw is not None else None,
+            2: iter(video_grid_thw) if video_grid_thw is not None else None,
+        }
+        second_per_grid_ts = (
+            iter(second_per_grid_ts) if second_per_grid_ts is not None else iter([1] * input_ids.shape[1])
+        )
+        for batch_idx, current_input_ids in enumerate(input_ids):
+            input_token_type = mm_token_type_ids[batch_idx]
+            if attention_mask is not None:
+                current_input_ids = current_input_ids[attention_mask[batch_idx].bool()]
+>               input_token_type = input_token_type[attention_mask[batch_idx].bool()]
+E               IndexError: The shape of the mask [766] at index 0 does not match the shape of the indexed tensor [722] at index 0
+
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py:1015: IndexError
+______________ test_multimodal_embeds_actually_contain_the_image _______________
+
+backend = <xai_vlm.backends.qwen.QwenBackend object at 0x14c5ad5cd180>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C605FF6440>
+
+    def test_multimodal_embeds_actually_contain_the_image(backend, photo):
+        # Guards the failure that would make ablation meaningless: if embeddings were
+        # built from input_ids alone, image slots would hold a single repeated
+        # placeholder vector and the model would see nothing.
+        inputs = backend._build_inputs(photo, "test")
+        pos = backend.image_token_positions(inputs)
+>       merged = backend._multimodal_embeds(inputs)
+
+tests/test_qwen_backend.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/qwen.py:246: in _multimodal_embeds
+    embeds = self.model.model.embed_tokens(inputs["input_ids"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen2_5_VLModel(
+  (visual): Qwen2_5_VisionTransformerPretrainedModel(
+    (patch_embed): Qwen2_5_VisionPatchEmbed(
+  ...06)
+      )
+    )
+    (norm): Qwen2_5_VLRMSNorm((3584,), eps=1e-06)
+    (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+  )
+)
+name = 'embed_tokens'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'Qwen2_5_VLModel' object has no attribute 'embed_tokens'
+
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1967: AttributeError
+_________ test_token_ablation_returns_an_answer_and_records_provenance _________
+
+backend = <xai_vlm.backends.qwen.QwenBackend object at 0x14c5ad5cd180>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C5AD60BDC0>
+
+    def test_token_ablation_returns_an_answer_and_records_provenance(backend, photo):
+>       a = backend.answer_masked(photo, "rule_1", (192, 549, 276, 765), method="tokens")
+
+tests/test_qwen_backend.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/qwen.py:166: in answer_masked
+    return self._answer_token_ablated(image, rule_id, snapped, **kw)
+src/xai_vlm/backends/qwen.py:356: in _answer_token_ablated
+    embeds = self._multimodal_embeds(inputs)
+src/xai_vlm/backends/qwen.py:246: in _multimodal_embeds
+    embeds = self.model.model.embed_tokens(inputs["input_ids"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen2_5_VLModel(
+  (visual): Qwen2_5_VisionTransformerPretrainedModel(
+    (patch_embed): Qwen2_5_VisionPatchEmbed(
+  ...06)
+      )
+    )
+    (norm): Qwen2_5_VLRMSNorm((3584,), eps=1e-06)
+    (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+  )
+)
+name = 'embed_tokens'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'Qwen2_5_VLModel' object has no attribute 'embed_tokens'
+
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1967: AttributeError
+__________ test_ablating_everything_changes_the_answer_or_degrades_it __________
+
+backend = <xai_vlm.backends.qwen.QwenBackend object at 0x14c5ad5cd180>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14C604CF0340>
+
+    def test_ablating_everything_changes_the_answer_or_degrades_it(backend, photo):
+        # Sanity check on the mechanism: removing the entire image should not leave
+        # the model equally confident about a visual question.
+>       full = backend.answer_masked(photo, "rule_1", (0, 0, photo.width, photo.height),
+                                     method="tokens")
+
+tests/test_qwen_backend.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/qwen.py:166: in answer_masked
+    return self._answer_token_ablated(image, rule_id, snapped, **kw)
+src/xai_vlm/backends/qwen.py:356: in _answer_token_ablated
+    embeds = self._multimodal_embeds(inputs)
+src/xai_vlm/backends/qwen.py:246: in _multimodal_embeds
+    embeds = self.model.model.embed_tokens(inputs["input_ids"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen2_5_VLModel(
+  (visual): Qwen2_5_VisionTransformerPretrainedModel(
+    (patch_embed): Qwen2_5_VisionPatchEmbed(
+  ...06)
+      )
+    )
+    (norm): Qwen2_5_VLRMSNorm((3584,), eps=1e-06)
+    (rotary_emb): Qwen2_5_VLRotaryEmbedding()
+  )
+)
+name = 'embed_tokens'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'Qwen2_5_VLModel' object has no attribute 'embed_tokens'
+
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1967: AttributeError
+=============================== warnings summary ===============================
+tests/test_hf_backend_gpu.py: 14 warnings
+  /scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_hf_backend_gpu.py: 6 warnings
+tests/test_qwen_backend.py: 10 warnings
+  /scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_hf_backend.py::test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers
+FAILED tests/test_hf_backend.py::test_backend_fingerprint_is_empty_only_for_the_frozen_path
+FAILED tests/test_hf_backend.py::test_a_library_other_than_environment_As_is_fingerprinted
+FAILED tests/test_hf_backend_gpu.py::test_token_ablation_records_provenance
+FAILED tests/test_hf_backend_gpu.py::test_embeds_path_with_nothing_removed_is_the_clean_reply
+FAILED tests/test_qwen_backend.py::test_attention_is_a_normalised_grid_or_honestly_none
+FAILED tests/test_qwen_backend.py::test_attention_grid_matches_the_images_real_token_grid
+FAILED tests/test_qwen_backend.py::test_multimodal_embeds_actually_contain_the_image
+FAILED tests/test_qwen_backend.py::test_token_ablation_returns_an_answer_and_records_provenance
+FAILED tests/test_qwen_backend.py::test_ablating_everything_changes_the_answer_or_degrades_it
+-- cpu_and_gpu_tests: rc=1  2026-11-26T05:59:24-05:00
+chain base failed rc=1 in job 495473
