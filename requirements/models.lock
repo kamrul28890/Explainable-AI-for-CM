@@ -60,3 +60,4 @@ llava15-13b   llava-hf/llava-1.5-13b-hf                   5dda2880bda009266dda7c
 internvl35-8b OpenGVLab/InternVL3_5-8B-HF                 741a7d03020411e666c6109218ab71e08151ef86  # downloaded to Scholar 2026-11-24 (dl_internvl35.log)
 qwen35-9b     Qwen/Qwen3.5-9B                             c202236235762e1c871ad0ccb60c8ee5ba337b9a  # on Scholar, revision verified from download metadata 2026-12-02
 gemma4-12b    google/gemma-4-12b-it                       43c9d014b231474fa7212dbb48a762566c2b255d  # downloaded to Scholar 2026-12-02 (dl_gemma4.log)
+minicpmv45-8b openbmb/MiniCPM-V-4_5                       14a2004908140699317e2109e90573c1e6323c36  # on Scholar, revision verified from download metadata 2026-12-03

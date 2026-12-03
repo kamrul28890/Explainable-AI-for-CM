@@ -68,6 +68,11 @@ class Adapter:
     def build_inputs(self, image: Image.Image, prompt: str):
         raise NotImplementedError
 
+    def generate(self, inputs, **gen):
+        """The reply's token ids, prompt excluded."""
+        out = self.model.generate(**inputs, **gen)
+        return out[:, inputs["input_ids"].shape[1]:]
+
     def input_size(self, inputs, image: Image.Image) -> Optional[tuple[int, int]]:
         """(width, height) of the frame an input_px model states boxes in."""
         return None
@@ -438,6 +443,49 @@ class Gemma4Adapter(HFChatAdapter):
         return self.grid(self.build_inputs(self.prepare_image(image), "")) or (0, 0)
 
 
+class MiniCPMVAdapter(Adapter):
+    """MiniCPM-V 4.5 (environment B, custom code written for transformers 4.51). The
+    image is cut into slices, so box-only (D4). Inputs are built as its own chat()
+    builds them; generation is the shared greedy decode, not chat()'s beam search."""
+
+    family = "minicpmv"
+
+    def load(self, source, *, dtype, quantization_config, attn_implementation):
+        from transformers import AutoProcessor
+        from transformers.dynamic_module_utils import get_class_from_dynamic_module
+        base = get_class_from_dynamic_module("modeling_minicpmv.MiniCPMV", source)
+
+        class MiniCPMV(base):
+            def __init__(self, config):
+                super().__init__(config)
+                self.post_init()       # the 4.51-era __init__ skips it; 5.x loading needs it
+
+        self.model = MiniCPMV.from_pretrained(
+            source, quantization_config=quantization_config, **dtype_kwarg(dtype),
+            attn_implementation=attn_implementation).eval().to("cuda")
+        self.processor = AutoProcessor.from_pretrained(source, trust_remote_code=True)
+
+    def build_inputs(self, image, prompt):
+        msgs = [{"role": "user", "content": "(<image>./</image>)\n" + prompt}]
+        text = self.processor.tokenizer.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        inputs = self.processor([text], [[image]], return_tensors="pt", max_length=16384)
+        inputs = inputs.to(self.model.device)
+        inputs.pop("image_sizes")
+        return inputs
+
+    def generate(self, inputs, **gen):
+        # Its generate() decodes from embeddings, so it returns the new tokens only.
+        return self.model.generate(**inputs, tokenizer=self.processor.tokenizer, **gen)
+
+    def image_token_positions(self, inputs):
+        import torch
+        return torch.zeros(0, dtype=torch.long)    # slices: no grid to read
+
+    def patch_grid(self, image):
+        return (0, 0)
+
+
 class LlavaAdapter(Adapter):
     """LLaVA-1.5 (environment A). The photo is padded to a centred square with the
     processor's mean colour (LLaVA-1.5's expand2square, how it was trained), so the
@@ -575,4 +623,5 @@ ADAPTERS: dict[str, type[Adapter]] = {
     LlavaAdapter.family: LlavaAdapter,
     InternVLAdapter.family: InternVLAdapter,
     Gemma4Adapter.family: Gemma4Adapter,
+    MiniCPMVAdapter.family: MiniCPMVAdapter,
 }

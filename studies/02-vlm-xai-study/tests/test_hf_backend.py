@@ -455,3 +455,71 @@ def test_gemma4_thinking_is_off_and_patch_grid_is_the_runs_grid():
     a.processor = _Proc()
     assert a.patch_grid(Image.new("RGB", (1200, 900))) == (15, 20)
     assert seen["enable_thinking"] is False and seen["tokenize"] is True
+
+
+# ------------------------------------------------------------------ MiniCPM-V 4.5
+def test_minicpm_is_registered_as_box_only_in_environment_b():
+    """Roster 11. Custom code; the image is sliced (up to 9 slices), so no single grid (D4)."""
+    s = MODEL_TIERS["minicpmv45-8b"]
+    assert (s.family, s.box_convention, s.supports_attention, s.env, s.quantization) == \
+        ("minicpmv", "norm1000", False, "B", "none")
+    assert s.repo_id == "openbmb/MiniCPM-V-4_5"
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["minicpmv45-8b", s.repo_id, "14a2004908140699317e2109e90573c1e6323c36"]
+               for line in lock.splitlines())
+
+
+def _minicpm_backend(new_tokens):
+    """MiniCPM's own generate() needs tokenizer= and returns only the new tokens."""
+    from xai_vlm.backends.hf import HFVLMBackend
+    seen = {}
+
+    class _Tok:
+        def apply_chat_template(self, msgs, **kw):
+            seen["msgs"], seen["template"] = msgs, kw
+            return "PROMPT"
+
+    class _Proc:
+        tokenizer = _Tok()
+
+        def __call__(self, texts, images, **kw):
+            seen["texts"], seen["images"] = texts, images
+            return _Inputs(input_ids=torch.tensor([[7, 7, 7]]), image_sizes=[[(1, 1)]])
+
+        def batch_decode(self, ids, **kw):
+            return ["|".join(map(str, ids[0].tolist()))]
+
+    class _Inputs(dict):
+        def to(self, *a):
+            return self
+
+    class _Model:
+        device = "cpu"
+
+        def generate(self, **kw):
+            seen["generate"] = kw
+            return torch.tensor([new_tokens])
+
+    b = HFVLMBackend.for_testing("minicpmv45-8b", model=_Model(), processor=_Proc())
+    return b, seen
+
+
+def test_minicpm_inputs_follow_its_own_chat_with_thinking_off():
+    b, seen = _minicpm_backend([1])
+    inputs = b.adapter.build_inputs(IMG, "Q")
+    assert seen["msgs"] == [{"role": "user", "content": "(<image>./</image>)\nQ"}]
+    assert seen["template"]["enable_thinking"] is False and seen["template"]["tokenize"] is False
+    assert seen["texts"] == ["PROMPT"] and seen["images"] == [[IMG]]
+    assert "image_sizes" not in inputs                # chat() drops it before generate()
+    assert b.adapter.grid(inputs) is None and b.adapter.patch_grid(None) == (0, 0)
+    assert len(b.adapter.image_token_positions(inputs)) == 0
+
+
+def test_minicpm_reply_is_every_returned_token_decoded_greedily():
+    """Its generate() returns only new tokens: none may be trimmed as 'prompt'."""
+    b, seen = _minicpm_backend([11, 12, 13, 14])
+    a = b.answer(IMG, "rule_1")
+    assert a.raw_text == "11|12|13|14"
+    gen = seen["generate"]
+    assert gen["tokenizer"] is b.processor.tokenizer
+    assert (gen["do_sample"], gen["num_beams"]) == (False, 1)   # the shared greedy decode, not chat()'s beams

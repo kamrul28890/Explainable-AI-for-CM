@@ -157,12 +157,6 @@ class HFVLMBackend:
     def _prompt(self, rule_id: RuleId) -> str:
         return prompt_for(rule_id, self.spec.box_convention)
 
-    def _decode_new_tokens(self, generated, inputs) -> str:
-        trimmed = [out[len(inp):] for inp, out in zip(inputs.input_ids, generated)]
-        return self.processor.batch_decode(
-            trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
-        )[0].strip()
-
     def _parse(self, raw: str, image: Image.Image, inputs):
         """REGION in original-image pixels. The frozen tiers follow
         XAI_REGION_FRAME (legacy reads boxes as original pixels, the frozen
@@ -187,11 +181,12 @@ class HFVLMBackend:
             torch.cuda.synchronize()
         t0 = time.perf_counter()
         with torch.inference_mode():
-            out = self.model.generate(**inputs, **gen)
+            out = self.adapter.generate(inputs, **gen)
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         latency_ms = (time.perf_counter() - t0) * 1000.0
-        raw = self._decode_new_tokens(out, inputs)
+        raw = self.processor.batch_decode(
+            out, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0].strip()
         parsed = self._parse(raw, image, inputs)
         return Answer.from_parsed(parsed, raw_text=raw, latency_ms=latency_ms)
 

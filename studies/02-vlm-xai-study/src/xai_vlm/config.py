@@ -313,6 +313,16 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         env="B",
         token_ablation=False,
     ),
+    "minicpmv45-8b": ModelSpec(
+        name="minicpmv45-8b",
+        repo_id="openbmb/MiniCPM-V-4_5",
+        quantization="none",
+        supports_attention=False,
+        notes="roster 11: widely used open VLM; custom code, image slices, so box-only (D4)",
+        family="minicpmv",
+        box_convention="norm1000",
+        env="B",
+    ),
     "llavaov-7b": ModelSpec(
         name="llavaov-7b",
         repo_id="llava-hf/llava-onevision-qwen2-7b-ov-hf",

@@ -52,3 +52,7 @@ for m in models:
           f"median norm1000 area {area[len(area)//2]:.4f} (annotated median {hum[len(hum)//2]:.4f})")
     for name, v in scores.items():
         print(f"  {name:16s} mean IoU {sum(v)/len(v):.3f}   IoU>=0.3 {sum(x >= .3 for x in v)/len(v):.1%}")
+    # A model that mixes orders shows many rows only the swapped reading hits.
+    xy, yx = scores["norm1000 xyxy"], scores["norm1000 yxyx"]
+    print(f"  hit only as xyxy {sum(a >= .3 > b for a, b in zip(xy, yx))}, only as yxyx "
+          f"{sum(b >= .3 > a for a, b in zip(xy, yx))}, both {sum(min(a, b) >= .3 for a, b in zip(xy, yx))}")
