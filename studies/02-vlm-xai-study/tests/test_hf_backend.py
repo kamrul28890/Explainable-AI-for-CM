@@ -523,3 +523,12 @@ def test_minicpm_reply_is_every_returned_token_decoded_greedily():
     gen = seen["generate"]
     assert gen["tokenizer"] is b.processor.tokenizer
     assert (gen["do_sample"], gen["num_beams"]) == (False, 1)   # the shared greedy decode, not chat()'s beams
+
+
+def test_minicpm_custom_code_never_loads_from_the_hub():
+    """It executes the repo's own Python, so only the pinned local snapshot may run."""
+    from xai_vlm.backends.base import BackendUnavailable
+    from xai_vlm.backends.families import MiniCPMVAdapter
+    with pytest.raises(BackendUnavailable, match="custom code"):
+        MiniCPMVAdapter(MODEL_TIERS["minicpmv45-8b"]).load(
+            "openbmb/MiniCPM-V-4_5", dtype=None, quantization_config=None, attn_implementation="sdpa")

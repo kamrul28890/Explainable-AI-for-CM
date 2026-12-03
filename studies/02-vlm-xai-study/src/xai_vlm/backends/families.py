@@ -451,8 +451,16 @@ class MiniCPMVAdapter(Adapter):
     family = "minicpmv"
 
     def load(self, source, *, dtype, quantization_config, attn_implementation):
+        from pathlib import Path
+
         from transformers import AutoProcessor
         from transformers.dynamic_module_utils import get_class_from_dynamic_module
+
+        from xai_vlm.backends.base import BackendUnavailable
+        if not Path(source).is_dir():
+            # The model runs its own Python: only the pinned, read snapshot, never the hub's latest.
+            raise BackendUnavailable(f"{self.spec.name} runs custom code: load it from the "
+                                     "local snapshot pinned in models.lock, not from the hub")
         base = get_class_from_dynamic_module("modeling_minicpmv.MiniCPMV", source)
 
         class MiniCPMV(base):
