@@ -12,6 +12,8 @@ metric (masking, attention mass, IoU, drift) is computed in that frame.
 """
 from __future__ import annotations
 
+import re
+
 from typing import Optional
 
 from PIL import Image
@@ -54,7 +56,21 @@ def region_from_reply(raw: str, image_size: tuple[int, int],
 #   norm1_padsq  0-1 over the image padded to a centred square (LLaVA-1.5, which
 #             was trained on padded squares); its attention grid covers the square
 #   none      verdict-only model: the region is not scored, so it is dropped
-CONVENTIONS = ("input_px", "norm1000", "norm1", "norm1_padsq", "none")
+#   point100  a point (x, y) in percent of the image (Molmo): never a box, so the
+#             region is dropped as for none; the point is read by point_from_reply
+CONVENTIONS = ("input_px", "norm1000", "norm1", "norm1_padsq", "none", "point100")
+
+_POINT = re.compile(r"(REGION\s*[:\-]\s*)[\(\[]?\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*[\)\]]?[ \t]*$",
+                    re.IGNORECASE | re.MULTILINE)
+
+
+def point_from_reply(raw: str) -> Optional[tuple[float, float]]:
+    """The REGION point as fractions (x, y) of the image, or None (NONE, a box, or out of 0-100)."""
+    m = _POINT.search(raw or "")
+    if not m:
+        return None
+    x, y = float(m.group(2)), float(m.group(3))
+    return (x / 100, y / 100) if 0 <= x <= 100 and 0 <= y <= 100 else None
 
 
 def pad_square_offset(image_size: tuple[int, int]) -> tuple[int, int, int]:
@@ -90,6 +106,9 @@ def parse_in_convention(raw: str, convention: str, image_size: tuple[int, int],
         if parsed.region is not None:
             parsed.region = to_original(parsed.region, image_size, input_size)
         return parsed
+    if convention == "point100":
+        # A stated point is a well-formed REGION, as NONE is; the box stages skip it.
+        return parse_in_convention(_POINT.sub(r"\1NONE", raw), "none", image_size)
     if convention == "none":
         parsed = parse_response(raw, image_size)
         parsed.region = None

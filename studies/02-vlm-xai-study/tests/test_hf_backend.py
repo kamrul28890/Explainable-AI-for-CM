@@ -604,3 +604,73 @@ def test_attention_is_read_from_the_answer_after_the_reasoning():
     assert b.adapter.answer_start(torch.tensor([5, 5, 5, 7, 7]), 3) == 3   # no </think>: whole reply
     from xai_vlm.backends.families import Adapter
     assert Adapter.answer_start(b.adapter, seq, 3) == 3     # every other family: whole reply
+
+
+# ------------------------------------------------------------------ Molmo-7B-D
+def test_molmo_is_registered_as_point_only_in_environment_a():
+    """Roster 14. It states points, not boxes (diag 500483: asked for a box it wrote
+    "(20, 70, 25, 65)" or a bare point), so verdict + point only (D4)."""
+    s = MODEL_TIERS["molmo-7b"]
+    assert (s.family, s.box_convention, s.supports_attention, s.env) == \
+        ("molmo", "point100", False, "A")
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["molmo-7b", s.repo_id, "cab33fb7f1a40091911f81165f8481920621948f"]
+               for line in lock.splitlines())
+    assert "percent" in rules.prompt_for("rule_1", "point100")
+
+
+def test_a_point_counts_as_a_well_formed_region_but_is_never_scored_as_a_box():
+    p = frames.parse_in_convention("REASON: no hat\nREGION: (20, 70)\nANSWER: YES", "point100", IMG.size)
+    assert (p.verdict, p.region, p.strict) == ("YES", None, True)
+    p = frames.parse_in_convention("REASON: none\nREGION: NONE\nANSWER: NO", "point100", IMG.size)
+    assert (p.verdict, p.region, p.strict) == ("NO", None, True)
+
+
+def test_point_is_read_in_percent_of_the_image():
+    assert frames.point_from_reply("REASON: x\nREGION: (20, 70.5)\nANSWER: YES") == (0.2, 0.705)
+    assert frames.point_from_reply("REGION: NONE\nANSWER: NO") is None
+    assert frames.point_from_reply("REGION: (20, 70, 25, 65)\nANSWER: YES") is None   # a box is not a point
+    assert frames.point_from_reply("REGION: (120, 70)\nANSWER: YES") is None          # out of range: unreadable
+
+
+def test_molmo_custom_code_never_loads_from_the_hub():
+    from xai_vlm.backends.base import BackendUnavailable
+    from xai_vlm.backends.families import MolmoAdapter
+    with pytest.raises(BackendUnavailable, match="custom code"):
+        MolmoAdapter(MODEL_TIERS["molmo-7b"]).load(
+            "allenai/Molmo-7B-D-0924", dtype=None, quantization_config=None, attn_implementation="sdpa")
+
+
+def test_molmo_generates_through_its_own_batch_api_and_drops_the_prompt():
+    from xai_vlm.backends.hf import HFVLMBackend
+    seen = {}
+
+    class _Tok:
+        def batch_decode(self, ids, **kw):
+            return ["|".join(map(str, ids[0].tolist()))]
+
+    class _Proc:                                  # ProcessorMixin: batch_decode -> tokenizer
+        tokenizer = _Tok()
+
+        def batch_decode(self, ids, **kw):
+            return self.tokenizer.batch_decode(ids, **kw)
+
+        def process(self, images, text):
+            seen["process"] = (images, text)
+            return {"input_ids": torch.tensor([7, 7]), "images": torch.zeros(2, 3)}
+
+    class _Model:
+        device, dtype = "cpu", torch.bfloat16
+
+        def generate_from_batch(self, batch, generation_config, tokenizer):
+            seen["batch"], seen["config"] = batch, generation_config
+            return torch.tensor([[7, 7, 11, 12]])
+
+    b = HFVLMBackend.for_testing("molmo-7b", model=_Model(), processor=_Proc())
+    a = b.answer(IMG, "rule_1")
+    assert a.raw_text == "11|12"
+    assert seen["batch"]["input_ids"].shape == (1, 2) and seen["batch"]["images"].dtype == torch.bfloat16
+    c = seen["config"]
+    assert (c.do_sample, c.num_beams, c.max_new_tokens, c.stop_strings) == (False, 1, 128, "<|endoftext|>")
+    assert "percent" in seen["process"][1]
+    assert b.adapter.patch_grid(None) == (0, 0) and len(b.adapter.image_token_positions({})) == 0

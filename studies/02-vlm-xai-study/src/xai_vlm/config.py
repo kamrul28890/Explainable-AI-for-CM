@@ -342,6 +342,16 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         env="B",
         max_new_tokens=1024,
     ),
+    "molmo-7b": ModelSpec(
+        name="molmo-7b",
+        repo_id="allenai/Molmo-7B-D-0924",
+        quantization="none",
+        supports_attention=False,
+        notes="roster 14: used on this dataset (Sahraoui); custom code; states points, "
+              "not boxes, so verdict + point only (D4); bf16 weights like every tier",
+        family="molmo",
+        box_convention="point100",
+    ),
     "llavaov-7b": ModelSpec(
         name="llavaov-7b",
         repo_id="llava-hf/llava-onevision-qwen2-7b-ov-hf",

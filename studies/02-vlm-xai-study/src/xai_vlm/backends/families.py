@@ -478,16 +478,9 @@ class MiniCPMVAdapter(Adapter):
     family = "minicpmv"
 
     def load(self, source, *, dtype, quantization_config, attn_implementation):
-        from pathlib import Path
-
         from transformers import AutoProcessor
         from transformers.dynamic_module_utils import get_class_from_dynamic_module
-
-        from xai_vlm.backends.base import BackendUnavailable
-        if not Path(source).is_dir():
-            # The model runs its own Python: only the pinned, read snapshot, never the hub's latest.
-            raise BackendUnavailable(f"{self.spec.name} runs custom code: load it from the "
-                                     "local snapshot pinned in models.lock, not from the hub")
+        _local_snapshot_only(self.spec, source)
         base = get_class_from_dynamic_module("modeling_minicpmv.MiniCPMV", source)
 
         class MiniCPMV(base):
@@ -516,6 +509,52 @@ class MiniCPMVAdapter(Adapter):
     def image_token_positions(self, inputs):
         import torch
         return torch.zeros(0, dtype=torch.long)    # slices: no grid to read
+
+    def patch_grid(self, image):
+        return (0, 0)
+
+
+def _local_snapshot_only(spec, source):
+    """A model that runs its own Python loads only the pinned, read snapshot, never the hub's latest."""
+    from pathlib import Path
+
+    from xai_vlm.backends.base import BackendUnavailable
+    if not Path(source).is_dir():
+        raise BackendUnavailable(f"{spec.name} runs custom code: load it from the "
+                                 "local snapshot pinned in models.lock, not from the hub")
+
+
+class MolmoAdapter(Adapter):
+    """Molmo-7B-D (environment A, custom code). Overlapping 336 px crops plus a global
+    view, so no single grid; it states points, not boxes (point100). Inputs come from
+    its processor.process(), generation from its generate_from_batch()."""
+
+    family = "molmo"
+
+    def load(self, source, *, dtype, quantization_config, attn_implementation):
+        from transformers import AutoModelForCausalLM, AutoProcessor
+        _local_snapshot_only(self.spec, source)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            source, trust_remote_code=True, quantization_config=quantization_config,
+            **dtype_kwarg(dtype)).eval().to("cuda")
+        self.processor = AutoProcessor.from_pretrained(source, trust_remote_code=True)
+
+    def build_inputs(self, image, prompt):
+        inputs = {k: v.to(self.model.device).unsqueeze(0)
+                  for k, v in self.processor.process(images=[image], text=prompt).items()}
+        inputs["images"] = inputs["images"].to(self.model.dtype)
+        return inputs
+
+    def generate(self, inputs, **gen):
+        from transformers import GenerationConfig
+        out = self.model.generate_from_batch(
+            inputs, GenerationConfig(**gen, stop_strings="<|endoftext|>"),
+            tokenizer=self.processor.tokenizer)
+        return out[:, inputs["input_ids"].shape[1]:]
+
+    def image_token_positions(self, inputs):
+        import torch
+        return torch.zeros(0, dtype=torch.long)    # crops: no grid to read
 
     def patch_grid(self, image):
         return (0, 0)
@@ -660,4 +699,5 @@ ADAPTERS: dict[str, type[Adapter]] = {
     InternVLAdapter.family: InternVLAdapter,
     Gemma4Adapter.family: Gemma4Adapter,
     MiniCPMVAdapter.family: MiniCPMVAdapter,
+    MolmoAdapter.family: MolmoAdapter,
 }
