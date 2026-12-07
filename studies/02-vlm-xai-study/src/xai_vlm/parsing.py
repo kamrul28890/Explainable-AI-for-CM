@@ -68,6 +68,12 @@ _FOUR_NUMBERS = re.compile(
 )
 _NONE = re.compile(r"\b(NONE|N/?A|NULL|NOT\s+APPLICABLE)\b", re.IGNORECASE)
 
+# A reasoning model's fixed wrapper (GLM-4.1V-Thinking): the reasoning is set aside and
+# the wrapper tags removed before parsing. They are the model's own template, not a
+# formatting slip, so removing them does not make a reply non-strict.
+_THINK_END = "</think>"
+_WRAPPER = re.compile(r"<answer>|</answer>|<\|begin_of_box\|>|<\|end_of_box\|>")
+
 _TRUTHY = {"YES": "YES", "TRUE": "YES", "NO": "NO", "FALSE": "NO"}
 
 
@@ -131,6 +137,10 @@ def parse_response(text: str, image_size: tuple[int, int] | None = None) -> Pars
     """
     if not text or not text.strip():
         return ParsedAnswer(error="empty response")
+    if _THINK_END in text:
+        text = _WRAPPER.sub("", text.rsplit(_THINK_END, 1)[1])
+    elif text.lstrip().startswith("<think>"):
+        return ParsedAnswer(error="reasoning did not finish", strict=False)
 
     cleaned, was_clean = _clean(text)
     strict = was_clean

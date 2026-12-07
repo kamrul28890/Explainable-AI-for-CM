@@ -61,3 +61,5 @@ internvl35-8b OpenGVLab/InternVL3_5-8B-HF                 741a7d03020411e666c610
 qwen35-9b     Qwen/Qwen3.5-9B                             c202236235762e1c871ad0ccb60c8ee5ba337b9a  # on Scholar, revision verified from download metadata 2026-12-02
 gemma4-12b    google/gemma-4-12b-it                       43c9d014b231474fa7212dbb48a762566c2b255d  # downloaded to Scholar 2026-12-02 (dl_gemma4.log)
 minicpmv45-8b openbmb/MiniCPM-V-4_5                       14a2004908140699317e2109e90573c1e6323c36  # on Scholar, revision verified from download metadata 2026-12-03
+glm41v-9b     zai-org/GLM-4.1V-9B-Thinking                3c1471e51dc811b589d4d12b1c1c7c1c941267c2  # downloaded to Scholar 2026-12-07 (dl_glm41v.log)
+molmo-7b      allenai/Molmo-7B-D-0924                     cab33fb7f1a40091911f81165f8481920621948f  # downloaded to Scholar 2026-12-07 (dl_molmo.log)

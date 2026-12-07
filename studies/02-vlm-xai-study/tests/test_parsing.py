@@ -190,3 +190,23 @@ def test_a_reason_mentioning_no_does_not_flip_the_verdict():
         IMG,
     )
     assert r.verdict == "YES"
+
+
+# GLM-4.1V-Thinking always reasons first: <think>...</think><answer>...</answer>,
+# with boxes wrapped in <|begin_of_box|>...<|end_of_box|> (2026-12-07).
+def test_reasoning_block_is_set_aside_and_the_answer_parsed():
+    p = parse_response("<think>Maybe ANSWER: NO, but the worker\nhas no hat.</think>"
+                       "<answer>REASON: no hard hat\nREGION: <|begin_of_box|>(10, 20, 30, 40)"
+                       "<|end_of_box|>\nANSWER: YES</answer>", (1000, 1000))
+    assert (p.verdict, p.region, p.reason, p.strict) == ("YES", (10, 20, 30, 40), "no hard hat", True)
+
+
+def test_unfinished_reasoning_is_unreadable_not_read_from_the_reasoning():
+    p = parse_response("<think>The question says ANSWER: YES if a worker", (1000, 1000))
+    assert not p.ok and p.error == "reasoning did not finish"
+
+
+def test_replies_without_reasoning_parse_as_before():
+    raw = "REASON: no hat\nREGION: (1, 2, 3, 4)\nANSWER: YES"
+    assert parse_response(raw, (1000, 1000)) == parse_response(raw.replace("", ""), (1000, 1000))
+    assert parse_response(raw, (1000, 1000)).strict

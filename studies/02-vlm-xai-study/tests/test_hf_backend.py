@@ -532,3 +532,75 @@ def test_minicpm_custom_code_never_loads_from_the_hub():
     with pytest.raises(BackendUnavailable, match="custom code"):
         MiniCPMVAdapter(MODEL_TIERS["minicpmv45-8b"]).load(
             "openbmb/MiniCPM-V-4_5", dtype=None, quantization_config=None, attn_implementation="sdpa")
+
+
+# ------------------------------------------------------------------ GLM-4.1V-Thinking
+def test_glm_is_registered_with_a_grid_and_a_larger_reply_budget():
+    """Roster 9. Qwen2-VL-style 14 px patches merged 2x2 with 3-D positions; it cannot
+    switch its reasoning off, so 1024 new tokens (D6, user 2026-12-07)."""
+    s = MODEL_TIERS["glm41v-9b"]
+    assert (s.family, s.box_convention, s.supports_attention, s.token_ablation, s.env) ==         ("glm4v", "norm1000", True, True, "B")
+    assert s.generation["max_new_tokens"] == 1024 and config.generation("glm41v-9b")["do_sample"] is False
+    lock = (config.REPO_ROOT / "requirements" / "models.lock").read_text(encoding="utf-8")
+    assert any(line.split()[:3] == ["glm41v-9b", s.repo_id, "3c1471e51dc811b589d4d12b1c1c7c1c941267c2"]
+               for line in lock.splitlines())
+
+
+def test_every_other_tier_keeps_the_shared_generation_settings():
+    """Fingerprints record config.generation(tier): unchanged for every earlier tier."""
+    for name, spec in MODEL_TIERS.items():
+        if name != "glm41v-9b":
+            assert config.generation(name) is config.GENERATION
+    assert config.generation("m") is config.GENERATION          # test doubles
+
+
+def test_glm_pixel_budget_counts_its_two_temporal_frames():
+    """GLM's smart_resize multiplies the area by temporal_patch_size (2) for a still
+    image, so the shared budget (D3) is passed doubled."""
+    from xai_vlm.backends.hf import HFVLMBackend
+    a = HFVLMBackend.for_testing("glm41v-9b").adapter
+    assert a._processor_kwargs() == {"size": {"shortest_edge": 2 * config.MIN_PIXELS,
+                                              "longest_edge": 2 * config.MAX_PIXELS}}
+    assert a.model_class == "Glm4vForConditionalGeneration"
+
+
+def _glm_backend(generated):
+    from xai_vlm.backends.hf import HFVLMBackend
+    seen = {}
+
+    class _Tok:
+        def convert_tokens_to_ids(self, t):
+            return {"</think>": 99}[t]
+
+    class _Proc:
+        tokenizer = _Tok()
+
+        def batch_decode(self, ids, **kw):
+            return [" ".join(map(str, ids[0].tolist()))]
+
+    class _Model:
+        device = "cpu"
+
+        def generate(self, **kw):
+            seen["generate"] = kw
+            return torch.tensor([generated])
+
+    return HFVLMBackend.for_testing("glm41v-9b", model=_Model(), processor=_Proc()), seen
+
+
+def test_glm_generates_under_its_own_budget():
+    b, seen = _glm_backend([1, 2, 3])
+    b.adapter.build_inputs = lambda image, prompt: {"input_ids": torch.tensor([[1]])}
+    b.answer(IMG, "rule_1")
+    assert seen["generate"]["max_new_tokens"] == 1024
+
+
+def test_attention_is_read_from_the_answer_after_the_reasoning():
+    """GLM's reasoning can be ten times its answer; averaged in, Stage 5 would measure
+    where it looks while thinking, not while answering."""
+    b, _ = _glm_backend([0])
+    seq = torch.tensor([5, 5, 5, 7, 7, 99, 8, 8])          # prompt 3, think 2, </think>, answer 2
+    assert b.adapter.answer_start(seq, 3) == 6
+    assert b.adapter.answer_start(torch.tensor([5, 5, 5, 7, 7]), 3) == 3   # no </think>: whole reply
+    from xai_vlm.backends.families import Adapter
+    assert Adapter.answer_start(b.adapter, seq, 3) == 3     # every other family: whole reply

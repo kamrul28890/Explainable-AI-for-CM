@@ -154,7 +154,7 @@ def build_fingerprint(manifest_path, baseline_path, regions_path, model, seed, *
         "compute_dtype": config.compute_dtype(model),
         "attention_impl": config.ATTENTION_IMPL,
         "max_pixels": config.MAX_PIXELS,
-        "generation": config.GENERATION,
+        "generation": config.generation(model),
         "masking_methods": ",".join(methods),
         "seed": seed,
         **config.region_frame_fingerprint(),

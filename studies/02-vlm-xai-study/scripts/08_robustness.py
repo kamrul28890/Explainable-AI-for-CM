@@ -211,7 +211,7 @@ def build_fingerprint(manifest_path, baseline_path, model, seed, *, device: str)
         "compute_dtype": config.compute_dtype(model),
         "attention_impl": config.ATTENTION_IMPL,
         "max_pixels": config.MAX_PIXELS,
-        "generation": config.GENERATION,
+        "generation": config.generation(model),
         "perturbations": list(P.PERTURBATIONS),
         "strengths": dict(P.STRENGTHS),
         "drift_flag": DRIFT_FLAG,

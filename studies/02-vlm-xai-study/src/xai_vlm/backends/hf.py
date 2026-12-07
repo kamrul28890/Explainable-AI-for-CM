@@ -23,8 +23,7 @@ from PIL import Image
 from xai_vlm import config as _config
 from xai_vlm.backends.base import Answer, BackendUnavailable
 from xai_vlm.backends.families import ADAPTERS, Adapter
-from xai_vlm.config import (ATTENTION_IMPL, GENERATION, MODEL_DIR,
-                            ModelSpec, resolve_tier)
+from xai_vlm.config import ATTENTION_IMPL, MODEL_DIR, ModelSpec, resolve_tier
 from xai_vlm.frames import parse_in_convention
 from xai_vlm.parsing import Box, parse_response
 from xai_vlm.rules import RuleId, prompt_for
@@ -176,7 +175,7 @@ class HFVLMBackend:
     def answer(self, image: Image.Image, rule_id: RuleId, **kw) -> Answer:
         inputs = self.adapter.build_inputs(self.adapter.prepare_image(image),
                                             self._prompt(rule_id))
-        gen = {**GENERATION, **kw}
+        gen = {**self.spec.generation, **kw}
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         t0 = time.perf_counter()
@@ -221,7 +220,7 @@ class HFVLMBackend:
             return None
         prompt_len = inputs["input_ids"].shape[1]
         with torch.inference_mode():
-            generated = self.model.generate(**inputs, **{**GENERATION, **kw})
+            generated = self.model.generate(**inputs, **{**self.spec.generation, **kw})
         if generated.shape[1] <= prompt_len:
             return None
         rest = teacher_forcing_extras(inputs, generated.shape[1])
@@ -232,7 +231,8 @@ class HFVLMBackend:
                                  output_attentions=True, **rest)
         except (RuntimeError, TypeError):
             return None
-        return aggregate_attention(getattr(out, "attentions", None), prompt_len,
+        start = self.adapter.answer_start(generated[0], prompt_len)
+        return aggregate_attention(getattr(out, "attentions", None), start,
                                    positions, *grid)
 
     def _generate_from_embeds(self, inputs, keep: torch.Tensor, **kw) -> str:
@@ -253,7 +253,7 @@ class HFVLMBackend:
         with torch.inference_mode(), context:
             out = self.model.generate(inputs_embeds=embeds[:, keep, :],
                                       attention_mask=inputs["attention_mask"][:, keep],
-                                      **ids, **{**GENERATION, **kw})
+                                      **ids, **{**self.spec.generation, **kw})
         if preserved:
             out = out[:, ids["input_ids"].shape[1]:]     # generate() echoes the given ids
         # With inputs_embeds alone there is no prompt prefix in the output to strip.

@@ -97,6 +97,11 @@ class Adapter:
         """Pixel block a black mask is snapped outward to."""
         return 28
 
+    def answer_start(self, sequence, prompt_len: int) -> int:
+        """Index in prompt + reply where the answer starts: the attention read-out
+        averages over the tokens from here on. The whole reply, but for reasoning models."""
+        return prompt_len
+
     def ablation_context(self, inputs, keep):
         """Context for generating from the kept embeddings only (keep: bool over the
         sequence). Families whose model needs more than the embeddings to see the
@@ -365,6 +370,28 @@ class Qwen35Adapter(Qwen3VLAdapter):
             return_tensors="pt", enable_thinking=False).to(self.model.device)
 
 
+class Glm4vAdapter(Qwen3VLAdapter):
+    """GLM-4.1V-Thinking (environment B): Qwen2-VL-style 14 px patches merged 2x2, the same
+    3-D rotary positions and generation-position hook as Qwen3-VL in transformers 5.x, no
+    DeepStack. Boxes in 0-1000. It always reasons in <think> before <answer> (no switch),
+    so the tier has a larger reply budget and attention is read from the answer only."""
+
+    family = "glm4v"
+    model_class = "Glm4vForConditionalGeneration"
+
+    def _processor_kwargs(self) -> dict:
+        # smart_resize counts a still image as temporal_patch_size (2) frames.
+        return {"size": {"shortest_edge": 2 * MIN_PIXELS, "longest_edge": 2 * MAX_PIXELS}}
+
+    def _patch(self) -> int:
+        return getattr(self.model.config.vision_config, "patch_size", 14)
+
+    def answer_start(self, sequence, prompt_len):
+        end = self.processor.tokenizer.convert_tokens_to_ids("</think>")
+        hits = (sequence[prompt_len:] == end).nonzero(as_tuple=True)[0]
+        return prompt_len + int(hits[-1]) + 1 if len(hits) else prompt_len
+
+
 class HFChatAdapter(Adapter):
     """A model whose transformers 5.x processor takes the image inside the chat
     message (apply_chat_template with tokenize=True) and tiles or slices it, so the
@@ -626,6 +653,7 @@ ADAPTERS: dict[str, type[Adapter]] = {
     Qwen2VLAdapter.family: Qwen2VLAdapter,
     Qwen3VLAdapter.family: Qwen3VLAdapter,
     Qwen35Adapter.family: Qwen35Adapter,
+    Glm4vAdapter.family: Glm4vAdapter,
     MllamaAdapter.family: MllamaAdapter,
     LlavaOnevisionAdapter.family: LlavaOnevisionAdapter,
     LlavaAdapter.family: LlavaAdapter,

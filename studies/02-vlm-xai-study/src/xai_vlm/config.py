@@ -196,6 +196,13 @@ class ModelSpec:
     # torch dtype the weights are loaded and computed in; empty means COMPUTE_DTYPE.
     # Only the fp32 check tier sets it (2026-11-22).
     dtype: str = ""
+    # Reply budget; 0 means GENERATION's 128. Only a model that cannot switch its
+    # reasoning off gets more (roster D6), and its budget is recorded in every fingerprint.
+    max_new_tokens: int = 0
+
+    @property
+    def generation(self) -> dict:
+        return {**GENERATION, "max_new_tokens": self.max_new_tokens} if self.max_new_tokens else GENERATION
 
     @property
     def weights_dir(self) -> str:
@@ -323,6 +330,18 @@ MODEL_TIERS: dict[str, ModelSpec] = {
         box_convention="norm1000",
         env="B",
     ),
+    "glm41v-9b": ModelSpec(
+        name="glm41v-9b",
+        repo_id="zai-org/GLM-4.1V-9B-Thinking",
+        quantization="none",
+        supports_attention=True,
+        notes="roster 9: other lab; always reasons in <think> before <answer>, so it gets "
+              "a 1024-token reply budget (D6, user 2026-12-07); Qwen2-VL-style 14 px grid",
+        family="glm4v",
+        box_convention="norm1000",
+        env="B",
+        max_new_tokens=1024,
+    ),
     "llavaov-7b": ModelSpec(
         name="llavaov-7b",
         repo_id="llava-hf/llava-onevision-qwen2-7b-ov-hf",
@@ -370,6 +389,11 @@ def compute_dtype(tier: str) -> str:
     """The dtype a stage's fingerprint records. A name outside MODEL_TIERS is a test
     double and gets the study-wide default."""
     return MODEL_TIERS[tier].compute_dtype if tier in MODEL_TIERS else COMPUTE_DTYPE
+
+
+def generation(tier: str) -> dict:
+    """The decoding settings a stage's fingerprint records (as compute_dtype)."""
+    return MODEL_TIERS[tier].generation if tier in MODEL_TIERS else GENERATION
 
 
 def resolve_tier(name: str) -> ModelSpec:
