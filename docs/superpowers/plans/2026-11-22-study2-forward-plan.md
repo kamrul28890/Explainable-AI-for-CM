@@ -143,6 +143,8 @@ Each model follows the same five gates. Each gate is its own commit:
 
 ### Task 8: 8-bit arm, then 4-bit arm
 
+**PAUSED (user, 2026-12-07):** with Scholar available, every roster model runs in 16-bit first. The 8-bit arm starts only after all 16-bit batteries are done, and only if time allows; ask before starting it.
+
 - [ ] **8-bit:** register `<tier>-8bit` (`quantization="8bit"`, the same weights folder) for every model that passed Stage 0 in bf16, including `qwen32b-8bit` (~35 GB, one A40). Run the full chain for each, queued two at a time. Acceptance per tier: coverage verified, and a report next to its bf16 twin.
 - [ ] **4-bit:** the same with `quantization="4bit"` (nf4, double quant). `qwen7b-4bit` already exists and `qwen32b-4bit` is registered.
 
