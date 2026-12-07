@@ -1,0 +1,54 @@
+commit f0d88d67  model qwen35-9b  NGPU 1  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+loading qwen35-9b ...
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:02<26:58,  2.13s/it]Loading weights:   0%|          | 2/760 [00:04<26:17,  2.08s/it]Loading weights:   1%|          | 8/760 [00:04<04:55,  2.54it/s]Loading weights:   2%|▏         | 13/760 [00:04<02:58,  4.17it/s]Loading weights:   3%|▎         | 20/760 [00:05<01:38,  7.52it/s]Loading weights:   3%|▎         | 24/760 [00:05<01:18,  9.39it/s]Loading weights:   4%|▎         | 28/760 [00:05<01:00, 12.10it/s]Loading weights:   4%|▍         | 31/760 [00:05<00:57, 12.69it/s]Loading weights:   4%|▍         | 34/760 [00:05<00:54, 13.24it/s]Loading weights:   5%|▌         | 38/760 [00:05<00:43, 16.56it/s]Loading weights:   5%|▌         | 41/760 [00:06<00:43, 16.53it/s]Loading weights:   6%|▌         | 44/760 [00:06<00:54, 13.23it/s]Loading weights:   6%|▌         | 46/760 [00:06<00:52, 13.72it/s]Loading weights:   6%|▋         | 48/760 [00:06<01:11,  9.89it/s]Loading weights:   7%|▋         | 52/760 [00:07<00:51, 13.81it/s]Loading weights:   7%|▋         | 55/760 [00:07<00:45, 15.34it/s]Loading weights:   8%|▊         | 60/760 [00:07<00:42, 16.61it/s]Loading weights:   9%|▊         | 66/760 [00:07<00:37, 18.69it/s]Loading weights:   9%|▉         | 69/760 [00:08<00:49, 14.06it/s]Loading weights:  10%|█         | 77/760 [00:08<00:30, 22.55it/s]Loading weights:  11%|█         | 81/760 [00:08<00:44, 15.16it/s]Loading weights:  12%|█▏        | 91/760 [00:08<00:28, 23.58it/s]Loading weights:  12%|█▎        | 95/760 [00:09<00:39, 16.68it/s]Loading weights:  13%|█▎        | 100/760 [00:09<00:34, 18.90it/s]Loading weights:  14%|█▍        | 105/760 [00:09<00:31, 20.94it/s]Loading weights:  15%|█▌        | 115/760 [00:09<00:20, 31.73it/s]Loading weights:  16%|█▌        | 120/760 [00:10<00:34, 18.81it/s]Loading weights:  17%|█▋        | 127/760 [00:10<00:25, 24.59it/s]Loading weights:  18%|█▊        | 133/760 [00:10<00:22, 27.89it/s]Loading weights:  18%|█▊        | 138/760 [00:11<00:28, 21.59it/s]Loading weights:  19%|█▊        | 142/760 [00:11<00:30, 20.03it/s]Loading weights:  19%|█▉        | 147/760 [00:11<00:39, 15.69it/s]Loading weights:  20%|█▉        | 150/760 [00:12<00:37, 16.16it/s]Loading weights:  20%|██        | 153/760 [00:12<00:42, 14.39it/s]Loading weights:  20%|██        | 155/760 [00:12<00:40, 14.96it/s]Loading weights:  21%|██        | 158/760 [00:12<00:36, 16.50it/s]Loading weights:  22%|██▏       | 166/760 [00:12<00:23, 25.81it/s]Loading weights:  22%|██▏       | 170/760 [00:12<00:22, 26.34it/s]Loading weights:  23%|██▎       | 174/760 [00:13<00:37, 15.81it/s]Loading weights:  24%|██▍       | 181/760 [00:13<00:32, 18.09it/s]Loading weights:  24%|██▍       | 186/760 [00:13<00:26, 21.71it/s]Loading weights:  25%|██▍       | 189/760 [00:14<00:36, 15.52it/s]Loading weights:  26%|██▌       | 196/760 [00:14<00:25, 22.17it/s]Loading weights:  26%|██▋       | 200/760 [00:14<00:23, 23.76it/s]Loading weights:  27%|██▋       | 204/760 [00:14<00:23, 23.61it/s]Loading weights:  27%|██▋       | 208/760 [00:14<00:26, 21.03it/s]Loading weights:  28%|██▊       | 212/760 [00:15<00:25, 21.57it/s]Loading weights:  29%|██▉       | 222/760 [00:15<00:21, 24.97it/s]Loading weights:  30%|██▉       | 225/760 [00:15<00:21, 24.56it/s]Loading weights:  30%|███       | 228/760 [00:15<00:29, 17.88it/s]Loading weights:  31%|███       | 236/760 [00:15<00:20, 26.18it/s]Loading weights:  32%|███▏      | 240/760 [00:16<00:22, 23.26it/s]Loading weights:  32%|███▏      | 243/760 [00:16<00:26, 19.79it/s]Loading weights:  33%|███▎      | 249/760 [00:16<00:23, 22.21it/s]Loading weights:  33%|███▎      | 252/760 [00:16<00:23, 21.43it/s]Loading weights:  34%|███▎      | 255/760 [00:17<00:32, 15.62it/s]Loading weights:  34%|███▍      | 258/760 [00:17<00:32, 15.64it/s]Loading weights:  34%|███▍      | 260/760 [00:17<00:37, 13.18it/s]Loading weights:  35%|███▍      | 264/760 [00:17<00:29, 16.84it/s]Loading weights:  35%|███▌      | 267/760 [00:17<00:26, 18.28it/s]Loading weights:  36%|███▌      | 274/760 [00:18<00:18, 26.42it/s]Loading weights:  37%|███▋      | 278/760 [00:18<00:23, 20.80it/s]Loading weights:  37%|███▋      | 281/760 [00:18<00:29, 16.14it/s]Loading weights:  38%|███▊      | 289/760 [00:18<00:21, 21.51it/s]Loading weights:  38%|███▊      | 292/760 [00:18<00:21, 22.18it/s]Loading weights:  39%|███▉      | 295/760 [00:19<00:27, 17.20it/s]Loading weights:  40%|███▉      | 303/760 [00:19<00:17, 26.17it/s]Loading weights:  40%|████      | 307/760 [00:19<00:20, 21.80it/s]Loading weights:  41%|████      | 310/760 [00:19<00:22, 20.00it/s]Loading weights:  41%|████      | 313/760 [00:20<00:34, 13.04it/s]Loading weights:  42%|████▏     | 319/760 [00:20<00:25, 17.46it/s]Loading weights:  43%|████▎     | 328/760 [00:20<00:16, 25.47it/s]Loading weights:  44%|████▎     | 332/760 [00:21<00:20, 21.06it/s]Loading weights:  44%|████▍     | 335/760 [00:21<00:21, 19.58it/s]Loading weights:  45%|████▌     | 344/760 [00:21<00:14, 28.12it/s]Loading weights:  46%|████▌     | 348/760 [00:21<00:18, 22.30it/s]Loading weights:  47%|████▋     | 356/760 [00:21<00:14, 28.06it/s]Loading weights:  47%|████▋     | 360/760 [00:22<00:18, 21.10it/s]Loading weights:  48%|████▊     | 363/760 [00:22<00:19, 20.86it/s]Loading weights:  48%|████▊     | 366/760 [00:23<00:38, 10.29it/s]Loading weights:  49%|████▊     | 370/760 [00:23<00:31, 12.19it/s]Loading weights:  49%|████▉     | 372/760 [00:23<00:30, 12.91it/s]Loading weights:  50%|████▉     | 377/760 [00:23<00:23, 16.50it/s]Loading weights:  50%|█████     | 382/760 [00:23<00:20, 18.25it/s]Loading weights:  51%|█████     | 385/760 [00:24<00:19, 18.94it/s]Loading weights:  51%|█████     | 388/760 [00:24<00:19, 19.06it/s]Loading weights:  52%|█████▏    | 395/760 [00:24<00:14, 25.65it/s]Loading weights:  52%|█████▏    | 398/760 [00:24<00:15, 23.87it/s]Loading weights:  53%|█████▎    | 401/760 [00:24<00:19, 18.03it/s]Loading weights:  54%|█████▎    | 407/760 [00:24<00:14, 23.83it/s]Loading weights:  54%|█████▍    | 411/760 [00:25<00:14, 24.41it/s]Loading weights:  54%|█████▍    | 414/760 [00:25<00:23, 14.64it/s]Loading weights:  55%|█████▍    | 417/760 [00:25<00:21, 15.85it/s]Loading weights:  55%|█████▌    | 420/760 [00:26<00:25, 13.36it/s]Loading weights:  56%|█████▌    | 424/760 [00:26<00:20, 16.63it/s]Loading weights:  58%|█████▊    | 439/760 [00:26<00:08, 37.86it/s]Loading weights:  60%|█████▉    | 455/760 [00:26<00:05, 56.64it/s]Loading weights:  62%|██████▏   | 471/760 [00:26<00:03, 76.96it/s]Loading weights:  65%|██████▍   | 493/760 [00:26<00:02, 106.16it/s]Loading weights:  68%|██████▊   | 518/760 [00:26<00:01, 140.01it/s]Loading weights:  73%|███████▎  | 555/760 [00:26<00:01, 195.68it/s]Loading weights:  76%|███████▌  | 578/760 [00:26<00:01, 174.86it/s]Loading weights:  79%|███████▉  | 601/760 [00:27<00:00, 187.83it/s]Loading weights:  84%|████████▍ | 639/760 [00:27<00:00, 235.46it/s]Loading weights:  89%|████████▉ | 675/760 [00:27<00:00, 264.58it/s]Loading weights:  93%|█████████▎| 704/760 [00:27<00:00, 271.13it/s]Loading weights:  96%|█████████▋| 733/760 [00:27<00:00, 237.80it/s]Loading weights: 100%|█████████▉| 759/760 [00:27<00:00, 220.02it/s]Loading weights: 100%|██████████| 760/760 [00:27<00:00, 27.45it/s] 
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  0000161  exp=YES  got=YES  4.0s
+  0000163  exp=YES  got=YES  2.5s
+  0000328  exp=YES  got=YES  2.6s
+  0000072  exp=YES  got=YES  2.9s
+  0000005  exp=YES  got=YES  2.9s
+  0000068  exp=YES  got=YES  2.6s
+  0000039  exp=YES  got=YES  2.9s
+  0000118  exp=YES  got=YES  2.8s
+  0000095  exp=YES  got=YES  2.9s
+  0000233  exp=YES  got=YES  2.7s
+  0000102  exp=YES  got=YES  2.8s
+  0000132  exp=YES  got=YES  2.8s
+  0000229  exp=YES  got=YES  3.1s
+  0000019  exp=YES  got=YES  2.6s
+  0000059  exp=YES  got=YES  2.9s
+  0000135  exp=YES  got=YES  2.6s
+  0000009  exp=YES  got=YES  2.4s
+  0000046  exp=YES  got=NO  2.0s
+  0000007  exp=YES  got=YES  2.7s
+  0000116  exp=YES  got=YES  2.8s
+  0000001  exp=NO  got=NO  1.6s
+  0000002  exp=NO  got=YES  2.9s
+  0000010  exp=NO  got=YES  2.9s
+  0000013  exp=NO  got=YES  2.9s
+  0000014  exp=NO  got=NO  1.6s
+  0000015  exp=NO  got=YES  3.3s
+  0000017  exp=NO  got=NO  1.6s
+  0000018  exp=NO  got=YES  2.6s
+  0000022  exp=NO  got=YES  3.7s
+  0000023  exp=NO  got=NO  1.6s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 77%
+  sensitivity          : 95%  (n=20)
+  specificity          : 40%  (n=10)
+  YES share of replies : 83%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 2.8s
+parse rate             : 100%
+peak VRAM              : 19.1 GB
+attention available    : True
+==================================================================
+VERDICT: GO.
+NOTE: specificity 40% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: peak VRAM 19.1 GB is close to the limit; lower max_pixels.

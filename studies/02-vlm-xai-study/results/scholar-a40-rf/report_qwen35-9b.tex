@@ -1,0 +1,221 @@
+% Stage 2 - baseline
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+sensitivity & 98.2\% & [97.4, 98.9] & 1327 \\
+specificity & 35.2\% & [33.3, 37.0] & 2555 \\
+false-alarm rate & 64.8\% & [63.0, 66.7] & 2555 \\
+YES share & 76.2\% & [74.9, 77.6] & 3882 \\
+parse rate & 100.0\% & [100.0, 100.0] & 3882 \\
+\bottomrule
+\end{tabular}
+
+% Stage 2 - sensitivity by rule
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 97.9\% & [97.0, 98.7] & 1001 \\
+rule\_2 & 98.8\% & [96.4, 100.0] & 84 \\
+rule\_3 & 98.8\% & [97.1, 100.0] & 172 \\
+rule\_4 & 100.0\% & [100.0, 100.0] & 70 \\
+\bottomrule
+\end{tabular}
+
+% Stage 3 - regions
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+no-region rate (all) & 23.6\% & [22.3, 24.9] & 3882 \\
+no-region rate (YES only) & 0.0\% & [0.0, 0.0] & 2959 \\
+\bottomrule
+\end{tabular}
+
+% Stage 10 - explanation correctness
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+explanation correct & 41.7\% & [39.0, 44.4] & 1301 \\
+similarity $\geq$ 0.60 & 59.9\% & [57.2, 62.5] & 1301 \\
+hazard match & 96.3\% & [95.2, 97.3] & 1301 \\
+IoU $\geq$ 0.30 & 65.1\% & [62.5, 67.7] & 1301 \\
+right answer, wrong reason & 58.3\% & [55.6, 61.0] & 1301 \\
+\bottomrule
+\end{tabular}
+
+% Stage 10 - by quality_of_info
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+poor info & 51.1\% & [46.8, 55.5] & 521 \\
+rich info & 35.4\% & [32.1, 38.7] & 780 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - descriptive accuracy
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+flip rate (black) & 35.9\% & [34.1, 37.6] & 2959 \\
+flip rate (tokens) & 10.6\% & [9.5, 11.8] & 2959 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - flip rate by rule (black)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 32.6\% & [30.0, 35.1] & 1293 \\
+rule\_2 & 39.4\% & [35.0, 43.8] & 457 \\
+rule\_3 & 32.9\% & [30.0, 35.9] & 970 \\
+rule\_4 & 59.0\% & [52.7, 64.9] & 239 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - flip rate by rule (tokens)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 5.6\% & [4.3, 6.8] & 1293 \\
+rule\_2 & 15.5\% & [12.3, 19.0] & 457 \\
+rule\_3 & 14.8\% & [12.6, 17.1] & 970 \\
+rule\_4 & 11.7\% & [7.9, 15.9] & 239 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - artefact floor
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+NO->YES (black)$^{\dagger}$ & 14.3\% & [0.0, 42.9] & 7 \\
+NO->YES (tokens)$^{\dagger}$ & 42.9\% & [14.3, 85.7] & 7 \\
+methods disagree & 28.3\% & [26.7, 30.0] & 2966 \\
+\bottomrule
+\end{tabular}
+
+% Stage 5 - sparsity
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+attention exceeds area null & 98.1\% & [97.6, 98.6] & 2966 \\
+\bottomrule
+\end{tabular}
+
+% Stage 5 - attention vs area null by rule
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 100.0\% & [100.0, 100.0] & 1294 \\
+rule\_2 & 100.0\% & [100.0, 100.0] & 463 \\
+rule\_3 & 94.1\% & [92.6, 95.6] & 970 \\
+rule\_4 & 100.0\% & [100.0, 100.0] & 239 \\
+\bottomrule
+\end{tabular}
+
+% Stage 5 - sink-corrected (secondary)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+attention exceeds area null & 98.2\% & [97.7, 98.7] & 2966 \\
+rule\_1 & 100.0\% & [100.0, 100.0] & 1294 \\
+rule\_2 & 100.0\% & [100.0, 100.0] & 463 \\
+rule\_3 & 94.4\% & [92.9, 95.9] & 970 \\
+rule\_4 & 100.0\% & [100.0, 100.0] & 239 \\
+\bottomrule
+\end{tabular}
+
+% Stage 9 - completeness (attentional, not causal)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+explanation supported & 74.9\% & [73.6, 76.3] & 3882 \\
+explanation weak & 1.5\% & [1.1, 1.9] & 3882 \\
+no usable explanation & 23.6\% & [22.3, 24.9] & 3882 \\
+lift $\geq$ 2x (regions only) & 84.1\% & [82.7, 85.4] & 2966 \\
+\bottomrule
+\end{tabular}
+
+% Stage 9 - sink-corrected (secondary)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+explanation supported & 75.0\% & [73.6, 76.4] & 3882 \\
+explanation weak & 1.4\% & [1.0, 1.8] & 3882 \\
+no usable explanation & 23.6\% & [22.3, 24.9] & 3882 \\
+lift $\geq$ 2x (regions only) & 84.4\% & [83.0, 85.6] & 2966 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - verdict survives the perturbation
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+blur & 67.9\% & [65.6, 70.1] & 1600 \\
+low\_light & 94.4\% & [93.3, 95.5] & 1599 \\
+occlusion & 81.4\% & [79.4, 83.2] & 1600 \\
+contrast & 92.6\% & [91.3, 93.8] & 1600 \\
+desaturate & 91.1\% & [89.8, 92.4] & 1600 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - occlusion survival by hazard hidden
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+hazard $\geq$ 10% hidden & 67.2\% & [61.1, 72.9] & 247 \\
+hazard < 10% hidden & 100.0\% & [100.0, 100.0] & 99 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - survived, but region moved > 10% of diagonal
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+blur & 40.4\% & [35.4, 45.5] & 376 \\
+low\_light & 12.1\% & [9.9, 14.4] & 770 \\
+occlusion & 37.0\% & [33.2, 40.8] & 608 \\
+contrast & 12.1\% & [9.8, 14.5] & 754 \\
+desaturate & 20.2\% & [17.3, 23.2] & 751 \\
+\bottomrule
+\end{tabular}
+
+% Stage 6 - stability
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+verdict unanimous (all reruns) & 68.1\% & [64.8, 71.3] & 799 \\
+flickering region & 32.5\% & [29.3, 35.8] & 799 \\
+region drift > 10% of diagonal & 32.2\% & [28.1, 36.3] & 487 \\
+unreadable reply & 0.4\% & [0.2, 0.6] & 3995 \\
+majority overturns baseline & 9.0\% & [7.0, 11.0] & 799 \\
+\bottomrule
+\end{tabular}
+
+% Stage 6 - unanimity by baseline verdict
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+baseline YES & 74.0\% & [69.8, 78.2] & 400 \\
+baseline NO & 62.2\% & [57.4, 66.9] & 399 \\
+\bottomrule
+\end{tabular}
+
+% $\dagger$ below the reporting floor of n=30; illustrative only

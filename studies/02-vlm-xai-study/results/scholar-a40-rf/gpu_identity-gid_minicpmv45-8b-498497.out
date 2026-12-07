@@ -1,0 +1,119 @@
+commit 1c59ee53  tier minicpmv45-8b  env /scratch/scholar/mkamrul/xai/envB
+NVIDIA A40
+============================= test session starts ==============================
+platform linux -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study
+configfile: pyproject.toml
+plugins: platformdirs-4.12.4, anyio-4.16.0
+collected 7 items
+
+tests/test_hf_backend_gpu.py ..FFFxF                                     [100%]
+
+=================================== FAILURES ===================================
+_________________ test_attention_grid_is_the_images_token_grid _________________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x146c478ce8f0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x146B5836DE70>
+
+    def test_attention_grid_is_the_images_token_grid(backend, photo):
+        g = backend.attention(photo, "rule_1")
+>       assert g is not None and g.shape == backend.patch_grid(photo)
+E       assert (None is not None)
+
+tests/test_hf_backend_gpu.py:62: AssertionError
+____________________ test_token_ablation_records_provenance ____________________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x146c478ce8f0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x146B58337820>
+
+    def test_token_ablation_records_provenance(backend, photo):
+>       a = backend.answer_masked(photo, "rule_1", (100, 100, 400, 400), method="tokens")
+
+tests/test_hf_backend_gpu.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/hf.py:206: in answer_masked
+    return self._answer_token_ablated(image, rule_id, snapped, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xai_vlm.backends.hf.HFVLMBackend object at 0x146c478ce8f0>
+image = <PIL.Image.Image image mode=RGB size=1200x900 at 0x146B58337820>
+rule_id = 'rule_1', region = (84.0, 84.0, 420.0, 420.0), kw = {}
+
+    def _answer_token_ablated(self, image: Image.Image, rule_id: RuleId,
+                              region: Box, **kw) -> Answer:
+        inputs = self.adapter.build_inputs(self.adapter.prepare_image(image),
+                                            self._prompt(rule_id))
+        positions, grid = self._token_layout(inputs)
+        if grid is None or len(positions) == 0:
+>           raise BackendUnavailable(f"token ablation not applicable to {self.name}: "
+                                     "no row-major image-token grid")
+E           xai_vlm.backends.base.BackendUnavailable: token ablation not applicable to minicpmv45-8b: no row-major image-token grid
+
+src/xai_vlm/backends/hf.py:270: BackendUnavailable
+___________ test_embeds_path_with_nothing_removed_is_the_clean_reply ___________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x146c478ce8f0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x146B583E7A00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x146b583e7640>
+
+    def test_embeds_path_with_nothing_removed_is_the_clean_reply(backend, photo, monkeypatch):
+        # Calls the embeds path directly: _answer_token_ablated short-cuts to answer()
+        # when nothing is dropped, so going through it would pass trivially.
+        monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+>       for rule_id, (embeds_reply, clean_reply) in _embeds_replies(backend, photo).items():
+
+tests/test_hf_backend_gpu.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_hf_backend_gpu.py:77: in _embeds_replies
+    out[rule_id] = (backend._generate_from_embeds(inputs, keep),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <xai_vlm.backends.hf.HFVLMBackend object at 0x146c478ce8f0>
+inputs = {'input_ids': tensor([[151644,    872,    198, 151681,     15, 151682, 151669, 128244, 128244,
+         128244, 128244...r(-1, device='cuda:0')], [tensor(-1, device='cuda:0')], [tensor(-1, device='cuda:0')], [tensor(-1, device='cuda:0')]]]}
+keep = tensor([True, True, True, True, True, True, True, True, True, True, True, True,
+        True, True, True, True, True, ...
+        True, True, True, True, True, True, True, True, True, True, True, True,
+        True, True, True, True, True])
+kw = {}
+
+    def _generate_from_embeds(self, inputs, keep: torch.Tensor, **kw) -> str:
+        """The reply generated from the kept multimodal embeddings (keep: bool over
+        the sequence). With keep all True and XAI_ABLATION_POSITIONS=preserved this
+        must equal the clean reply byte for byte -- the GPU identity test."""
+        embeds = self.adapter.multimodal_embeds(inputs)
+        if embeds is None:
+>           raise BackendUnavailable(f"token ablation not applicable to {self.name}: "
+                                     "no vision-feature merge")
+E           xai_vlm.backends.base.BackendUnavailable: token ablation not applicable to minicpmv45-8b: no vision-feature merge
+
+src/xai_vlm/backends/hf.py:244: BackendUnavailable
+____________ test_processed_image_respects_the_shared_pixel_budget _____________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x146c478ce8f0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x146B583BE140>
+
+    def test_processed_image_respects_the_shared_pixel_budget(backend, photo):
+>       t_, h, w = backend.adapter.build_inputs(backend.adapter.prepare_image(photo),
+                                                backend._prompt("rule_1"))["image_grid_thw"][0].tolist()
+
+tests/test_hf_backend_gpu.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'input_ids': tensor([[151644,    872,    198, 151681,     15, 151682, 151669, 128244, 128244,
+         128244, 128244...r(-1, device='cuda:0')], [tensor(-1, device='cuda:0')], [tensor(-1, device='cuda:0')], [tensor(-1, device='cuda:0')]]]}
+item = 'image_grid_thw'
+
+    def __getitem__(self, item: str) -> Any:
+        """
+        If the key is a string, returns the value of the dict associated to `key` ('input_values', 'attention_mask',
+        etc.).
+        """
+        if isinstance(item, str):
+>           return self.data[item]
+E           KeyError: 'image_grid_thw'
+
+../../../envB/lib/python3.10/site-packages/transformers/feature_extraction_utils.py:91: KeyError
+=========================== short test summary info ============================
+XFAIL tests/test_hf_backend_gpu.py::test_legacy_embeds_path_loses_the_clean_reply - the legacy fault: 1-D positions on the embeds path (2026-11-22). Not strict, so it documents without gating every chain; XPASS means the four replies happened to survive the lost positions.
+============== 4 failed, 2 passed, 1 xfailed in 97.00s (0:01:37) ===============
