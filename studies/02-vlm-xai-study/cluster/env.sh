@@ -25,7 +25,7 @@ export NGPU=${NGPU:-1}
 # Stop each link ~25 min before the 4 h wall so the stage exits via SIGINT
 # between rows, never by SIGKILL mid-write. 12 links cap any runaway chain.
 BUDGET_S=$(( 3*3600 + 35*60 ))
-MAX_LINKS=12
+MAX_LINKS=${MAX_LINKS:-12}     # GLM-4.1V (~17 s a call) needs more 4 h links for Stage 8
 
 # The frozen Stage 1 manifest. A Stage 1 rerun on Scholar must reproduce it.
 FROZEN_MANIFEST_SHA=af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9
