@@ -1,0 +1,53 @@
+commit 8d4bb35b  model minicpmv45-8b  NGPU 1  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+loading minicpmv45-8b ...
+Loading weights:   0%|          | 0/849 [00:00<?, ?it/s]Loading weights:   1%|          | 6/849 [00:00<00:14, 59.49it/s]Loading weights:   2%|▏         | 20/849 [00:00<00:09, 91.85it/s]Loading weights:   4%|▍         | 32/849 [00:00<00:08, 97.57it/s]Loading weights:   5%|▍         | 42/849 [00:00<00:10, 74.27it/s]Loading weights:   6%|▌         | 50/849 [00:00<00:11, 69.18it/s]Loading weights:   7%|▋         | 59/849 [00:00<00:11, 66.86it/s]Loading weights:   8%|▊         | 66/849 [00:00<00:12, 65.11it/s]Loading weights:   9%|▊         | 73/849 [00:01<00:12, 61.13it/s]Loading weights:   9%|▉         | 80/849 [00:01<00:14, 52.87it/s]Loading weights:  10%|█         | 88/849 [00:01<00:13, 57.58it/s]Loading weights:  11%|█▏        | 96/849 [00:01<00:12, 61.37it/s]Loading weights:  12%|█▏        | 103/849 [00:01<00:13, 54.17it/s]Loading weights:  13%|█▎        | 110/849 [00:01<00:13, 56.14it/s]Loading weights:  14%|█▍        | 119/849 [00:01<00:11, 62.97it/s]Loading weights:  15%|█▍        | 127/849 [00:01<00:11, 61.53it/s]Loading weights:  16%|█▌        | 134/849 [00:02<00:13, 52.68it/s]Loading weights:  17%|█▋        | 141/849 [00:02<00:13, 52.43it/s]Loading weights:  17%|█▋        | 147/849 [00:02<00:15, 45.97it/s]Loading weights:  18%|█▊        | 155/849 [00:02<00:13, 52.84it/s]Loading weights:  19%|█▉        | 161/849 [00:02<00:14, 48.31it/s]Loading weights:  20%|██        | 172/849 [00:02<00:11, 57.10it/s]Loading weights:  21%|██        | 178/849 [00:03<00:12, 55.35it/s]Loading weights:  22%|██▏       | 185/849 [00:03<00:12, 52.79it/s]Loading weights:  23%|██▎       | 195/849 [00:03<00:11, 57.23it/s]Loading weights:  24%|██▍       | 206/849 [00:03<00:09, 68.91it/s]Loading weights:  25%|██▌       | 214/849 [00:03<00:09, 64.40it/s]Loading weights:  26%|██▋       | 223/849 [00:03<00:08, 70.55it/s]Loading weights:  27%|██▋       | 231/849 [00:03<00:08, 72.07it/s]Loading weights:  28%|██▊       | 240/849 [00:03<00:08, 72.41it/s]Loading weights:  29%|██▉       | 248/849 [00:04<00:08, 69.63it/s]Loading weights:  30%|███       | 258/849 [00:04<00:07, 74.42it/s]Loading weights:  31%|███▏      | 266/849 [00:04<00:09, 62.69it/s]Loading weights:  32%|███▏      | 273/849 [00:04<00:10, 57.39it/s]Loading weights:  33%|███▎      | 284/849 [00:04<00:10, 54.76it/s]Loading weights:  34%|███▍      | 291/849 [00:04<00:09, 56.32it/s]Loading weights:  35%|███▍      | 297/849 [00:04<00:10, 50.51it/s]Loading weights:  36%|███▌      | 304/849 [00:05<00:10, 51.46it/s]Loading weights:  37%|███▋      | 314/849 [00:05<00:08, 61.68it/s]Loading weights:  38%|███▊      | 321/849 [00:05<00:08, 59.33it/s]Loading weights:  39%|███▉      | 329/849 [00:05<00:08, 62.64it/s]Loading weights:  40%|███▉      | 336/849 [00:05<00:08, 60.56it/s]Loading weights:  40%|████      | 343/849 [00:05<00:09, 52.22it/s]Loading weights:  41%|████      | 350/849 [00:05<00:09, 54.91it/s]Loading weights:  42%|████▏     | 356/849 [00:05<00:09, 51.15it/s]Loading weights:  43%|████▎     | 363/849 [00:06<00:09, 51.23it/s]Loading weights:  43%|████▎     | 369/849 [00:06<00:09, 48.93it/s]Loading weights:  44%|████▍     | 375/849 [00:06<00:11, 42.29it/s]Loading weights:  45%|████▍     | 380/849 [00:06<00:10, 43.34it/s]Loading weights:  46%|████▌     | 391/849 [00:06<00:08, 54.02it/s]Loading weights:  47%|████▋     | 397/849 [00:06<00:08, 52.61it/s]Loading weights:  49%|████▉     | 415/849 [00:06<00:05, 81.75it/s]Loading weights:  51%|█████     | 434/849 [00:07<00:03, 108.14it/s]Loading weights:  53%|█████▎    | 449/849 [00:07<00:03, 109.87it/s]Loading weights:  54%|█████▍    | 462/849 [00:07<00:03, 111.27it/s]Loading weights:  56%|█████▌    | 474/849 [00:07<00:03, 107.34it/s]Loading weights:  58%|█████▊    | 489/849 [00:07<00:03, 114.47it/s]Loading weights:  59%|█████▉    | 505/849 [00:07<00:02, 122.14it/s]Loading weights:  61%|██████▏   | 522/849 [00:07<00:02, 133.79it/s]Loading weights:  63%|██████▎   | 536/849 [00:07<00:02, 126.25it/s]Loading weights:  66%|██████▌   | 560/849 [00:07<00:01, 152.83it/s]Loading weights:  68%|██████▊   | 576/849 [00:08<00:01, 146.35it/s]Loading weights:  70%|██████▉   | 591/849 [00:08<00:02, 109.85it/s]Loading weights:  71%|███████▏  | 607/849 [00:08<00:02, 116.93it/s]Loading weights:  74%|███████▍  | 632/849 [00:08<00:01, 138.29it/s]Loading weights:  76%|███████▋  | 648/849 [00:08<00:01, 133.38it/s]Loading weights:  79%|███████▊  | 668/849 [00:08<00:01, 148.73it/s]Loading weights:  81%|████████  | 684/849 [00:08<00:01, 147.46it/s]Loading weights:  83%|████████▎ | 702/849 [00:09<00:00, 153.23it/s]Loading weights:  85%|████████▍ | 720/849 [00:09<00:00, 159.45it/s]Loading weights:  87%|████████▋ | 737/849 [00:09<00:00, 120.50it/s]Loading weights:  89%|████████▉ | 755/849 [00:09<00:00, 128.13it/s]Loading weights:  91%|█████████ | 770/849 [00:09<00:00, 128.98it/s]Loading weights:  93%|█████████▎| 787/849 [00:09<00:00, 130.77it/s]Loading weights:  95%|█████████▍| 804/849 [00:09<00:00, 139.53it/s]Loading weights:  97%|█████████▋| 823/849 [00:09<00:00, 142.89it/s]Loading weights:  99%|█████████▉| 841/849 [00:10<00:00, 150.08it/s]Loading weights: 100%|██████████| 849/849 [00:10<00:00, 84.65it/s] 
+[transformers] `MiniCPMVProcessor` defines `image_processor_class = 'AutoImageProcessor'`, which is deprecated. Register the correct mapping in `AutoImageProcessor` instead.
+[transformers] Requested torchvision backend is not available. Falling back to pil backend.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+  0000161  exp=YES  got=YES  3.0s
+  0000163  exp=YES  got=YES  1.9s
+  0000328  exp=YES  got=YES  2.4s
+  0000072  exp=YES  got=YES  2.0s
+  0000005  exp=YES  got=YES  2.1s
+  0000068  exp=YES  got=YES  2.1s
+  0000039  exp=YES  got=YES  1.9s
+  0000118  exp=YES  got=YES  1.9s
+  0000095  exp=YES  got=YES  2.0s
+  0000233  exp=YES  got=YES  1.9s
+  0000102  exp=YES  got=YES  2.1s
+  0000132  exp=YES  got=YES  2.5s
+  0000229  exp=YES  got=YES  2.1s
+  0000019  exp=YES  got=YES  2.1s
+  0000059  exp=YES  got=YES  2.0s
+  0000135  exp=YES  got=YES  1.9s
+  0000009  exp=YES  got=YES  2.1s
+  0000046  exp=YES  got=YES  2.1s
+  0000007  exp=YES  got=YES  2.0s
+  0000116  exp=YES  got=YES  2.0s
+  0000001  exp=NO  got=NO  1.0s
+  0000002  exp=NO  got=YES  2.4s
+  0000010  exp=NO  got=YES  2.2s
+  0000013  exp=NO  got=NO  1.5s
+  0000014  exp=NO  got=NO  1.0s
+  0000015  exp=NO  got=YES  1.9s
+  0000017  exp=NO  got=YES  2.0s
+  0000018  exp=NO  got=YES  2.0s
+  0000022  exp=NO  got=YES  2.0s
+  0000023  exp=NO  got=YES  1.8s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 77%
+  sensitivity          : 100%  (n=20)
+  specificity          : 30%  (n=10)
+  YES share of replies : 90%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 2.0s
+parse rate             : 100%
+peak VRAM              : 19.6 GB
+attention available    : False
+==================================================================
+VERDICT: GO.
+NOTE: specificity 30% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: peak VRAM 19.6 GB is close to the limit; lower max_pixels.

@@ -1,0 +1,9 @@
+transformers 4.49.0
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:08<00:49,  8.31s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:15<00:39,  7.91s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:23<00:31,  7.87s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:30<00:22,  7.58s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:38<00:14,  7.47s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:44<00:07,  7.18s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:53<00:00,  7.71s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:53<00:00,  7.65s/it]
+0000102 rule_1 box1000 6.7s ' REASON: A worker is standing next to the dump truck without wearing a hard hat.\nREGION: (20, 70, 25, 65)\nANSWER: YES'
+0000102 rule_1 point100 3.2s ' REASON: A worker is standing next to the dump truck without wearing a hard hat.\nREGION: (20, 70)\nANSWER: YES'
+0000102 rule_3 box1000 3.4s ' REASON: A worker is standing next to a dump truck at a construction site without any visible safety barriers.\nREGION: (50, 50)\nANSWER: YES'
+0000102 rule_3 point100 3.2s ' REASON: A worker is standing next to a dump truck without any protective barriers.\nREGION: (20, 70)\nANSWER: YES'
+image tokens / crops: torch.Size([1, 13, 576, 588]) image_input_idx torch.Size([1, 13, 144])
+peak GB 17.615606784

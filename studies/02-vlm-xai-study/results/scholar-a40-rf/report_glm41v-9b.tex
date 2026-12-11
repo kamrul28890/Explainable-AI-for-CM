@@ -1,0 +1,196 @@
+% Stage 2 - baseline
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+sensitivity & 82.8\% & [80.8, 84.8] & 1327 \\
+specificity & 56.2\% & [54.2, 58.1] & 2555 \\
+false-alarm rate & 41.8\% & [39.9, 43.7] & 2555 \\
+YES share & 55.8\% & [54.3, 57.4] & 3882 \\
+parse rate & 97.2\% & [96.7, 97.7] & 3882 \\
+\bottomrule
+\end{tabular}
+
+% Stage 2 - sensitivity by rule
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 81.9\% & [79.4, 84.3] & 1001 \\
+rule\_2 & 90.5\% & [84.5, 96.4] & 84 \\
+rule\_3 & 98.3\% & [95.9, 100.0] & 172 \\
+rule\_4 & 48.6\% & [37.1, 60.0] & 70 \\
+\bottomrule
+\end{tabular}
+
+% Stage 3 - regions
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+no-region rate (all) & 43.1\% & [41.6, 44.7] & 3882 \\
+no-region rate (YES only) & 0.1\% & [0.0, 0.3] & 2167 \\
+\bottomrule
+\end{tabular}
+
+% Stage 10 - explanation correctness
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+explanation correct & 39.9\% & [37.0, 42.8] & 1096 \\
+similarity $\geq$ 0.60 & 54.4\% & [51.4, 57.3] & 1096 \\
+hazard match & 97.7\% & [96.8, 98.5] & 1096 \\
+IoU $\geq$ 0.30 & 70.3\% & [67.5, 72.9] & 1096 \\
+right answer, wrong reason & 60.1\% & [57.2, 63.0] & 1096 \\
+\bottomrule
+\end{tabular}
+
+% Stage 10 - by quality_of_info
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+poor info & 46.7\% & [42.0, 51.6] & 448 \\
+rich info & 35.2\% & [31.5, 38.9] & 648 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - descriptive accuracy
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+flip rate (black) & 37.2\% & [35.2, 39.3] & 2164 \\
+flip rate (tokens) & 15.8\% & [14.3, 17.4] & 2164 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - flip rate by rule (black)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 38.0\% & [35.0, 41.0] & 1001 \\
+rule\_2 & 50.7\% & [44.9, 56.4] & 296 \\
+rule\_3 & 26.0\% & [22.9, 29.0] & 754 \\
+rule\_4 & 70.8\% & [62.8, 78.8] & 113 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - flip rate by rule (tokens)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 9.9\% & [8.0, 11.8] & 1001 \\
+rule\_2 & 23.0\% & [18.2, 27.7] & 296 \\
+rule\_3 & 16.7\% & [14.1, 19.5] & 754 \\
+rule\_4 & 43.4\% & [34.5, 52.2] & 113 \\
+\bottomrule
+\end{tabular}
+
+% Stage 4 - artefact floor
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+NO->YES (black) & 22.7\% & [11.4, 36.4] & 44 \\
+NO->YES (tokens) & 22.7\% & [11.4, 36.4] & 44 \\
+methods disagree & 31.0\% & [29.0, 32.9] & 2208 \\
+\bottomrule
+\end{tabular}
+
+% Stage 5 - sparsity
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+attention exceeds area null & 96.0\% & [95.2, 96.8] & 2208 \\
+\bottomrule
+\end{tabular}
+
+% Stage 5 - attention vs area null by rule
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+rule\_1 & 99.8\% & [99.5, 100.0] & 1019 \\
+rule\_2 & 100.0\% & [100.0, 100.0] & 300 \\
+rule\_3 & 88.6\% & [86.2, 90.8] & 754 \\
+rule\_4 & 100.0\% & [100.0, 100.0] & 135 \\
+\bottomrule
+\end{tabular}
+
+% Stage 9 - completeness (attentional, not causal)
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+explanation supported & 54.6\% & [53.0, 56.2] & 3882 \\
+explanation weak & 2.3\% & [1.8, 2.7] & 3882 \\
+no usable explanation & 43.1\% & [41.6, 44.7] & 3882 \\
+lift $\geq$ 2x (regions only) & 75.2\% & [73.4, 77.0] & 2207 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - verdict survives the perturbation
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+blur & 68.6\% & [66.4, 70.9] & 1584 \\
+low\_light & 90.9\% & [89.4, 92.3] & 1571 \\
+occlusion & 78.3\% & [76.2, 80.3] & 1561 \\
+contrast & 89.7\% & [88.2, 91.2] & 1569 \\
+desaturate & 86.5\% & [84.7, 88.1] & 1567 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - occlusion survival by hazard hidden
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+hazard $\geq$ 10% hidden & 71.2\% & [66.1, 76.0] & 313 \\
+hazard < 10% hidden & 88.7\% & [83.1, 93.7] & 142 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - survived, but region moved > 10% of diagonal
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+blur & 40.9\% & [36.4, 45.3] & 486 \\
+low\_light & 11.7\% & [9.4, 14.2] & 725 \\
+occlusion & 33.2\% & [29.5, 36.8] & 600 \\
+contrast & 13.2\% & [10.8, 15.7] & 713 \\
+desaturate & 17.4\% & [14.7, 20.3] & 700 \\
+\bottomrule
+\end{tabular}
+
+% Stage 6 - stability
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+verdict unanimous (all reruns) & 74.0\% & [70.9, 77.0] & 800 \\
+flickering region & 25.1\% & [22.1, 28.2] & 800 \\
+region drift > 10% of diagonal & 10.8\% & [8.2, 13.7] & 452 \\
+unreadable reply & 2.7\% & [2.2, 3.2] & 4000 \\
+majority overturns baseline & 8.2\% & [6.4, 10.2] & 800 \\
+\bottomrule
+\end{tabular}
+
+% Stage 6 - unanimity by baseline verdict
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+baseline YES & 77.0\% & [72.8, 81.0] & 400 \\
+baseline NO & 71.0\% & [66.5, 75.5] & 400 \\
+\bottomrule
+\end{tabular}
+
+% $\dagger$ below the reporting floor of n=30; illustrative only
