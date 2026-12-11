@@ -73,6 +73,11 @@ class Adapter:
         out = self.model.generate(**inputs, **gen)
         return out[:, inputs["input_ids"].shape[1]:]
 
+    def decode(self, ids) -> str:
+        """The reply's text from its token ids."""
+        return self.processor.batch_decode(
+            ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0].strip()
+
     def input_size(self, inputs, image: Image.Image) -> Optional[tuple[int, int]]:
         """(width, height) of the frame an input_px model states boxes in."""
         return None
@@ -551,6 +556,11 @@ class MolmoAdapter(Adapter):
             inputs, GenerationConfig(**gen, stop_strings="<|endoftext|>"),
             tokenizer=self.processor.tokenizer)
         return out[:, inputs["input_ids"].shape[1]:]
+
+    def decode(self, ids):
+        # Its processor is not a ProcessorMixin with batch_decode (job 500494).
+        return self.processor.tokenizer.batch_decode(
+            ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0].strip()
 
     def image_token_positions(self, inputs):
         import torch

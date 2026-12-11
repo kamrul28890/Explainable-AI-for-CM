@@ -184,8 +184,7 @@ class HFVLMBackend:
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         latency_ms = (time.perf_counter() - t0) * 1000.0
-        raw = self.processor.batch_decode(
-            out, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0].strip()
+        raw = self.adapter.decode(out)
         parsed = self._parse(raw, image, inputs)
         return Answer.from_parsed(parsed, raw_text=raw, latency_ms=latency_ms)
 
@@ -257,9 +256,7 @@ class HFVLMBackend:
         if preserved:
             out = out[:, ids["input_ids"].shape[1]:]     # generate() echoes the given ids
         # With inputs_embeds alone there is no prompt prefix in the output to strip.
-        return self.processor.batch_decode(
-            out, skip_special_tokens=True, clean_up_tokenization_spaces=False
-        )[0].strip()
+        return self.adapter.decode(out)
 
     def _answer_token_ablated(self, image: Image.Image, rule_id: RuleId,
                               region: Box, **kw) -> Answer:

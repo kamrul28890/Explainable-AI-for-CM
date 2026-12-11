@@ -649,11 +649,8 @@ def test_molmo_generates_through_its_own_batch_api_and_drops_the_prompt():
         def batch_decode(self, ids, **kw):
             return ["|".join(map(str, ids[0].tolist()))]
 
-    class _Proc:                                  # ProcessorMixin: batch_decode -> tokenizer
+    class _Proc:              # Molmo's own processor has no batch_decode (job 500494)
         tokenizer = _Tok()
-
-        def batch_decode(self, ids, **kw):
-            return self.tokenizer.batch_decode(ids, **kw)
 
         def process(self, images, text):
             seen["process"] = (images, text)
