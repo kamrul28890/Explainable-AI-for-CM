@@ -1,0 +1,34 @@
+Study 2 headline figures -- molmo-7b
+bootstrap 95% CI, 10000 resamples, reporting floor n=30
+
+Stage 2 - baseline
+------------------
+  sensitivity                      99.3% [98.9, 99.7] (n=1327)
+  specificity                      0.9% [0.5, 1.3] (n=2555)
+  false-alarm rate                 99.1% [98.7, 99.5] (n=2555)
+  YES share                        99.2% [98.9, 99.4] (n=3882)
+  parse rate                       100.0% [100.0, 100.0] (n=3882)
+
+Stage 2 - sensitivity by rule
+-----------------------------
+  rule_1                           99.3% [98.8, 99.8] (n=1001)
+  rule_2                           100.0% [100.0, 100.0] (n=84)
+  rule_3                           100.0% [100.0, 100.0] (n=172)
+  rule_4                           97.1% [92.9, 100.0] (n=70)
+
+Stage 3 - regions
+-----------------
+  no-region rate (all)             100.0% [100.0, 100.0] (n=3882)
+  no-region rate (YES only)        100.0% [100.0, 100.0] (n=3850)
+
+Stage 6 - stability
+-------------------
+  verdict unanimous (all reruns)   69.0% [64.6, 73.4] (n=432)
+  flickering region                0.0% [0.0, 0.0] (n=432)
+  unreadable reply                 0.0% [0.0, 0.1] (n=2160)
+  majority overturns baseline      7.4% [5.1, 10.0] (n=432)
+
+Stage 6 - unanimity by baseline verdict
+---------------------------------------
+  baseline YES                     71.2% [66.8, 75.5] (n=400)
+  baseline NO                      40.6% [25.0, 59.4] (n=32)

@@ -1,0 +1,206 @@
+\chapter{MiniCPM-V~4.5, GLM-4.1V and Molmo: the 16-bit Roster Complete}
+\label{chap:s2-13}
+
+\section{Goal}
+
+The last three roster models were run in bf16, as decided on 2026-12-07 (every model in 16-bit first;
+the 8-bit arm waits): MiniCPM-V~4.5, a box-only model; GLM-4.1V-9B-Thinking, which cannot switch its
+reasoning off; and Molmo-7B-D, which states a point instead of a box. With them every roster model has run
+in 16-bit on the same A40 results tree (\texttt{results/scholar-a40-rf}). This chapter covers 2026-12-07 to
+2026-12-13.
+
+\section{What Was Done}
+
+\textbf{MiniCPM-V~4.5} (\texttt{minicpmv45-8b}, environment B, commits \texttt{6c316758}, \texttt{1c59ee53})
+runs on its vendor's custom code, written for transformers 4.51. The adapter builds inputs the way the
+model's own \texttt{chat()} does but decodes greedily like every other tier, not with \texttt{chat()}'s beam
+search. The custom code loads only from the pinned local snapshot, never from the hub. MiniCPM cuts each
+image into slices plus an overview, so it has no single token grid and runs box-only (D4): Stage~4 masks
+with black only, and Stages~5 and 9 do not apply. Stage~0 passed (sensitivity 100, specificity 30\% on its
+30 questions; 2.0~s a call; regions on 27 of 30). The battery ran in one base chain (500492) and its
+follow-on chains, Stage~8 in two links.
+
+\textbf{GLM-4.1V-9B-Thinking} (\texttt{glm41v-9b}, environment B, \texttt{8d4bb35b}) always writes a
+\texttt{<think>} block before it answers, and its chat template has no switch to stop it. Under the
+128-token budget every other model gets, it rarely reaches its answer. Its tier therefore records a
+1,024-token budget (\texttt{ModelSpec.max\_new\_tokens}), and every fingerprint records the budget (roster D6).
+The parser reads only the text after the last \texttt{</think>} and strips GLM's answer wrappers
+(\texttt{<answer>}, \texttt{<|begin\_of\_box|>}). A reply that opens a \texttt{<think>} block and never closes it is
+recorded as ``reasoning did not finish'', not parsed. Attention is aggregated from the first answer token after the
+reasoning, so Stage~5 reads where the model looked while answering, not while thinking. GLM's patches are 14~px
+merged 2$\times$2 on Qwen-style 3-D positions, so it has a grid and runs the full battery. The GPU
+identity check passed and Stage~0 passed (sensitivity 90, specificity 70\%; 17.2~s a call on average,
+42~s at most). A full battery at that speed costs about 118 GPU-hours against about 30 for a Stage~8 subset;
+the user chose the full battery (2026-12-07). It ran from 2026-12-07 to 2026-12-09: 31 chain links in all,
+Stage~8 alone in 9, under a link cap raised to 20 (\texttt{MAX\_LINKS}, \texttt{cluster/env.sh}).
+
+\textbf{Molmo-7B-D} (\texttt{molmo-7b}, environment A, \texttt{f5c641db}, \texttt{071ec463}) is trained to
+point, not to draw boxes. Its prompt asks for the same REASON / REGION / ANSWER reply, with one change to
+the REGION line: a point $(x, y)$, each coordinate in percent of the image width and height (convention
+\texttt{point100}, \texttt{rules.py}). The rest of the harness reads Molmo's REGION as no region, so the
+point is scored by a script of its own (\texttt{scripts/24\_point\_in\_box.py}): on every YES answer to a
+hazard question whose rule has an annotated box, is the stated point inside any of that rule's boxes?
+Molmo has no grid the harness can read and no box to mask, so it runs the verdict-only chain (Stages~2, 3,
+6, 7) plus the point score. Stage~0 passed on its second attempt (sensitivity 95, specificity 0\%; 3.4~s;
+17.6~GB; a point in 30 of 30 replies). The chain ran in two links (503429, 503430).
+
+\textbf{Robustness for the models without a box.} Stage~8 asks whether the verdict survives each of five
+perturbations; the region drift it also records is optional. It had not been run for the verdict-only
+models, so metric~5 was missing for LLaVA-1.5 and Llama~3.2 Vision. Stage~8 chains for those two and for
+Molmo were queued on 2026-12-13 (jobs 504734--504736, same flags as the rest of the tree). Their results
+will be added to Table~\ref{tab:s213new} when they finish.
+
+\textbf{Copy-back.} The MiniCPM and GLM trees and job logs were copied back sha-verified and committed in
+\texttt{2c58492c}. Molmo's eight result files and three job logs were copied back on 2026-12-13. Its report
+(\texttt{report\_molmo-7b.txt}, \texttt{.tex}) was built locally, as Llama's was, because the verdict-only chain
+does not run Stage~11.
+
+\section{Results}
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{metric} & \textbf{MiniCPM-V} & \textbf{GLM-4.1V} & \textbf{Molmo} & \textbf{Qwen3-VL} \\
+\midrule
+\multicolumn{5}{l}{\emph{Stage 2 --- verdicts}} \\
+sensitivity                         & 99.9 & 82.8 & 99.3 & 99.4 \\
+specificity                         & 22.0 & 56.2 & 0.9  & 28.9 \\
+YES share                           & 85.4 & 55.8 & 99.2 & 80.7 \\
+parse rate                          & 100.0 & 97.2 & 100.0 & 100.0 \\
+\multicolumn{5}{l}{\emph{Stages 3, 10 --- the stated explanation}} \\
+no region stated (YES answers)      & 0.0  & 0.1  & ---  & 0.1 \\
+explanation correct                 & 9.4  & 39.9 & ---  & 42.0 \\
+\quad similarity $\geq$ 0.60        & 62.2 & 54.4 & ---  & 60.4 \\
+\quad hazard named                  & 97.1 & 97.7 & ---  & 96.0 \\
+\quad IoU $\geq$ 0.30               & 14.8 & 70.3 & ---  & 65.1 \\
+point inside the annotated box      & ---  & ---  & 54.9 & --- \\
+\multicolumn{5}{l}{\emph{Stages 4, 5, 9 --- does the model use the region?}} \\
+flip, region blacked out            & 4.0  & 37.2 & ---  & 20.7 \\
+\quad artefact floor (NO$\to$YES)   & 27.2 & 22.7 & ---  & 29.3 \\
+flip, region tokens removed         & ---  & 15.8 & ---  & 5.0 \\
+attention beats area null           & ---  & 96.0 & ---  & 96.0 \\
+explanation supported (attention)   & ---  & 54.6 & ---  & 78.5 \\
+\multicolumn{5}{l}{\emph{Stages 6, 7, 8 --- stability, cost and robustness}} \\
+verdict unanimous over 5 reruns     & 82.1 & 74.0 & 69.0 & 87.1 \\
+majority overturns greedy verdict   & 4.3  & 8.2  & 7.4  & 3.1 \\
+median latency (s a call)           & 2.1  & 10.6 & 3.5  & 2.1 \\
+verdict survives blur               & 68.3 & 68.6 & queued & 74.6 \\
+verdict survives occlusion          & 83.2 & 78.3 & queued & 84.8 \\
+\bottomrule
+\end{tabular}
+\caption{The three new models beside Qwen3-VL (Chapter~\ref{chap:s2-11}), in percent unless stated;
+bootstrap intervals in \texttt{results/scholar-a40-rf/report\_<tier>.txt}. Dashes are not applicable to the
+tier, not missing. Artefact floors rest on 81 (MiniCPM), 44 (GLM) and 41 (Qwen3-VL) NO answers that carry a
+region. Molmo's stability subset is 432 rows (400 YES, 32 NO) because it answered NO only 32 times.}
+\label{tab:s213new}
+\end{table}
+
+\textbf{GLM-4.1V is the most balanced judge in the roster.} Its specificity (56.2\%) is the highest of any
+model, and its box overlaps the annotation at IoU~0.3 more often than any other (70.3\%;
+Table~\ref{tab:s213new}). Its sensitivity is lower (82.8\%), most of all for the excavator rule (48.6\%,
+$n$ = 70). Part of that is the reply budget: 108 replies (2.8\%) gave no verdict, 98 of them because the
+reasoning had not finished within 1,024 tokens, and 56 of the 108 were hazard questions. Over parsed
+replies only, sensitivity is 86.5\% and specificity 57.3\%. The headline figures count an unparsed reply as
+a miss, as for every model.
+
+\textbf{GLM is the first model whose verdict reacts to its blacked-out region more than to the edit in
+general.} Blacking out its region flips 37.2\% [35.2, 39.3] of verdicts against an artefact floor of 22.7\%
+[11.4, 36.4]. The intervals do not overlap, but only just, and the floor rests on 44 rows. Removing the
+region's tokens flips 15.8\%, below the same floor. The black-mask result is the strongest faithfulness
+evidence in the study so far and is reported with its small floor.
+
+\textbf{GLM's completeness is low for a reason that is not about its explanations.} Stage~9's supported
+share (54.6\%) is counted over all 3,882 questions, and GLM states a region on 56.9\% of them, because it
+answers NO more often. Of the questions where it states a region, 96\% are supported by its attention.
+Comparing supported shares across models therefore partly compares YES shares; the cross-model paper should
+report the share of stated regions that are supported beside it.
+
+\textbf{MiniCPM-V~4.5 repeats InternVL's pattern.} It catches almost every hazard (99.9\%) and names the
+right hazard 97.1\% of the time, but raises an alarm on 78\% of compliant images, and its box overlaps the
+annotation at IoU~0.3 on only 14.8\%, so 9.4\% of its explanations are correct. The box check rules out a
+misread convention (Table~\ref{tab:s213box}): the prompted 0--1000 reading scores best, and no other
+reading comes close. Blacking out its region flips 4.0\% of verdicts against a floor of 27.2\%: its verdict
+does not depend on the region it states.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{reading of the four numbers} & \textbf{MiniCPM-V 4.5} & \textbf{GLM-4.1V} \\
+\midrule
+0--1000, $x_0 y_0 x_1 y_1$ (prompted) & 14.8 & 70.2 \\
+0--1000, $x\,y\,w\,h$                  & 10.3 & 9.2 \\
+original pixels                        & 4.5  & 13.1 \\
+448~px                                 & 2.9  & 0.1 \\
+0--1000, $y_0 x_0 y_1 x_1$             & 1.3  & 6.9 \\
+\midrule
+hit only as prompted / only as $y x$ order & 184 / 5 & 708 / 14 \\
+\bottomrule
+\end{tabular}
+\caption{IoU $\geq$ 0.3 with the annotated box (percent) under each reading of the stated box, YES rows with
+an annotated box ($n$ = 1,324 and 1,097; \texttt{diag\_box\_convention\_minicpm\_glm.txt}). Neither model
+mixes orders as Gemma does (Table~\ref{tab:s212box}).}
+\label{tab:s213box}
+\end{table}
+
+\textbf{Molmo says YES to almost everything, and points well when it does.} It answered YES to 99.2\% of
+questions, including 99.1\% of compliant ones, so its verdicts cannot be read as detection. Its points are
+another matter. On the 1,316 YES answers to hazard questions with an annotated box, the stated point lies
+inside the box 54.9\% of the time. A point fixed at the image centre, scored on the same rows, lands
+inside 18.0\% of the time. Molmo has one habit to report beside that figure: 1,061 of its 3,882 replies
+point at exactly $(50, 50)$, the image centre. On the scored rows those centre points hit 34.4\% and its
+other points 58.9\%. Point-in-box is easier than IoU~$\geq$~0.3 with a drawn box, so the two are reported
+in separate columns and not ranked against each other.
+
+\section{Problems and Solutions}
+
+\begin{itemize}
+\item \textbf{Molmo's first Stage~0 crashed} (job 500494): \texttt{MolmoProcessor} has no
+\texttt{batch\_decode}. Decoding moved to an adapter hook (\texttt{Adapter.decode}, \texttt{071ec463}); Molmo's
+decodes with its tokenizer, every other family keeps the processor's. Stage~0 then passed (503426).
+\item \textbf{GLM's reasoning sometimes outran the budget.} 98 of 3,882 replies (2.5\%) ended inside the
+\texttt{<think>} block. They are recorded as unparsed, not truncated and parsed. A larger budget would cost
+more time on every reply to recover 2.5\% of them; the budget was not raised.
+\item \textbf{GLM might have needed more chain links than the cap allowed.} At about 17~s a call, Stage~8
+was estimated to need more four-hour links than the default cap of 12 per chain. The cap became overridable
+(\texttt{MAX\_LINKS}, \texttt{4a08b775}) and GLM ran with 20; Stage~8 finished in 9.
+\item \textbf{Walltime chunks.} Every link that ended at the 4-hour wall (\texttt{rc=124}) was resumed by its
+successor from the stage's own state file. These are chunks, not failures; every stage has full coverage.
+\item \textbf{The harness reads Molmo's REGION as none.} Stage~3 therefore reports 100\% no-region and
+Stage~6 0\% flickering for Molmo. Both are artefacts of the point convention and are not reported; the point
+score of \texttt{24\_point\_in\_box.py} replaces them.
+\end{itemize}
+
+\section{Standard vs.\ Non-Standard Choices}
+
+\textbf{Standard.} Greedy decoding for every model, including the two whose vendors ship beam search or
+sampling in their own chat functions. Asking each model for regions in the unit it was trained to state
+them in (0--1000 for MiniCPM and GLM, percent points for Molmo).
+
+\textbf{Non-standard, and stated in the paper.}
+\begin{itemize}
+\item GLM answers under a 1,024-token budget, eight times every other model's, because its reasoning
+cannot be switched off. Its latency is not comparable with the others' on equal terms.
+\item GLM's attention is read from the answer tokens after its reasoning, not from the reasoning.
+\item Molmo's explanation is scored by point-in-box, a different and easier test than IoU with a box.
+\end{itemize}
+
+\section{Implications}
+
+\begin{itemize}
+\item Every roster model has now run in 16-bit. The 8-bit arm remains paused (user, 2026-12-13: not now).
+\item The YES bias is the rule, not the exception: of the 14 models, only GLM and LLaVA-1.5 reach 50\%
+specificity. Molmo (0.9\%) and LLaVA-OneVision (6.2\%) are the extremes.
+\item Naming the right hazard and boxing it are separate skills. MiniCPM, InternVL and Gemma name the
+hazard in over 96\% of answers and box it in under 30\%; GLM does both.
+\item Supported shares in Stage~9 depend on how often a model answers YES. The cross-model table should
+add the supported share of stated regions.
+\item For the presentation and the cross-model table, the user chose a trimmed Qwen set (2026-12-13):
+Qwen2.5-VL 7B (16-bit) as the reference, Qwen2.5-VL 32B for scale and Qwen3-VL 8B for the newer
+generation. Qwen2.5-VL 3B, the 7B in 4-bit and Qwen3.5 9B move to an appendix; their results stay in the
+tree.
+\item Next: Stage~8 for LLaVA-1.5, Llama~3.2 Vision and Molmo (queued), then the cross-model paper tables.
+\end{itemize}
