@@ -1,0 +1,143 @@
+Study 2 cross-model tables (scripts/25_cross_model.py)
+
+1. Faithfulness x correctness, scored Stage 10 rows (percent of n)
+   faithful = black-out flips the verdict (causal) | attention-supported (Stage 9)
+
+   model          basis         C+F    I+F    C+U    I+U      n
+   qwen7b-bf16    black        18.3   11.9   15.5   54.3   1232
+   qwen7b-bf16    attention    33.7   65.6    0.2    0.6   1232
+   qwen32b-bf16   black         9.2    2.6   38.4   49.8   1322
+   qwen32b-bf16   attention    46.8   45.5    0.8    6.9   1322
+   qwen3vl-8b     black        13.5    5.7   28.5   52.3   1317
+   qwen3vl-8b     attention    41.8   56.9    0.2    1.1   1317
+   glm41v-9b      black        16.1   18.1   23.8   42.1   1096
+   glm41v-9b      attention    39.6   58.5    0.3    1.6   1096
+   gemma4-12b     black         5.1    6.3   13.4   75.2   1252
+   gemma4-12b     attention    16.1   52.4    2.5   29.1   1252
+   internvl35-8b  black         1.8    3.9    6.4   87.9   1320
+   minicpmv45-8b  black         1.7    1.5    7.7   89.1   1324
+   llavaov-7b     black         6.5   17.4   10.9   65.2     46
+   qwen3b-bf16    black         3.4    6.3   21.4   69.0    651
+   qwen3b-bf16    attention    24.7   73.7    0.0    1.5    651
+   qwen7b-4bit    black        17.1   12.0   14.5   56.4   1187
+   qwen7b-4bit    attention    31.3   67.6    0.3    0.8   1187
+   qwen35-9b      black        22.1   10.3   19.5   48.0   1301
+   qwen35-9b      attention    41.6   58.3    0.1    0.1   1301
+
+2. Supported share of stated regions (Stage 9, attention basis)
+
+   qwen7b-bf16    attention            97.6%  (n=3086)
+   qwen7b-bf16    attention-sinkfree   99.0%  (n=3086)
+   qwen32b-bf16   attention            87.8%  (n=3540)
+   qwen32b-bf16   attention-sinkfree   97.0%  (n=3540)
+   qwen3vl-8b     attention            96.0%  (n=3173)
+   qwen3vl-8b     attention-sinkfree   96.4%  (n=3173)
+   glm41v-9b      attention            96.0%  (n=2208)
+   gemma4-12b     attention            61.9%  (n=2851)
+   qwen3b-bf16    attention            97.9%  (n=2707)
+   qwen3b-bf16    attention-sinkfree   98.9%  (n=2707)
+   qwen7b-4bit    attention            97.2%  (n=3022)
+   qwen7b-4bit    attention-sinkfree   98.7%  (n=3022)
+   qwen35-9b      attention            98.1%  (n=2966)
+   qwen35-9b      attention-sinkfree   98.2%  (n=2966)
+
+3. Paired exact McNemar vs qwen7b-bf16 (verdict right = verdict equals expected;
+   unparsed counts as wrong). n10 = model right & reference wrong, n01 = the reverse.
+   Bonferroni over 10 models x 2 strata: significant at p < 0.0025.
+
+   model          stratum      n10   n01          p
+   qwen32b-bf16   H             80     1   6.78e-23
+   qwen32b-bf16   C              7   303   5.00e-80
+   qwen3vl-8b     H             79     5   3.40e-18
+   qwen3vl-8b     C             41   167   3.07e-19
+   glm41v-9b      H             59   205   4.55e-20
+   glm41v-9b      C            330    87   2.16e-34
+   gemma4-12b     H             68    59   4.78e-01
+   gemma4-12b     C            105   101   8.34e-01
+   internvl35-8b  H             80     2   1.41e-21
+   internvl35-8b  C             29   205   7.94e-34
+   minicpmv45-8b  H             82     1   1.74e-23
+   minicpmv45-8b  C             23   237   5.94e-46
+   llavaov-7b     H             80    17   6.01e-11
+   llavaov-7b     C             60   499   3.79e-87
+   molmo-7b       H             81     8   2.52e-16
+   molmo-7b       C              6   539  6.22e-151
+   llava15-13b    H             45   325   1.84e-53
+   llava15-13b    C            214    57   1.48e-22
+   llama32v-11b   H             63   165   1.02e-11
+   llama32v-11b   C             68   267   5.21e-29
+
+4. Stage 8 survival split by the baseline verdict, and PPE (rule_1) YES under greyscale
+   (a model that answers YES to everything survives every perturbation on YES rows)
+
+   model          pert          YES rows   NO rows  rule_1 YES
+   qwen7b-bf16    blur            52.8 (799)    84.7 (799)    53.7 (322)
+   qwen7b-bf16    low_light       93.0 (800)    88.9 (799)    96.0 (322)
+   qwen7b-bf16    occlusion       72.5 (800)    86.2 (799)    72.4 (322)
+   qwen7b-bf16    contrast        91.1 (800)    87.6 (799)    96.3 (322)
+   qwen7b-bf16    desaturate      89.8 (800)    82.2 (799)    95.3 (322)
+   qwen32b-bf16   blur            72.9 (800)    74.6 (406)    80.3 (309)
+   qwen32b-bf16   low_light       98.0 (800)    86.5 (406)    99.7 (309)
+   qwen32b-bf16   occlusion       88.6 (800)    72.4 (406)    90.9 (309)
+   qwen32b-bf16   contrast        96.4 (800)    83.7 (406)    99.0 (309)
+   qwen32b-bf16   desaturate      96.8 (800)    66.7 (406)    98.7 (309)
+   qwen3vl-8b     blur            57.7 (799)    92.6 (747)    56.7 (330)
+   qwen3vl-8b     low_light       96.5 (800)    94.4 (747)    97.9 (331)
+   qwen3vl-8b     occlusion       88.0 (800)    81.4 (747)    85.8 (331)
+   qwen3vl-8b     contrast        97.0 (800)    92.1 (747)    96.7 (331)
+   qwen3vl-8b     desaturate      95.4 (799)    89.7 (747)    97.3 (330)
+   glm41v-9b      blur            63.4 (787)    73.8 (797)    67.6 (336)
+   glm41v-9b      low_light       91.1 (786)    90.7 (785)    94.0 (336)
+   glm41v-9b      occlusion       76.6 (781)    80.0 (780)    80.2 (329)
+   glm41v-9b      contrast        89.3 (784)    90.2 (785)    94.1 (337)
+   glm41v-9b      desaturate      88.2 (785)    84.8 (782)    91.9 (335)
+   gemma4-12b     blur            54.2 (800)    90.6 (800)    56.4 (328)
+   gemma4-12b     low_light       98.0 (800)    94.5 (800)    97.9 (328)
+   gemma4-12b     occlusion       81.5 (800)    84.8 (800)    77.1 (328)
+   gemma4-12b     contrast        96.6 (800)    94.4 (800)    97.3 (328)
+   gemma4-12b     desaturate      93.4 (800)    86.0 (800)    96.0 (328)
+   internvl35-8b  blur            91.0 (800)    38.0 (632)    91.8 (318)
+   internvl35-8b  low_light       98.5 (800)    89.4 (632)    99.4 (318)
+   internvl35-8b  occlusion       87.0 (800)    74.7 (632)    86.5 (318)
+   internvl35-8b  contrast        97.4 (800)    85.8 (632)    98.4 (318)
+   internvl35-8b  desaturate      96.0 (800)    78.3 (632)    97.8 (318)
+   minicpmv45-8b  blur            55.9 (800)    86.0 (564)    66.7 (321)
+   minicpmv45-8b  low_light       97.9 (800)    92.4 (564)    98.8 (321)
+   minicpmv45-8b  occlusion       86.6 (800)    78.4 (564)    88.5 (321)
+   minicpmv45-8b  contrast        96.2 (800)    89.4 (564)    98.4 (321)
+   minicpmv45-8b  desaturate      96.2 (800)    85.8 (564)    99.1 (321)
+   llavaov-7b     blur            80.9 (799)    82.4 (170)    68.3 (300)
+   llavaov-7b     low_light       99.9 (798)    87.1 (170)   100.0 (299)
+   llavaov-7b     occlusion       98.6 (790)    84.1 (170)    99.0 (297)
+   llavaov-7b     contrast        99.0 (793)    87.1 (170)   100.0 (298)
+   llavaov-7b     desaturate      99.1 (797)    77.5 (169)    99.3 (298)
+   molmo-7b       blur           100.0 (799)      0.0 (32)   100.0 (292)
+   molmo-7b       low_light       99.6 (799)     40.6 (32)    99.7 (292)
+   molmo-7b       occlusion       98.1 (799)     18.8 (32)    99.0 (292)
+   molmo-7b       contrast        99.6 (799)     40.6 (32)    99.7 (292)
+   molmo-7b       desaturate      99.5 (799)     18.8 (32)   100.0 (292)
+   llava15-13b    blur            65.9 (800)    90.0 (800)    50.0 (350)
+   llava15-13b    low_light       94.9 (800)    91.4 (800)    96.6 (350)
+   llava15-13b    occlusion       75.2 (800)    93.9 (800)    68.6 (350)
+   llava15-13b    contrast        93.6 (800)    89.2 (800)    94.6 (350)
+   llava15-13b    desaturate      91.0 (800)    82.5 (800)    88.9 (350)
+   llama32v-11b   blur            49.9 (800)    76.0 (755)    45.3 (289)
+   llama32v-11b   low_light       91.8 (793)    78.6 (752)    92.3 (284)
+   llama32v-11b   occlusion       74.3 (790)    61.1 (751)    68.8 (279)
+   llama32v-11b   contrast        91.3 (797)    77.3 (753)    92.7 (286)
+   llama32v-11b   desaturate      89.4 (796)    67.9 (755)    89.5 (285)
+   qwen3b-bf16    blur            97.0 (799)     4.5 (486)   100.0 (273)
+   qwen3b-bf16    low_light       94.8 (800)    35.5 (473)    95.3 (274)
+   qwen3b-bf16    occlusion       89.4 (786)    33.6 (452)    92.0 (262)
+   qwen3b-bf16    contrast        94.4 (798)    30.4 (481)    94.5 (273)
+   qwen3b-bf16    desaturate      90.1 (799)    38.1 (473)    93.0 (273)
+   qwen7b-4bit    blur            62.5 (800)    78.2 (800)    54.6 (339)
+   qwen7b-4bit    low_light       91.9 (800)    89.5 (800)    94.1 (339)
+   qwen7b-4bit    occlusion       73.8 (800)    86.6 (800)    69.6 (339)
+   qwen7b-4bit    contrast        91.9 (800)    88.9 (800)    95.0 (339)
+   qwen7b-4bit    desaturate      88.9 (800)    84.2 (800)    95.6 (339)
+   qwen35-9b      blur            47.0 (800)    88.8 (800)    49.1 (326)
+   qwen35-9b      low_light       96.2 (800)    92.6 (799)    96.6 (326)
+   qwen35-9b      occlusion       76.0 (800)    86.8 (800)    74.5 (326)
+   qwen35-9b      contrast        94.1 (800)    91.1 (800)    95.4 (326)
+   qwen35-9b      desaturate      93.8 (800)    88.5 (800)    95.7 (326)
