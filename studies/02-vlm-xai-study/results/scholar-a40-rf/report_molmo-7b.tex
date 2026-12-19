@@ -33,6 +33,29 @@ no-region rate (YES only) & 100.0\% & [100.0, 100.0] & 3850 \\
 \bottomrule
 \end{tabular}
 
+% Stage 8 - verdict survives the perturbation
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+blur & 96.1\% & [94.8, 97.5] & 831 \\
+low\_light & 97.4\% & [96.3, 98.4] & 831 \\
+occlusion & 95.1\% & [93.5, 96.5] & 831 \\
+contrast & 97.4\% & [96.3, 98.4] & 831 \\
+desaturate & 96.4\% & [95.1, 97.6] & 831 \\
+\bottomrule
+\end{tabular}
+
+% Stage 8 - occlusion survival by hazard hidden
+\begin{tabular}{lrrr}
+\toprule
+Metric & Estimate & 95\% CI & $n$ \\
+\midrule
+hazard $\geq$ 10% hidden & 94.1\% & [90.4, 97.3] & 188 \\
+hazard < 10% hidden & 96.3\% & [91.4, 100.0] & 81 \\
+\bottomrule
+\end{tabular}
+
 % Stage 6 - stability
 \begin{tabular}{lrrr}
 \toprule

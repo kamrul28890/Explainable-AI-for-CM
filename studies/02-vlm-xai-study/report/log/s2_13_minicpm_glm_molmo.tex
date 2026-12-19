@@ -47,8 +47,11 @@ Molmo has no grid the harness can read and no box to mask, so it runs the verdic
 \textbf{Robustness for the models without a box.} Stage~8 asks whether the verdict survives each of five
 perturbations; the region drift it also records is optional. It had not been run for the verdict-only
 models, so metric~5 was missing for LLaVA-1.5 and Llama~3.2 Vision. Stage~8 chains for those two and for
-Molmo were queued on 2026-12-13 (jobs 504734--504736, same flags as the rest of the tree). Their results
-will be added to Table~\ref{tab:s213new} when they finish.
+Molmo ran on 2026-12-13/14 (LLaVA-1.5 504734; Molmo 504735, 504800; Llama 504736, 504808, 504913; same
+flags as the rest of the tree), all with full coverage and no errors. The subset draws up to 800 YES and 800
+NO rows, so it holds 1,600 rows for LLaVA-1.5, 1,556 for Llama (756 NO) and 831 for Molmo (32 NO). Results
+and job logs were copied back sha-verified on 2026-12-19, and the three reports rebuilt locally; only their
+Stage~8 sections changed.
 
 \textbf{Copy-back.} The MiniCPM and GLM trees and job logs were copied back sha-verified and committed in
 \texttt{2c58492c}. Molmo's eight result files and three job logs were copied back on 2026-12-13. Its report
@@ -86,14 +89,15 @@ explanation supported (attention)   & ---  & 54.6 & ---  & 78.5 \\
 verdict unanimous over 5 reruns     & 82.1 & 74.0 & 69.0 & 87.1 \\
 majority overturns greedy verdict   & 4.3  & 8.2  & 7.4  & 3.1 \\
 median latency (s a call)           & 2.1  & 10.6 & 3.5  & 2.1 \\
-verdict survives blur               & 68.3 & 68.6 & queued & 74.6 \\
-verdict survives occlusion          & 83.2 & 78.3 & queued & 84.8 \\
+verdict survives blur               & 68.3 & 68.6 & 96.1 & 74.6 \\
+verdict survives occlusion          & 83.2 & 78.3 & 95.1 & 84.8 \\
 \bottomrule
 \end{tabular}
 \caption{The three new models beside Qwen3-VL (Chapter~\ref{chap:s2-11}), in percent unless stated;
 bootstrap intervals in \texttt{results/scholar-a40-rf/report\_<tier>.txt}. Dashes are not applicable to the
 tier, not missing. Artefact floors rest on 81 (MiniCPM), 44 (GLM) and 41 (Qwen3-VL) NO answers that carry a
-region. Molmo's stability subset is 432 rows (400 YES, 32 NO) because it answered NO only 32 times.}
+region. Molmo's stability subset is 432 rows (400 YES, 32 NO) and its robustness subset 831 rows (799 YES,
+32 NO), because it answered NO only 32 times.}
 \label{tab:s213new}
 \end{table}
 
@@ -155,6 +159,15 @@ point at exactly $(50, 50)$, the image centre. On the scored rows those centre p
 other points 58.9\%. Point-in-box is easier than IoU~$\geq$~0.3 with a drawn box, so the two are reported
 in separate columns and not ranked against each other.
 
+\textbf{Robustness for the verdict-only and point-only models.} Llama~3.2 Vision is the least robust model
+in the main roster: blur changes 37.4\% of its verdicts and occlusion 32.1\% (survival 62.6 and 67.9\%;
+low light 85.4, contrast 84.5, greyscale 79.0). LLaVA-1.5 is the most robust of the models without a strong
+YES bias (blur 77.9, low light 93.1, occlusion 84.6, contrast 91.4, greyscale 86.8). Molmo's verdicts
+survive 95--97\% of every perturbation, but a model that says YES to 99\% of questions has little to
+change, so this is a property of its bias, not of its vision, as for LLaVA-OneVision. Occlusion that hides
+at least 10\% of the hazard lowers survival for LLaVA-1.5 (73.1 vs 83.6\%) but not for Llama (67.5 vs
+64.6\%), whose verdicts change about as often whatever is covered.
+
 \section{Problems and Solutions}
 
 \begin{itemize}
@@ -202,5 +215,6 @@ add the supported share of stated regions.
 Qwen2.5-VL 7B (16-bit) as the reference, Qwen2.5-VL 32B for scale and Qwen3-VL 8B for the newer
 generation. Qwen2.5-VL 3B, the 7B in 4-bit and Qwen3.5 9B move to an appendix; their results stay in the
 tree.
-\item Next: Stage~8 for LLaVA-1.5, Llama~3.2 Vision and Molmo (queued), then the cross-model paper tables.
+\item Stage~8 is now complete for every roster model, so all seven metrics are filled wherever the
+tier allows them. Next: the cross-model paper tables.
 \end{itemize}

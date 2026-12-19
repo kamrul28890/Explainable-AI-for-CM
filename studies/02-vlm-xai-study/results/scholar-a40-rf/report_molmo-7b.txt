@@ -21,6 +21,19 @@ Stage 3 - regions
   no-region rate (all)             100.0% [100.0, 100.0] (n=3882)
   no-region rate (YES only)        100.0% [100.0, 100.0] (n=3850)
 
+Stage 8 - verdict survives the perturbation
+-------------------------------------------
+  blur                             96.1% [94.8, 97.5] (n=831)
+  low_light                        97.4% [96.3, 98.4] (n=831)
+  occlusion                        95.1% [93.5, 96.5] (n=831)
+  contrast                         97.4% [96.3, 98.4] (n=831)
+  desaturate                       96.4% [95.1, 97.6] (n=831)
+
+Stage 8 - occlusion survival by hazard hidden
+---------------------------------------------
+  hazard >= 10% hidden             94.1% [90.4, 97.3] (n=188)
+  hazard < 10% hidden              96.3% [91.4, 100.0] (n=81)
+
 Stage 6 - stability
 -------------------
   verdict unanimous (all reruns)   69.0% [64.6, 73.4] (n=432)
