@@ -1,0 +1,20 @@
+<section id="i-qwen7b-bf16" class="interp">
+<p class="eyebrow">Model 1 · what it means</p>
+<h2>Qwen2.5-VL 7B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>The reference model: the size (32B) and generation (Qwen3-VL) comparisons are both made against it.</li>
+<li>Says YES to 74% of questions: specificity 36.0%, so about 2 in 3 safe images raise an alarm.</li>
+<li>One explanation in three is fully correct (33.8%); 47% of its answers are unanimous over 5 reruns.</li>
+<li>Blacking out the box flips 27.9%, below the 33.8% floor: the box is not shown to matter.</li>
+<li>A 32-bit check agreed with its verdicts on 99% of rows; the 4-bit version is in the appendix.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:93.8%"></div></div><p class="bv">93.8%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:36.0%"></div></div><p class="bv">36%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:33.8%"></div></div><p class="bv">33.8%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:55.8%"></div></div><p class="bv">55.8%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:47.0%"></div></div><p class="bv">47%</p></div>
+</div>
+</div>
+</section>

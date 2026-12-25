@@ -1,0 +1,28 @@
+== chain s8 link 2  job 504800  successor 504841  host scholar-j001.rcac.purdue.edu
+== commit 071ec463  model molmo-7b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-12-13T23:22:19-05:00  (budget 12900s)
+robustness subset: 831 rows (799 YES, 32 NO), seed 42
+calls: 4155  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:08<00:49,  8.30s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:15<00:39,  7.95s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:23<00:31,  7.76s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:30<00:22,  7.41s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:37<00:14,  7.39s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:44<00:07,  7.03s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:53<00:00,  7.75s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:53<00:00,  7.62s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done     722 skipped     0 errors  |  median 3.6s
+
+done=109  skipped=722  errors=0
+peak VRAM: 17.61 GB
+
+======================================================================
+ROBUSTNESS  (n=831, greedy, one perturbation at a time)
+              survived  YES->NO  NO->YES  drifted  med drift
+blur             96.1%        0       32     nan%          -
+low_light        97.4%        3       19     nan%          -
+occlusion        95.1%       15       26     nan%          -
+contrast         97.4%        3       19     nan%          -
+desaturate       96.4%        4       26     nan%          -
+  occlusion, hazard >=10% hidden : survived 94.1% (n=188)
+  occlusion, hazard <10% hidden  : survived 96.3% (n=81)
+errors : 0
+======================================================================
+-- stage8: rc=0  2026-12-13T23:57:49-05:00
+== chain s8 DONE

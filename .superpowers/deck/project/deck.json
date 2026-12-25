@@ -1,0 +1,90 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T07:46:21Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Construction-VLM XAI — Study 2 progress",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "intro",
+  "why-vqa",
+  "models-run",
+  "models-todo",
+  "metrics",
+  "tiers",
+  "m-qwen7b-bf16",
+  "i-qwen7b-bf16",
+  "m-qwen32b-bf16",
+  "i-qwen32b-bf16",
+  "m-qwen3vl-8b",
+  "i-qwen3vl-8b",
+  "m-glm41v-9b",
+  "i-glm41v-9b",
+  "m-gemma4-12b",
+  "i-gemma4-12b",
+  "m-internvl35-8b",
+  "i-internvl35-8b",
+  "m-minicpmv45-8b",
+  "i-minicpmv45-8b",
+  "m-llavaov-7b",
+  "i-llavaov-7b",
+  "m-molmo-7b",
+  "i-molmo-7b",
+  "m-llava15-13b",
+  "i-llava15-13b",
+  "m-llama32v-11b",
+  "i-llama32v-11b",
+  "glance",
+  "chart-expl",
+  "takeaways",
+  "appendix",
+  "m-qwen3b-bf16",
+  "i-qwen3b-bf16",
+  "m-qwen7b-4bit",
+  "i-qwen7b-4bit",
+  "m-qwen35-9b",
+  "i-qwen35-9b"
+ ],
+ "sections": {
+  "s1": {
+   "description": "What the study asks and why it uses native VQA models",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Which models have run and which remain",
+   "start": "models-run"
+  },
+  "s3": {
+   "description": "The seven metrics and each model’s results and interpretation",
+   "start": "metrics"
+  },
+  "s4": {
+   "description": "All models side by side and what holds across them",
+   "start": "glance"
+  },
+  "s5": {
+   "description": "Appendix: the other Qwen variants",
+   "start": "appendix"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

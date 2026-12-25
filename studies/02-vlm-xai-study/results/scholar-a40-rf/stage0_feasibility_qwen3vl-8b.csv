@@ -1,0 +1,88 @@
+image_id,expected,predicted,correct,norm_area,latency_s,has_region,parse_strict,rationale,raw
+0000161,YES,YES,True,0.0036,7.72,True,True,The worker in the red shirt on the left side of the image is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the red shirt on the left side of the image is not wearing a hard hat or high-visibility clothing.
+REGION: (5, 226, 37, 292)
+ANSWER: YES"
+0000163,YES,YES,True,0.0044,2.08,True,True,The worker standing near the blue tarp is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing near the blue tarp is not wearing a hard hat or high-visibility clothing.
+REGION: (698, 323, 723, 468)
+ANSWER: YES"
+0000328,YES,YES,True,0.0048,1.88,True,True,The worker in the orange hard hat is not wearing high-visibility clothing.,"REASON: The worker in the orange hard hat is not wearing high-visibility clothing.
+REGION: (405, 366, 456, 483)
+ANSWER: YES"
+0000072,YES,YES,True,0.005,2.07,True,True,A worker near the IVECO truck is not wearing a hard hat or high-visibility clothing.,"REASON: A worker near the IVECO truck is not wearing a hard hat or high-visibility clothing.
+REGION: (437, 843, 485, 930)
+ANSWER: YES"
+0000005,YES,YES,True,0.0055,2.0,True,True,The worker walking in the background is not wearing a hard hat or high-visibility clothing.,"REASON: The worker walking in the background is not wearing a hard hat or high-visibility clothing.
+REGION: (146, 604, 184, 691)
+ANSWER: YES"
+0000068,YES,YES,True,0.006,2.19,True,True,The worker in the center wearing a dark jacket and pants is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the center wearing a dark jacket and pants is not wearing a hard hat or high-visibility clothing.
+REGION: (624, 597, 656, 695)
+ANSWER: YES"
+0000039,YES,YES,True,0.0066,2.04,True,True,The worker standing in the middle ground is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing in the middle ground is not wearing a hard hat or high-visibility clothing.
+REGION: (333, 585, 360, 662)
+ANSWER: YES"
+0000118,YES,YES,True,0.0084,2.07,True,True,The worker in the center of the image is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the center of the image is not wearing a hard hat or high-visibility clothing.
+REGION: (453, 200, 493, 328)
+ANSWER: YES"
+0000095,YES,YES,True,0.009,2.14,True,True,The worker standing on the left side of the image is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing on the left side of the image is not wearing a hard hat or high-visibility clothing.
+REGION: (170, 135, 200, 285)
+ANSWER: YES"
+0000233,YES,YES,True,0.014,2.19,True,True,The worker on the far left wearing a dark jacket and pants is not wearing a hard hat or high-visibility clothing.,"REASON: The worker on the far left wearing a dark jacket and pants is not wearing a hard hat or high-visibility clothing.
+REGION: (98, 448, 130, 526)
+ANSWER: YES"
+0000102,YES,YES,True,0.0168,1.99,True,True,The worker standing near the truck is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing near the truck is not wearing a hard hat or high-visibility clothing.
+REGION: (166, 632, 226, 777)
+ANSWER: YES"
+0000132,YES,YES,True,0.018,2.07,True,True,The worker in the foreground pulling the rope is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the foreground pulling the rope is not wearing a hard hat or high-visibility clothing.
+REGION: (641, 647, 705, 812)
+ANSWER: YES"
+0000229,YES,YES,True,0.0225,1.99,True,True,The man walking in the center is not wearing a hard hat or high-visibility clothing.,"REASON: The man walking in the center is not wearing a hard hat or high-visibility clothing.
+REGION: (462, 394, 508, 594)
+ANSWER: YES"
+0000019,YES,YES,True,0.0315,2.3,True,True,"The worker on the left, wearing a white shirt and dark pants, is not wearing a hard hat or high-visibility clothing.","REASON: The worker on the left, wearing a white shirt and dark pants, is not wearing a hard hat or high-visibility clothing.
+REGION: (288, 484, 396, 668)
+ANSWER: YES"
+0000059,YES,YES,True,0.033,1.87,True,True,The worker in the blue jacket on the far left is not wearing a hard hat.,"REASON: The worker in the blue jacket on the far left is not wearing a hard hat.
+REGION: (0, 304, 100, 929)
+ANSWER: YES"
+0000135,YES,YES,True,0.033,1.99,True,True,The worker in the yellow shirt is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the yellow shirt is not wearing a hard hat or high-visibility clothing.
+REGION: (430, 394, 520, 596)
+ANSWER: YES"
+0000009,YES,YES,True,0.0693,1.8,True,True,The worker in the orange vest is not wearing a hard hat.,"REASON: The worker in the orange vest is not wearing a hard hat.
+REGION: (285, 478, 333, 692)
+ANSWER: YES"
+0000046,YES,YES,True,0.18,2.49,True,True,"The worker in the background on the far right, wearing a red shirt and no visible hard hat or high-visibility clothing, ","REASON: The worker in the background on the far right, wearing a red shirt and no visible hard hat or high-visibility clothing, is missing required PPE.
+REGION: (930, 225, 998, 350)
+ANSWER: YES"
+0000007,YES,YES,True,0.4902,2.69,True,True,"The worker in the white shirt and dark pants (158, 162, 475, 998) is not wearing a hard hat.","REASON: The worker in the white shirt and dark pants (158, 162, 475, 998) is not wearing a hard hat.
+REGION: (158, 162, 475, 998)
+ANSWER: YES"
+0000116,YES,YES,True,0.5848,2.34,True,True,"The worker in the center, wearing a dark blue shirt and beige pants, is not wearing a hard hat or high-visibility clothi","REASON: The worker in the center, wearing a dark blue shirt and beige pants, is not wearing a hard hat or high-visibility clothing.
+REGION: (102, 258, 530, 518)
+ANSWER: YES"
+0000001,NO,NO,True,,1.14,False,True,No workers are visible in the image to assess their personal protective equipment.,"REASON: No workers are visible in the image to assess their personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000002,NO,YES,False,,2.22,True,True,The worker in the foreground wearing a blue jacket and dark pants is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the foreground wearing a blue jacket and dark pants is not wearing a hard hat or high-visibility clothing.
+REGION: (290, 675, 315, 725)
+ANSWER: YES"
+0000010,NO,YES,False,,1.95,True,True,A worker in the distance is not wearing a hard hat or high-visibility clothing.,"REASON: A worker in the distance is not wearing a hard hat or high-visibility clothing.
+REGION: (717, 535, 730, 566)
+ANSWER: YES"
+0000013,NO,YES,False,,2.06,True,True,A worker near the center of the image is visible without a hard hat or high-visibility clothing.,"REASON: A worker near the center of the image is visible without a hard hat or high-visibility clothing.
+REGION: (418, 578, 430, 600)
+ANSWER: YES"
+0000014,NO,NO,True,,1.14,False,True,No workers are visible in the image to assess their personal protective equipment.,"REASON: No workers are visible in the image to assess their personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000015,NO,YES,False,,2.42,True,True,"The worker on the left is wearing a hard hat and high-visibility clothing, but appears to have inadequate body covering ","REASON: The worker on the left is wearing a hard hat and high-visibility clothing, but appears to have inadequate body covering as he is wearing shorts.
+REGION: (143, 402, 196, 578)
+ANSWER: YES"
+0000017,NO,YES,False,,2.8,True,True,"A worker is visible in the cab of the foreground excavator, but their head is not covered by a hard hat, and they are we","REASON: A worker is visible in the cab of the foreground excavator, but their head is not covered by a hard hat, and they are wearing a dark shirt that is not high-visibility clothing.
+REGION: (675, 5"
+0000018,NO,YES,False,,2.37,True,True,"The worker on the right side of the image, wearing a red hard hat and blue work clothes, is not wearing high-visibility ","REASON: The worker on the right side of the image, wearing a red hard hat and blue work clothes, is not wearing high-visibility clothing.
+REGION: (758, 412, 835, 664)
+ANSWER: YES"
+0000022,NO,YES,False,,2.92,True,True,The worker in the red shirt and yellow hard hat near the center-left of the image is wearing a hard hat and high-visibil,"REASON: The worker in the red shirt and yellow hard hat near the center-left of the image is wearing a hard hat and high-visibility clothing, but appears to have minimal body covering, possibly exposi"
+0000023,NO,YES,False,,2.02,True,True,A worker in the background on the left side is not wearing a hard hat or high-visibility clothing.,"REASON: A worker in the background on the left side is not wearing a hard hat or high-visibility clothing.
+REGION: (48, 432, 70, 457)
+ANSWER: YES"

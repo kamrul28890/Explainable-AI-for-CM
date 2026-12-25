@@ -1,0 +1,79 @@
+== chain vo link 2  job 488586  successor 488831  host scholar-j002.rcac.purdue.edu
+== commit b5f610a  model llama32v-11b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: done earlier
+-- stage0: done earlier
+-- stage1_verify: done earlier
+-- stage2: start 2026-11-13T15:42:42-05:00  (budget 12900s)
+manifest: 3882 rows, 2556 distinct images
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:13<00:54, 13.61s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:22<00:32, 11.00s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:30<00:19,  9.65s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:38<00:09,  9.03s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:41<00:00,  6.61s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:41<00:00,  8.25s/it]
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+     100 done    3379 skipped     0 errors  |  parse 100.0%  median 3.7s
+     200 done    3379 skipped     0 errors  |  parse 99.5%  median 3.7s
+     300 done    3379 skipped     0 errors  |  parse 99.7%  median 3.7s
+     400 done    3379 skipped     0 errors  |  parse 99.8%  median 3.7s
+     500 done    3379 skipped     0 errors  |  parse 99.8%  median 3.7s
+
+done=503  skipped=3379  errors=0
+
+==================================================================
+NEGATIVE CONTROLS FIRST
+  false-alarm rate : 77% (1962/2555)
+  WARNING: the model answers YES to most absent hazards. Its accuracy on violations cannot be read as detection.
+
+YES share          : 80%
+sensitivity        : 86% (n=1327)
+specificity        : 23% (n=2555)
+errors             : 0
+
+parsed 3861/3882 (99.5%)
+  strict    3354
+  lenient    507
+  failed      21
+  retried      0
+       21  no ANSWER field
+==================================================================
+-- stage2: rc=0  2026-11-13T16:18:01-05:00
+-- stage3: start 2026-11-13T16:18:01-05:00  (budget 10781s)
+baseline: 3882 rows
+reading dimensions for 2556 images (headers only) ...
+  got 2556
+
+============================================================
+NO-REGION RATE : 100.0%
+  the share of cases where the system offered no explanation at all
+  among YES answers : 100.0%
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/regions_llama32v-11b.csv
+============================================================
+-- stage3: rc=0  2026-11-13T16:19:39-05:00
+-- stage7: start 2026-11-13T16:19:39-05:00  (budget 10683s)
+==================================================================
+median 3.7s   p90 4.5s   mean 3.7s   max 10.1s   n=3882
+  rule_1: median 3.3s  p90 3.9s  n=1503
+  rule_2: median 3.9s  p90 4.6s  n=1019
+  rule_3: median 4.0s  p90 4.8s  n=1037
+  rule_4: median 3.7s  p90 4.5s  n=323
+
+CAVEAT, reported with every efficiency figure:
+  in-run median      3.7s on NVIDIA A40   <- PRIMARY, what a batch costs
+  standalone median  3.1s on NVIDIA GeForce RTX 3070
+  different GPUs: no standalone/in-run ratio is meaningful here.
+  The gap is a property of the local machine, not of the harness: the same
+  code and data ran at 2.3s per call in-run on an A40 (results/scholar-a40,
+  2026-11-09). Compare latencies only within one machine's results tree.
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/efficiency_llama32v-11b.csv
+==================================================================
+-- stage7: rc=0  2026-11-13T16:19:39-05:00
+-- stage6: start 2026-11-13T16:19:39-05:00  (budget 10683s)
+stability subset: 799 rows (399 YES, 400 NO), seed 42
+calls: 3995 (5 reruns/row, temperature=0.7)
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.56s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:04,  1.52s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:04<00:03,  1.50s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.53s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.20s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.34s/it]
+     100 done       0 skipped     0 errors  |  median 18.1s
+     200 done       0 skipped     0 errors  |  median 18.2s
+     300 done       0 skipped     0 errors  |  median 18.1s
+[2026-11-13T17:53:19.429] error: *** JOB 488586 ON scholar-j002 CANCELLED AT 2026-11-13T17:53:19 DUE to SIGNAL Terminated ***

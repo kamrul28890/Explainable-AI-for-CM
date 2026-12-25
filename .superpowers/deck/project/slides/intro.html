@@ -1,0 +1,10 @@
+<section id="intro">
+<p class="eyebrow">What we are doing</p>
+<h2>When a model says “unsafe”, is its explanation trustworthy?</h2>
+<div class="cols3">
+<div class="card"><h3>The task</h3><p class="body">We show a model a construction-site photo and ask one of four safety questions: missing PPE, working at height, unprotected edge, worker near an excavator.</p></div>
+<div class="card"><h3>The reply</h3><p class="body">Every model must answer in one format: a <b>REASON</b> in words, a <b>REGION</b> (box) pointing at the evidence, and an <b>ANSWER</b> (YES / NO).</p></div>
+<div class="card"><h3>The test</h3><p class="body">Seven metrics check whether that explanation is <b>faithful</b> (the model really used it) and <b>correct</b> (it matches the human annotation).</p></div>
+</div>
+<p class="note">Data: 3,882 question–image pairs over 2,556 photos (all 1,278 hazard photos plus 1,278 matched safe photos), the same for every model. Runs on Purdue’s Scholar cluster (A40 GPUs).</p>
+</section>

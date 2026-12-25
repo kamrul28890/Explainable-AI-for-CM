@@ -1,0 +1,31 @@
+== chain s8 link 4  job 491310  successor 491350  host scholar-j000.rcac.purdue.edu
+== commit 4ba671f  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-11-17T05:57:43-05:00  (budget 12900s)
+robustness subset: 1206 rows (800 YES, 406 NO), seed 42
+calls: 6030  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:09<02:41,  9.52s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:15<01:58,  7.41s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:21<01:40,  6.70s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:27<01:31,  6.52s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:33<01:22,  6.34s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:39<01:14,  6.22s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:45<01:08,  6.20s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:51<01:01,  6.15s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:58<00:55,  6.19s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:04<00:49,  6.13s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:10<00:43,  6.15s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:16<00:36,  6.15s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:22<00:31,  6.27s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:29<00:25,  6.25s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:35<00:18,  6.31s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:41<00:12,  6.27s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:47<00:06,  6.25s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:53<00:00,  5.89s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:53<00:00,  6.28s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+
+done=67  skipped=1139  errors=0
+peak VRAM: 33.29 GB
+
+======================================================================
+ROBUSTNESS  (n=1206, greedy, one perturbation at a time)
+              survived  YES->NO  NO->YES  drifted  med drift
+blur             73.5%      217      103    53.4%      0.112
+low_light        94.1%       16       55    19.5%      0.003
+occlusion        83.2%       91      112    46.4%      0.081
+contrast         92.1%       29       66    20.5%      0.005
+desaturate       86.7%       26      135    30.9%      0.016
+  occlusion, hazard >=10% hidden : survived 88.9% (n=208)
+  occlusion, hazard <10% hidden  : survived 98.9% (n=87)
+errors : 0
+======================================================================
+-- stage8: rc=0  2026-11-17T06:40:36-05:00
+== chain s8 DONE
+submitted final: 491354

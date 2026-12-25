@@ -1,0 +1,102 @@
+Study 2 headline figures -- gemma4-12b
+bootstrap 95% CI, 10000 resamples, reporting floor n=30
+
+Stage 2 - baseline
+------------------
+  sensitivity                      94.5% [93.3, 95.7] (n=1327)
+  specificity                      38.6% [36.8, 40.5] (n=2555)
+  false-alarm rate                 61.4% [59.5, 63.2] (n=2555)
+  YES share                        72.7% [71.3, 74.1] (n=3882)
+  parse rate                       100.0% [100.0, 100.0] (n=3882)
+
+Stage 2 - sensitivity by rule
+-----------------------------
+  rule_1                           93.6% [92.1, 95.0] (n=1001)
+  rule_2                           95.2% [90.5, 98.8] (n=84)
+  rule_3                           99.4% [98.3, 100.0] (n=172)
+  rule_4                           94.3% [88.6, 98.6] (n=70)
+
+Stage 3 - regions
+-----------------
+  no-region rate (all)             26.6% [25.2, 27.9] (n=3882)
+  no-region rate (YES only)        0.0% [0.0, 0.0] (n=2822)
+
+Stage 10 - explanation correctness
+----------------------------------
+  explanation correct              18.5% [16.4, 20.8] (n=1252)
+  similarity >= 0.60               70.0% [67.6, 72.5] (n=1252)
+  hazard match                     98.6% [98.0, 99.2] (n=1252)
+  IoU >= 0.30                      27.0% [24.6, 29.5] (n=1252)
+  right answer, wrong reason       81.5% [79.2, 83.6] (n=1252)
+
+Stage 10 - by quality_of_info
+-----------------------------
+  poor info                        20.5% [17.1, 24.1] (n=503)
+  rich info                        17.2% [14.6, 20.0] (n=749)
+
+Stage 4 - descriptive accuracy
+------------------------------
+  flip rate (black)                14.8% [13.5, 16.2] (n=2822)
+
+Stage 4 - flip rate by rule (black)
+-----------------------------------
+  rule_1                           12.3% [10.5, 14.2] (n=1236)
+  rule_2                           18.9% [15.3, 22.6] (n=424)
+  rule_3                           16.0% [13.7, 18.3] (n=956)
+  rule_4                           16.5% [11.7, 21.8] (n=206)
+
+Stage 4 - artefact floor
+------------------------
+  NO->YES (black)                  62.1% [44.8, 79.3] (n=29)  <-- below reporting floor of 30; illustrative only
+
+Stage 5 - sparsity
+------------------
+  attention exceeds area null      61.9% [60.1, 63.7] (n=2851)
+
+Stage 5 - attention vs area null by rule
+----------------------------------------
+  rule_1                           76.4% [74.1, 78.8] (n=1265)
+  rule_2                           64.2% [59.7, 68.9] (n=424)
+  rule_3                           39.3% [36.2, 42.5] (n=956)
+  rule_4                           72.3% [66.0, 78.2] (n=206)
+
+Stage 9 - completeness (attentional, not causal)
+------------------------------------------------
+  explanation supported            45.4% [43.9, 47.0] (n=3882)
+  explanation weak                 28.0% [26.6, 29.4] (n=3882)
+  no usable explanation            26.6% [25.2, 27.9] (n=3882)
+  lift >= 2x (regions only)        36.9% [35.2, 38.7] (n=2851)
+
+Stage 8 - verdict survives the perturbation
+-------------------------------------------
+  blur                             72.4% [70.2, 74.6] (n=1600)
+  low_light                        96.2% [95.3, 97.1] (n=1600)
+  occlusion                        83.1% [81.3, 84.9] (n=1600)
+  contrast                         95.5% [94.5, 96.5] (n=1600)
+  desaturate                       89.7% [88.2, 91.1] (n=1600)
+
+Stage 8 - occlusion survival by hazard hidden
+---------------------------------------------
+  hazard >= 10% hidden             73.9% [68.6, 78.7] (n=287)
+  hazard < 10% hidden              95.0% [90.8, 98.3] (n=119)
+
+Stage 8 - survived, but region moved > 10% of diagonal
+------------------------------------------------------
+  blur                             53.9% [49.3, 58.5] (n=434)
+  low_light                        21.6% [18.8, 24.5] (n=792)
+  occlusion                        57.4% [53.8, 61.3] (n=653)
+  contrast                         24.7% [21.8, 27.8] (n=780)
+  desaturate                       39.6% [36.1, 43.2] (n=747)
+
+Stage 6 - stability
+-------------------
+  verdict unanimous (all reruns)   85.4% [82.9, 87.8] (n=800)
+  flickering region                14.5% [12.1, 17.0] (n=800)
+  region drift > 10% of diagonal   43.3% [38.6, 48.0] (n=448)
+  unreadable reply                 0.0% [0.0, 0.0] (n=4000)
+  majority overturns baseline      3.8% [2.5, 5.1] (n=800)
+
+Stage 6 - unanimity by baseline verdict
+---------------------------------------
+  baseline YES                     87.2% [84.0, 90.5] (n=400)
+  baseline NO                      83.5% [79.8, 87.0] (n=400)

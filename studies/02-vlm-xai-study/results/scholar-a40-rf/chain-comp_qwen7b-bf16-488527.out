@@ -1,0 +1,53 @@
+== chain comp link 3  job 488527  successor 488816  host scholar-j003.rcac.purdue.edu
+== commit b5f610a  model qwen7b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- comp_build: done earlier
+-- comp_verify: done earlier
+-- comp_stage2: start 2026-11-13T15:00:25-05:00  (budget 12900s)
+manifest: 7457 rows, 7457 distinct images
+loading qwen7b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:10<00:42, 10.56s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:17<00:24,  8.31s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:24<00:15,  7.94s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:31<00:07,  7.30s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:32<00:00,  5.21s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:32<00:00,  6.52s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     200 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     300 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     400 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     500 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     600 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     700 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     800 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+     900 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1000 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1100 done    6347 skipped     0 errors  |  parse 100.0%  median 2.0s
+
+done=1110  skipped=6347  errors=0
+
+==================================================================
+NEGATIVE CONTROLS FIRST
+  false-alarm rate : 60% (4440/7457)
+  WARNING: the model answers YES to most absent hazards. Its accuracy on violations cannot be read as detection.
+
+YES share          : 60%
+specificity        : 40% (n=7457)
+errors             : 0
+
+parsed 7457/7457 (100.0%)
+  strict    7446
+  lenient     11
+  failed       0
+  retried      0
+==================================================================
+-- comp_stage2: rc=0  2026-11-13T15:41:14-05:00
+-- comp_report_text: start 2026-11-13T15:41:14-05:00  (budget 10451s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen7b-bf16.txt
+-- comp_report_text: rc=0  2026-11-13T15:41:33-05:00
+-- comp_report_latex: start 2026-11-13T15:41:33-05:00  (budget 10432s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen7b-bf16.tex
+-- comp_report_latex: rc=0  2026-11-13T15:41:51-05:00
+== chain comp DONE
+== COMPLEMENT COMPLETE  2026-11-13T15:41:51-05:00
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen7b-bf16.txt
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen7b-bf16.tex
+== report rebuilt with comp

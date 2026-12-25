@@ -1,0 +1,47 @@
+commit 6adc49f  tier qwen3b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40
+135 image sizes in the sample: [(288, 164), (320, 240), (425, 520), (540, 720), (540, 960), (600, 800), (640, 480), (640, 852), (660, 495), (673, 1200), (675, 1200), (682, 512), (683, 576), (708, 664), (708, 831), (720, 540), (720, 576), (720, 960), (722, 1200), (743, 642), (747, 615), (829, 664), (837, 888), (850, 925), (852, 640), (874, 943), (875, 876), (883, 958), (884, 826), (884, 850), (884, 938), (886, 941), (887, 1023), (890, 946), (890, 1010), (891, 939), (891, 953), (894, 912), (894, 939), (895, 777), (897, 1200), (898, 965), (900, 1200), (901, 1200), (906, 765), (907, 765), (910, 899), (922, 894), (947, 584), (956, 893), (960, 540), (960, 718), (960, 720), (960, 1280), (994, 641), (1000, 667), (1000, 750), (1000, 1000), (1008, 756), (1024, 768), (1026, 892), (1034, 670), (1050, 654), (1080, 1440), (1136, 852), (1139, 674), (1160, 637), (1166, 571), (1166, 657), (1172, 609), (1173, 644), (1174, 643), (1176, 636), (1179, 532), (1181, 612), (1181, 652), (1182, 662), (1184, 739), (1185, 581), (1186, 489), (1186, 553), (1187, 560), (1187, 891), (1188, 586), (1189, 694), (1190, 554), (1190, 655), (1190, 708), (1190, 725), (1191, 558), (1191, 646), (1191, 722), (1192, 557), (1192, 639), (1193, 639), (1193, 660), (1194, 656), (1195, 371), (1195, 509), (1196, 486), (1196, 619), (1196, 800), (1198, 595), (1200, 528), (1200, 563), (1200, 571), (1200, 584), (1200, 662), (1200, 674), (1200, 675), (1200, 676), (1200, 722), (1200, 799), (1200, 800), (1200, 900), (1200, 901), (1280, 719), (1280, 960), (1440, 1080), (1536, 2048), (1600, 1200), (1920, 1080), (1920, 1440), (2048, 1365), (2048, 1536), (2560, 1920), (2720, 1530), (3312, 4416), (3456, 2304), (3648, 2736), (3968, 2976), (4000, 2250), (4000, 3000), (4416, 3312), (4912, 1080)]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.43s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.12s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.17s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Qwen2_5_VLModel is using Qwen2_5_VLSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+grid 13x21: 1 sink cell(s) [[0, 1]]  max cell = 11.03x uniform
+grid 15x18: 1 sink cell(s) [[0, 1]]  max cell = 11.08x uniform
+grid 19x15: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 14.9x uniform
+grid 26x19: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 21.72x uniform
+grid 33x18: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 20.91x uniform
+grid 29x21: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 25.46x uniform
+grid 17x23: 1 sink cell(s) [[0, 1]]  max cell = 16.58x uniform
+grid 28x22: 3 sink cell(s) [[0, 1], [2, 1], [27, 0]]  max cell = 26.42x uniform
+grid 18x24: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 18.96x uniform
+grid 21x24: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 24.53x uniform
+grid 24x25: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 29.06x uniform
+grid 27x23: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 27.2x uniform
+grid 19x26: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 21.01x uniform
+grid 21x26: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 21.68x uniform
+grid 32x19: 4 sink cell(s) [[0, 0], [0, 1], [2, 1], [31, 0]]  max cell = 21.59x uniform
+grid 23x27: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 26.16x uniform
+grid 22x27: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 24.44x uniform
+grid 22x28: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 24.86x uniform
+grid 26x24: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 28.94x uniform
+grid 25x25: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 29.55x uniform
+grid 24x26: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 28.29x uniform
+grid 26x23: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 26.6x uniform
+grid 25x24: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 27.93x uniform
+grid 19x32: 2 sink cell(s) [[0, 0], [0, 1]]  max cell = 20.1x uniform
+grid 18x33: 2 sink cell(s) [[0, 0], [0, 1]]  max cell = 22.29x uniform
+grid 20x31: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 21.36x uniform
+grid 20x30: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 22.02x uniform
+grid 21x29: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 25.47x uniform
+grid 19x33: 2 sink cell(s) [[0, 0], [0, 1]]  max cell = 22.46x uniform
+grid 17x36: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 21.59x uniform
+grid 18x34: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 22.13x uniform
+grid 17x37: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 23.01x uniform
+grid 17x35: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 19.97x uniform
+grid 16x39: 3 sink cell(s) [[0, 1], [2, 1], [15, 0]]  max cell = 25.58x uniform
+grid 13x43: 2 sink cell(s) [[0, 1], [2, 1]]  max cell = 24.0x uniform
+grid 15x40: 3 sink cell(s) [[0, 1], [2, 1], [14, 0]]  max cell = 24.06x uniform
+grid 18x35: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 21.09x uniform
+grid 16x38: 3 sink cell(s) [[0, 1], [2, 1], [15, 0]]  max cell = 21.31x uniform
+grid 22x29: 3 sink cell(s) [[0, 0], [0, 1], [2, 1]]  max cell = 27.52x uniform
+grid 11x53: 4 sink cell(s) [[0, 0], [0, 1], [2, 1], [10, 0]]  max cell = 25.83x uniform
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/attention_sinks_qwen3b-bf16.json

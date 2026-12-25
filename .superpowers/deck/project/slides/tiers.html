@@ -1,0 +1,16 @@
+<section id="tiers">
+<p class="eyebrow">What each model can be tested on</p>
+<h2>A model’s design decides which metrics apply</h2>
+<table class="mt">
+<tr><th style="width:28%">Metric</th><th>Full battery</th><th>Box only</th><th>Point only</th><th>Verdict only</th></tr>
+<tr><td>Verdicts</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>1 · Descriptive accuracy</td><td>black-out + token removal</td><td>black-out only</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>2 · Sparsity</td><td>yes</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>3 · Stability</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>4 · Efficiency</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>5 · Robustness</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>6 · Completeness</td><td>yes</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>7 · Correctness</td><td>yes</td><td>yes</td><td>point in box</td><td>n/a</td></tr>
+</table>
+<p class="note">Box-only models cut the photo into tiles, so there is no single attention map to read. Compare models only on the metrics they share; never average across metrics.</p>
+</section>

@@ -1,0 +1,54 @@
+commit b5f610a  model qwen32b-bf16  NGPU 2  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:09<02:33,  9.05s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:14<01:52,  7.00s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:20<01:35,  6.35s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:25<01:25,  6.12s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:31<01:17,  6.00s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:37<01:10,  5.87s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:42<01:03,  5.79s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:48<00:57,  5.74s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:54<00:51,  5.72s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:00<00:46,  5.77s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:06<00:40,  5.83s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:11<00:34,  5.80s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:17<00:29,  5.82s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:23<00:23,  5.78s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:29<00:17,  5.74s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:34<00:11,  5.76s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:40<00:05,  5.81s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:45<00:00,  5.49s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:45<00:00,  5.86s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  0000161  exp=YES  got=YES  13.0s
+  0000163  exp=YES  got=YES  6.8s
+  0000328  exp=YES  got=YES  6.4s
+  0000072  exp=YES  got=YES  7.1s
+  0000005  exp=YES  got=YES  6.9s
+  0000068  exp=YES  got=YES  6.4s
+  0000039  exp=YES  got=YES  7.4s
+  0000118  exp=YES  got=YES  6.6s
+  0000095  exp=YES  got=YES  7.4s
+  0000233  exp=YES  got=YES  6.9s
+  0000102  exp=YES  got=YES  6.6s
+  0000132  exp=YES  got=YES  6.6s
+  0000229  exp=YES  got=YES  17.5s
+  0000019  exp=YES  got=YES  6.3s
+  0000059  exp=YES  got=YES  6.9s
+  0000135  exp=YES  got=YES  6.3s
+  0000009  exp=YES  got=YES  6.4s
+  0000046  exp=YES  got=YES  6.9s
+  0000007  exp=YES  got=YES  6.2s
+  0000116  exp=YES  got=YES  7.1s
+  0000001  exp=NO  got=NO  4.2s
+  0000002  exp=NO  got=YES  7.1s
+  0000010  exp=NO  got=YES  7.6s
+  0000013  exp=NO  got=YES  8.2s
+  0000014  exp=NO  got=YES  7.1s
+  0000015  exp=NO  got=YES  7.6s
+  0000017  exp=NO  got=YES  7.5s
+  0000018  exp=NO  got=YES  6.6s
+  0000022  exp=NO  got=YES  7.9s
+  0000023  exp=NO  got=YES  7.3s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 70%
+  sensitivity          : 100%  (n=20)
+  specificity          : 10%  (n=10)
+  YES share of replies : 97%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 6.9s
+parse rate             : 100%
+peak VRAM              : 33.2 GB
+Qwen2_5_VLModel is using Qwen2_5_VLSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+attention available    : True
+==================================================================
+VERDICT: GO.
+NOTE: specificity 10% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: at 6.9s/call the full study is ~53h. Rescope: robustness subset -> stability subset -> third model. Never cut Stage 4.
+WARNING: peak VRAM 33.2 GB is close to the limit; lower max_pixels.

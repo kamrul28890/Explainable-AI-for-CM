@@ -1,0 +1,16 @@
+<section id="m-qwen35-9b" class="metrics">
+<p class="eyebrow">Appendix A3 · results</p>
+<h2>Qwen3.5 9B</h2>
+<p class="sub">Alibaba · 9B · 16-bit · newest Qwen, reasoning switched off · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">98.2 / 35.2</p><p class="cd">sensitivity / specificity (%) · says YES to 76.2% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">35.9%</p><p class="cd">verdict flips when the box is blacked out · floor 14.3% (n=7, too few) · tokens removed 10.6% (floor 42.9%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">98.1%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">68.1%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 9% · 799 rows</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.8 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">67.9–94.4%</p><p class="cd">verdict survives: blur 67.9 · dark 94.4 · occlusion 81.4 · contrast 92.6 · grey 91.1</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">74.9%</p><p class="cd">explanations given and backed by attention · weak 1.5%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">41.7%</p><p class="cd">reason, hazard and box all right · box overlap 65.1% · reason similar 59.9%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>

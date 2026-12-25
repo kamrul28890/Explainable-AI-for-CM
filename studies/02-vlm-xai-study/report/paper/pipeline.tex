@@ -1,0 +1,42 @@
+% Figure: the measurement pipeline (replaces the ASCII sketch in study2_report.md section 3.1)
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, line width=0.5pt,
+  box/.style={draw=ink2, rounded corners=1.5pt, fill=#1, align=center, inner sep=2.5pt, minimum height=10mm},
+  box/.default=black!4,
+  st/.style={box=#1, text width=16.8mm, minimum height=13mm},
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  arr/.style={-{Stealth[length=1.5mm,width=1.3mm]}, draw=ink2}]
+% row 2: one stage per metric
+\node[st=black!4] (a3) at (0,0) {\textbf{S3 regions}\\to original px;\\no-region rate};
+\node[st=s1!14, right=1.5mm of a3] (a4) {\textbf{S4 masking}\\black-out, tokens;\\flip vs floor\\\textbf{M1}};
+\node[st=s1!14, right=1.5mm of a4] (a5) {\textbf{S5 attention}\\mass in region\\vs area; sinks\\\textbf{M2}};
+\node[st=s3!16, right=1.5mm of a5] (a6) {\textbf{S6 reruns}\\5 samples at\\T\,=\,0.7, 800 rows\\\textbf{M3}};
+\node[st=s4!22, right=1.5mm of a6] (a7) {\textbf{S7 timing}\\latency,\\memory\\\textbf{M4}};
+\node[st=s3!16, right=1.5mm of a7] (a8) {\textbf{S8 perturb}\\5 edits, $\le$1,600\\rows; survival\\\textbf{M5}};
+\node[st=s1!14, right=1.5mm of a8] (a9) {\textbf{S9 complete}\\region + attention\\supported?\\\textbf{M6}};
+\node[st=s2!16, right=1.5mm of a9] (a10) {\textbf{S10 correct}\\similarity, hazard,\\IoU vs human\\\textbf{M7}};
+% row 1: data to baseline replies
+\node[box, text width=27mm, anchor=south west] (data) at ($(a3.north west)+(0,9mm)$)
+  {\textbf{ConstructionSite}\\10,013 images, 4 rules,\\human box + reason};
+\node[box, text width=29mm, right=5mm of data] (s1) {\textbf{S1 sample} (frozen)\\2 matched strata\\3,882 pairs, 2,556 images};
+\node[box, text width=24mm, right=5mm of s1] (s0) {\textbf{S0 entry gate}\\30 images per model\\GO / limit / NO-GO};
+\node[box=white, text width=41mm, right=5mm of s0, draw=accent, line width=0.8pt] (s2)
+  {\textbf{S2 baseline} (greedy, per model)\\model + adapter, one prompt\\REASON $\to$ REGION $\to$ ANSWER};
+\draw[arr] (data) -- (s1);
+\draw[arr] (s1) -- (s0);
+\draw[arr] (s0) -- (s2);
+% fan-out bus from the replies to every stage
+\coordinate (bus) at ($(a3.north)+(0,4mm)$);
+\draw (a3.north |- bus) -- (a10.north |- bus);
+\draw (s2.south) -- (s2.south |- bus);
+\foreach \n in {a3,a4,a5,a6,a7,a8,a9,a10} \draw[arr] (\n.north |- bus) -- (\n.north);
+% row 3: report
+\node[box=black!4, anchor=north west, minimum width=0pt, text width=157mm] (rep)
+  at ($(a3.south west)+(0,-5mm)$)
+  {\textbf{S11 report}: bootstrap 95\% CIs (10,000 resamples), per rule, per annotation grade, n everywhere.\\Then cross-model tables: faithfulness $\times$ correctness, exact McNemar vs Qwen2.5-VL 7B, robustness by verdict};
+\foreach \n in {a3,a4,a5,a6,a7,a8,a9,a10} \draw[arr] (\n.south) -- (\n.south |- rep.north);
+\end{tikzpicture}
+\caption{The measurement pipeline. One frozen sample, one prompt and parser, one metric harness: only the model and
+its adapter change. Stages 3--10 each read the Stage~2 replies; colour marks the metric family (blue: faithfulness
+M1, M2, M6; green: reliability M3, M5; yellow: cost M4; orange: correctness M7).}\label{fig:pipeline}
+\end{figure}

@@ -1,0 +1,34 @@
+== chain s6 link 1  job 500534  successor 500564  host scholar-j000.rcac.purdue.edu
+== commit 4a08b775  model minicpmv45-8b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage6: start 2026-12-07T08:15:34-05:00  (budget 12900s)
+stability subset: 799 rows (399 YES, 400 NO), seed 42
+calls: 3995 (5 reruns/row, temperature=0.7)
+loading minicpmv45-8b ...
+Loading weights:   0%|          | 0/849 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 254/849 [00:00<00:00, 2537.26it/s]Loading weights:  64%|██████▎   | 540/849 [00:00<00:00, 2722.78it/s]Loading weights: 100%|██████████| 849/849 [00:00<00:00, 2982.19it/s]
+[transformers] `MiniCPMVProcessor` defines `image_processor_class = 'AutoImageProcessor'`, which is deprecated. Register the correct mapping in `AutoImageProcessor` instead.
+[transformers] Requested torchvision backend is not available. Falling back to pil backend.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+/scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/modeling_attn_mask_utils.py:202: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+     100 done       0 skipped     0 errors  |  median 2.1s
+     200 done       0 skipped     0 errors  |  median 2.1s
+     300 done       0 skipped     0 errors  |  median 2.1s
+     400 done       0 skipped     0 errors  |  median 2.1s
+     500 done       0 skipped     0 errors  |  median 2.1s
+     600 done       0 skipped     0 errors  |  median 2.1s
+     700 done       0 skipped     0 errors  |  median 2.0s
+
+done=799  skipped=0  errors=0
+peak VRAM: 19.64 GB
+
+==================================================================
+agreement rate  median 100.0%  p25 100.0%  p75 100.0%  (n=799)
+flickering regions : 188/799 (23.5%)
+  present in some reruns and absent in others -- worse than a
+  consistently missing region, because it is unpredictable
+mean centroid drift (normalised)  median 0.121  (n=501)
+errors : 0
+==================================================================
+-- stage6: rc=0  2026-12-07T10:22:49-05:00
+== chain s6 DONE

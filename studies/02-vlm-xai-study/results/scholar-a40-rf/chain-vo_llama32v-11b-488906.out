@@ -1,0 +1,28 @@
+== chain vo link 4  job 488906  successor 488965  host scholar-j002.rcac.purdue.edu
+== commit d40875b  model llama32v-11b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: done earlier
+-- stage0: done earlier
+-- stage1_verify: done earlier
+-- stage2: done earlier
+-- stage3: done earlier
+-- stage7: done earlier
+-- stage6: start 2026-11-13T21:28:52-05:00  (budget 12900s)
+stability subset: 799 rows (399 YES, 400 NO), seed 42
+calls: 3995 (5 reruns/row, temperature=0.7)
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:13<00:54, 13.53s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:22<00:32, 10.72s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:29<00:18,  9.15s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:38<00:08,  8.95s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:40<00:00,  6.52s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:40<00:00,  8.08s/it]
+
+done=86  skipped=713  errors=0
+peak VRAM: 22.21 GB
+
+==================================================================
+agreement rate  median 60.0%  p25 40.0%  p75 100.0%  (n=799)
+flickering regions : 0/799 (0.0%)
+  present in some reruns and absent in others -- worse than a
+  consistently missing region, because it is unpredictable
+errors : 0
+==================================================================
+-- stage6: rc=0  2026-11-13T21:58:21-05:00
+== chain vo DONE
+== VERDICT-ONLY BATTERY COMPLETE  2026-11-13T21:58:21-05:00

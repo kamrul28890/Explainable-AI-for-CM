@@ -1,0 +1,26 @@
+== chain s6 link 1  job 489229  successor 489481  host scholar-j001.rcac.purdue.edu
+== commit d40875b  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- stage6: start 2026-11-14T18:12:57-05:00  (budget 12900s)
+stability subset: 800 rows (400 YES, 400 NO), seed 42
+calls: 4000 (5 reruns/row, temperature=0.7)
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:07<02:13,  7.87s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:13<01:44,  6.54s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:19<01:32,  6.14s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:25<01:25,  6.09s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:31<01:19,  6.08s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:36<01:10,  5.89s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:42<01:03,  5.78s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:47<00:57,  5.73s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:53<00:50,  5.66s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [00:58<00:44,  5.61s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:04<00:39,  5.65s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:10<00:34,  5.67s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:15<00:28,  5.64s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:21<00:22,  5.74s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:29<00:18,  6.20s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:34<00:12,  6.08s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:40<00:05,  5.95s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:45<00:00,  5.54s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:45<00:00,  5.84s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 317, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 295, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 208, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 326, in run_stage
+    guards.check()
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 234, in check
+    raise GuardTripped(
+xai_vlm.runner.GuardTripped: median latency 36.5s exceeds 25.0s over 100 rows, against a measured healthy baseline of 9-11s.
+Check, in this order: another process using the GPU (nvidia-smi); free system RAM; then peak VRAM against the 8 GB card. Completed rows are on disk -- resume once it is clear.
+Do NOT lower MAX_PIXELS to work around this. It is a pre-registered setting whose value was measured, and in the one degradation observed so far VRAM was not the cause.
+-- stage6: rc=1  2026-11-14T19:14:02-05:00
+chain s6 failed rc=1 in job 489229

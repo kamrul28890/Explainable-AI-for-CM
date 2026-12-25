@@ -1,0 +1,157 @@
+commit 6adc49f  tier qwen3vl-8b  env /scratch/scholar/mkamrul/xai/envB
+NVIDIA A40
+============================= test session starts ==============================
+platform linux -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study
+configfile: pyproject.toml
+plugins: platformdirs-4.12.4, anyio-4.16.0
+collected 7 items
+
+tests/test_hf_backend_gpu.py ..F.Fx.                                     [100%]
+
+=================================== FAILURES ===================================
+_________________ test_attention_grid_is_the_images_token_grid _________________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x15159a8999c0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x150E6E11D450>
+
+    def test_attention_grid_is_the_images_token_grid(backend, photo):
+>       g = backend.attention(photo, "rule_1")
+
+tests/test_hf_backend_gpu.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/xai_vlm/backends/hf.py:206: in attention
+    out = self.model(input_ids=generated,
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/utils/generic.py:943: in wrapper
+    output = func(self, *args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py:1364: in forward
+    outputs = self.model(
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/utils/generic.py:943: in wrapper
+    output = func(self, *args, **kwargs)
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py:1229: in forward
+    position_ids = self.compute_3d_position_ids(
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py:1113: in compute_3d_position_ids
+    position_ids, rope_deltas = self.get_rope_index(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen3VLModel(
+  (visual): Qwen3VLVisionModel(
+    (patch_embed): Qwen3VLVisionPatchEmbed(
+      (proj): Conv3d(3, 1152...)
+      )
+    )
+    (norm): Qwen3VLTextRMSNorm((4096,), eps=1e-06)
+    (rotary_emb): Qwen3VLTextRotaryEmbedding()
+  )
+)
+input_ids = tensor([[151644,    872,    198, 151652, 151655, 151655, 151655, 151655, 151655,
+         151655, 151655, 151655, 1516...        11,    220,     22,     22,     22,    340,  11692,  39351,     25,
+          14080, 151645]], device='cuda:0')
+mm_token_type_ids = tensor([[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1..., 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], device='cuda:0')
+image_grid_thw = tensor([[ 1, 38, 50]], device='cuda:0'), video_grid_thw = None
+attention_mask = tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1..., 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], device='cuda:0')
+kwargs = {}
+
+    def get_rope_index(
+        self,
+        input_ids: torch.LongTensor,
+        mm_token_type_ids: torch.IntTensor,
+        image_grid_thw: torch.LongTensor | None = None,
+        video_grid_thw: torch.LongTensor | None = None,
+        attention_mask: torch.Tensor | None = None,
+        **kwargs,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """
+        Difference from Qwen2VL/Qwen2.5VL's get_rope_index:
+        - Since Qwen3.5 use timestamps to separate videos, like <t1> <vision_start> <frame1> <vision_end> <t2> <vision_start> <frame2> <vision_end>, the video_grid_thw should also be split too.
+    
+        Args:
+            input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`):
+                Indices of input sequence tokens in the vocabulary. Padding will be ignored by default should you provide
+                it.
+            mm_token_type_ids (`torch.IntTensor` of shape `(batch_size, sequence_length)`):
+                Token type ids matching each modality to a different value in the input sequence, i.e. text (0), image (1), video (2).
+            image_grid_thw (`torch.LongTensor` of shape `(num_images, 3)`, *optional*):
+                The temporal, height and width of feature shape of each image in LLM.
+            video_grid_thw (`torch.LongTensor` of shape `(num_videos, 3)`, *optional*):
+                The temporal, height and width of feature shape of each video in LLM.
+            attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*):
+                Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:
+    
+                - 1 for tokens that are **not masked**,
+                - 0 for tokens that are **masked**.
+    
+        Returns:
+            position_ids (`torch.LongTensor` of shape `(3, batch_size, sequence_length)`)
+            mrope_position_deltas (`torch.Tensor` of shape `(batch_size)`)
+        """
+    
+        # Separate video grid thw into multiple grids because timestamps are used to separate videos.
+        if video_grid_thw is not None:
+            video_grid_thw = torch.repeat_interleave(video_grid_thw, video_grid_thw[:, 0], dim=0)
+            video_grid_thw[:, 0] = 1
+        spatial_merge_size = self.config.vision_config.spatial_merge_size
+    
+        mrope_position_deltas = []
+        position_ids = torch.zeros(
+            3,
+            input_ids.shape[0],
+            input_ids.shape[1],
+            dtype=input_ids.dtype,
+            device=input_ids.device,
+        )
+        grid_iters = {
+            1: iter(image_grid_thw) if image_grid_thw is not None else None,
+            2: iter(video_grid_thw) if video_grid_thw is not None else None,
+        }
+    
+        for batch_idx, current_input_ids in enumerate(input_ids):
+            input_token_type = mm_token_type_ids[batch_idx]
+            if attention_mask is not None:
+                current_input_ids = current_input_ids[attention_mask[batch_idx].bool()]
+>               input_token_type = input_token_type[attention_mask[batch_idx].bool()]
+E               IndexError: The shape of the mask [659] at index 0 does not match the shape of the indexed tensor [611] at index 0
+
+../../../envB/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py:982: IndexError
+----------------------------- Captured stderr call -----------------------------
+[transformers] `sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+------------------------------ Captured log call -------------------------------
+WARNING  transformers.integrations.sdpa_attention:logging.py:340 `sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+___________ test_embeds_path_with_nothing_removed_is_the_clean_reply ___________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x15159a8999c0>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x15102509D660>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x15102509ca60>
+
+    def test_embeds_path_with_nothing_removed_is_the_clean_reply(backend, photo, monkeypatch):
+        # Calls the embeds path directly: _answer_token_ablated short-cuts to answer()
+        # when nothing is dropped, so going through it would pass trivially.
+        monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+        for rule_id, (embeds_reply, clean_reply) in _embeds_replies(backend, photo).items():
+>           assert embeds_reply == clean_reply, rule_id
+E           AssertionError: rule_1
+E           assert 'REASON: The ...\nANSWER: YES' == 'REASON: The ...\nANSWER: YES'
+E             
+E             - REASON: The worker standing near the truck is not wearing a hard hat or high-visibility clothing.
+E             + REASON: The worker standing near the truck's engine compartment is not wearing a hard hat or high-visibility clothing.
+E             ?                                           +++++++++++++++++++++
+E             - REGION: (166, 632, 226, 777)
+E             + REGION: (20, 747, 100, 875)
+E               ANSWER: YES
+
+tests/test_hf_backend_gpu.py:82: AssertionError
+=========================== short test summary info ============================
+XFAIL tests/test_hf_backend_gpu.py::test_legacy_embeds_path_loses_the_clean_reply - the legacy fault: 1-D positions on the embeds path (2026-11-22). Not strict, so it documents without gating every chain; XPASS means the four replies happened to survive the lost positions.
+============== 2 failed, 4 passed, 1 xfailed in 265.71s (0:04:25) ==============

@@ -1,0 +1,123 @@
+== chain comp link 2  job 488526  successor 488527  host scholar-j003.rcac.purdue.edu
+== commit 3ed42bd  model qwen7b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- comp_build: done earlier
+-- comp_verify: start 2026-11-13T03:55:34-05:00  (budget 12900s)
+complement sha256 cccec48c0643fe9dd07cba20c0c3be10f71fa0b68fc0a64352d3b8a758ffebc2
+-- comp_verify: rc=0  2026-11-13T03:55:34-05:00
+-- comp_stage2: start 2026-11-13T03:55:34-05:00  (budget 12900s)
+manifest: 7457 rows, 7457 distinct images
+loading qwen7b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:04<00:16,  4.01s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:07<00:11,  3.94s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:11<00:07,  3.86s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:15<00:03,  3.79s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  2.91s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.34s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     200 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     300 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     400 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     500 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     600 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     700 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     800 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+     900 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+    1000 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+    1100 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+    1200 done       0 skipped     0 errors  |  parse 100.0%  median 1.9s
+    1300 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1400 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1500 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1600 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1700 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1800 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    1900 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2000 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2100 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2200 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2300 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2400 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2500 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2600 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2700 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2800 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    2900 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3000 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3100 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3200 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3300 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3400 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3500 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3600 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3700 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3800 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    3900 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4000 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4100 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4200 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4300 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4400 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4500 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4600 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4700 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4800 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    4900 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5000 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5100 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5200 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5300 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5400 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5500 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5600 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5700 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5800 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    5900 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    6000 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    6100 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    6200 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+    6300 done       0 skipped     0 errors  |  parse 100.0%  median 2.0s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 311, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 277, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 175, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 304, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 90, in work
+    answer = backend.answer(image, row["rule_id"])
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/qwen.py", line 119, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3214, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1863, in forward
+    outputs = self.model(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1208, in forward
+    layer_outputs = decoder_layer(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1067, in forward
+    hidden_states = self.input_layernorm(hidden_states)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 141, in forward
+    return self.weight * hidden_states.to(input_dtype)
+KeyboardInterrupt
+-- comp_stage2: rc=124  2026-11-13T07:30:35-05:00
+== chain comp out of time; successor 488527 resumes

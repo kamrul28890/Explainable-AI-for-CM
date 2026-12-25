@@ -1,0 +1,159 @@
+== chain vo link 1  job 503429  successor 503430  host scholar-j001.rcac.purdue.edu
+== commit 071ec463  model molmo-7b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-12-11T02:42:56-05:00  (budget 12900s)
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+..........................x............................................. [ 56%]
+........................................................................ [ 70%]
+........................................................................ [ 84%]
+........................................................................ [ 98%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+tests/test_hf_backend_gpu.py: 14 warnings
+  /scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- cpu_and_gpu_tests: rc=0  2026-12-11T02:46:11-05:00
+-- stage0: start 2026-12-11T02:46:11-05:00  (budget 12705s)
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:05<00:32,  5.46s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:10<00:26,  5.25s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:15<00:20,  5.25s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:20<00:15,  5.14s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:25<00:10,  5.06s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:30<00:04,  4.94s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:35<00:00,  4.85s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:35<00:00,  5.01s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  0000161  exp=YES  got=YES  4.1s
+  0000163  exp=YES  got=YES  3.3s
+  0000328  exp=YES  got=YES  3.7s
+  0000072  exp=YES  got=YES  3.4s
+  0000005  exp=YES  got=YES  3.4s
+  0000068  exp=YES  got=YES  3.6s
+  0000039  exp=YES  got=YES  3.4s
+  0000118  exp=YES  got=YES  3.2s
+  0000095  exp=YES  got=YES  3.1s
+  0000233  exp=YES  got=YES  3.4s
+  0000102  exp=YES  got=YES  3.2s
+  0000132  exp=YES  got=YES  3.8s
+  0000229  exp=YES  got=YES  3.2s
+  0000019  exp=YES  got=YES  3.3s
+  0000059  exp=YES  got=NO  3.6s
+  0000135  exp=YES  got=YES  3.3s
+  0000009  exp=YES  got=YES  3.7s
+  0000046  exp=YES  got=YES  3.2s
+  0000007  exp=YES  got=YES  3.1s
+  0000116  exp=YES  got=YES  3.1s
+  0000001  exp=NO  got=YES  3.3s
+  0000002  exp=NO  got=YES  3.8s
+  0000010  exp=NO  got=YES  3.6s
+  0000013  exp=NO  got=YES  3.4s
+  0000014  exp=NO  got=YES  3.4s
+  0000015  exp=NO  got=YES  3.1s
+  0000017  exp=NO  got=YES  3.3s
+  0000018  exp=NO  got=YES  3.4s
+  0000022  exp=NO  got=YES  3.2s
+  0000023  exp=NO  got=YES  3.6s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 63%
+  sensitivity          : 95%  (n=20)
+  specificity          : 0%  (n=10)
+  YES share of replies : 97%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 3.4s
+parse rate             : 100%
+peak VRAM              : 17.6 GB
+attention available    : False
+==================================================================
+VERDICT: GO.
+NOTE: specificity 0% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: peak VRAM 17.6 GB is close to the limit; lower max_pixels.
+-- stage0: rc=0  2026-12-11T02:48:52-05:00
+-- stage1_verify: start 2026-12-11T02:48:52-05:00  (budget 12544s)
+manifest sha256 af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9
+-- stage1_verify: rc=0  2026-12-11T02:48:52-05:00
+-- stage2: start 2026-12-11T02:48:52-05:00  (budget 12544s)
+manifest: 3882 rows, 2556 distinct images
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:06,  1.16s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:02<00:06,  1.29s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:06,  1.54s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:06<00:04,  1.59s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:08<00:03,  1.83s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:10<00:01,  1.90s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:12<00:00,  1.90s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:12<00:00,  1.75s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     200 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     300 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     400 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     500 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     600 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     700 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     800 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+     900 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+    1000 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+    1100 done       0 skipped     0 errors  |  parse 100.0%  median 3.4s
+    1200 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1300 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1400 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1500 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1600 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1700 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1800 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    1900 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2000 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2100 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2200 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2300 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2400 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2500 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2600 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2700 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2800 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    2900 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    3000 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    3100 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    3200 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    3300 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    3400 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+    3500 done       0 skipped     0 errors  |  parse 100.0%  median 3.5s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 306, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 272, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 170, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 317, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/02_baseline_inference.py", line 85, in work
+    answer = backend.answer(image, row["rule_id"])
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 183, in answer
+    out = self.adapter.generate(inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/families.py", line 555, in generate
+    out = self.model.generate_from_batch(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 2212, in generate_from_batch
+    out = super().generate(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3214, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 2106, in forward
+    outputs = self.model.forward(
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 1954, in forward
+    x, cache = block(x, attention_bias=attention_bias, position_ids=position_ids, layer_past=layer_past, use_cache=use_cache)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 498, in forward
+    att, cache = self.attention(q, k, v, attention_bias, position_ids=position_ids, layer_past=layer_past, use_cache=use_cache)
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 390, in attention
+    att = self._scaled_dot_product_attention(
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 324, in _scaled_dot_product_attention
+    k = k.repeat_interleave(num_q_heads // num_kv_heads, dim=1, output_size=num_q_heads)
+KeyboardInterrupt
+-- stage2: rc=124  2026-12-11T06:17:57-05:00
+== chain vo out of time; successor 503430 resumes

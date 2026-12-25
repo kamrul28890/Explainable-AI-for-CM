@@ -1,0 +1,85 @@
+image_id,expected,predicted,correct,norm_area,latency_s,has_region,parse_strict,rationale,raw
+0000161,YES,NO,False,0.0036,5.16,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000163,YES,NO,False,0.0044,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000328,YES,NO,False,0.0048,0.92,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000072,YES,NO,False,0.005,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000005,YES,NO,False,0.0055,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000068,YES,NO,False,0.006,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000039,YES,NO,False,0.0066,0.9,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000118,YES,YES,True,0.0084,0.43,False,False,,YES
+0000095,YES,NO,False,0.009,0.9,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000233,YES,NO,False,0.014,0.43,False,False,,NO
+0000102,YES,NO,False,0.0168,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000132,YES,NO,False,0.018,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000229,YES,NO,False,0.0225,0.9,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000019,YES,NO,False,0.0315,2.56,False,True,One worker is missing a hard hat.,"REASON: One worker is missing a hard hat.
+REGION: (250, 450, 300, 500) coordinates of the single most relevant area on a 0 to 1000 scale, (250, 450) top-left and (300, 500) bottom-right, or NONE
+ANSWE"
+0000059,YES,NO,False,0.033,1.35,True,True,One worker is missing a hard hat.,"REASON: One worker is missing a hard hat.
+REGION: (200, 200, 300, 300)
+ANSWER: NO"
+0000135,YES,NO,False,0.033,1.34,True,True,One worker is missing a hard hat.,"REASON: One worker is missing a hard hat.
+REGION: (350, 300, 400, 400)
+ANSWER: NO"
+0000009,YES,NO,False,0.0693,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000046,YES,NO,False,0.18,1.34,True,True,One worker is missing a hard hat.,"REASON: One worker is missing a hard hat.
+REGION: (200, 300, 300, 400)
+ANSWER: NO"
+0000007,YES,YES,True,0.4902,0.43,False,False,,YES
+0000116,YES,NO,False,0.5848,2.52,False,True,One worker is missing a hard hat.,"REASON: One worker is missing a hard hat.
+REGION: (200, 400, 400, 600) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER:"
+0000001,NO,NO,True,,0.89,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000002,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000010,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000013,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000014,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000015,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000017,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000018,NO,NO,True,,1.34,True,True,One worker is missing a hard hat.,"REASON: One worker is missing a hard hat.
+REGION: (280, 375, 380, 500)
+ANSWER: NO"
+0000022,NO,NO,True,,0.92,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000023,NO,NO,True,,0.91,False,True,No worker is missing required personal protective equipment.,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO"

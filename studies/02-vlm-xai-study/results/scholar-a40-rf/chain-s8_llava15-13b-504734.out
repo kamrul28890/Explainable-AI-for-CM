@@ -1,0 +1,43 @@
+== chain s8 link 1  job 504734  successor 504799  host scholar-j001.rcac.purdue.edu
+== commit 071ec463  model llava15-13b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-12-13T19:47:09-05:00  (budget 12900s)
+robustness subset: 1600 rows (800 YES, 800 NO), seed 42
+calls: 8000  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading llava15-13b ...
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:18<01:31, 18.20s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:32<01:02, 15.63s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:45<00:44, 14.84s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [01:00<00:29, 14.58s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [01:14<00:14, 14.61s/it]Loading checkpoint shards: 100%|██████████| 6/6 [01:21<00:00, 11.90s/it]Loading checkpoint shards: 100%|██████████| 6/6 [01:21<00:00, 13.57s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done       0 skipped     0 errors  |  median 0.4s
+     200 done       0 skipped     0 errors  |  median 0.4s
+     300 done       0 skipped     0 errors  |  median 0.4s
+     400 done       0 skipped     0 errors  |  median 0.4s
+     500 done       0 skipped     0 errors  |  median 0.4s
+     600 done       0 skipped     0 errors  |  median 0.4s
+     700 done       0 skipped     0 errors  |  median 0.4s
+     800 done       0 skipped     0 errors  |  median 0.4s
+     900 done       0 skipped     0 errors  |  median 0.4s
+    1000 done       0 skipped     0 errors  |  median 0.4s
+    1100 done       0 skipped     0 errors  |  median 0.4s
+    1200 done       0 skipped     0 errors  |  median 0.4s
+    1300 done       0 skipped     0 errors  |  median 0.4s
+    1400 done       0 skipped     0 errors  |  median 0.4s
+    1500 done       0 skipped     0 errors  |  median 0.4s
+    1600 done       0 skipped     0 errors  |  median 0.4s
+
+done=1600  skipped=0  errors=0
+peak VRAM: 27.53 GB
+
+======================================================================
+ROBUSTNESS  (n=1600, greedy, one perturbation at a time)
+              survived  YES->NO  NO->YES  drifted  med drift
+blur             77.9%      273       80     nan%          -
+low_light        93.1%       41       69     nan%          -
+occlusion        84.6%      198       49     nan%          -
+contrast         91.4%       51       86     nan%          -
+desaturate       86.8%       72      140     nan%          -
+  occlusion, hazard >=10% hidden : survived 73.1% (n=349)
+  occlusion, hazard <10% hidden  : survived 83.6% (n=165)
+errors : 0
+======================================================================
+-- stage8: rc=0  2026-12-13T20:41:04-05:00
+== chain s8 DONE

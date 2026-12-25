@@ -1,0 +1,260 @@
+\chapter{Corrected Token Ablation, Sink Probes and Four New Models}
+\label{chap:s2-11}
+
+\section{Goal}
+
+The forward plan of 2026-11-22 (\texttt{docs/superpowers/plans/2026-11-22-study2-forward-plan.md}) had
+three aims. The first was to repair a fault found in Stage~4's token ablation: it generated without the
+image's rotary positions. The second was to measure the attention sink of Chapter~\ref{chap:s2-10} in
+every Qwen tier, on images with no content, and to report a sink-free Stage~5 and Stage~9 as a secondary
+analysis. The third was to bring the next four roster models through the shared backend: Qwen3-VL-8B,
+InternVL3.5-8B, LLaVA-OneVision-7B and LLaVA-1.5-13B. This chapter reports all three, ending
+2026-12-02.
+
+\section{What Was Done}
+
+\textbf{Token ablation with the image's positions.} Qwen2.5-VL places image tokens with 3-D rotary
+positions (time, row, column) built from \texttt{input\_ids} and \texttt{image\_grid\_thw}. Stage~4's token
+ablation drops the masked tokens and generates from the remaining embeddings alone. Without the ids and
+the grid the model falls back to 1-D text positions for every image token, so the ablated run was not the
+clean run minus some tokens: it was a run in which the whole image had moved. The fix, behind
+\texttt{XAI\_ABLATION\_POSITIONS=preserved}, keeps each remaining token at the position it had in the clean
+run. A second fault appeared when the fix was first checked: \texttt{generate()} given only embeddings also
+hides the prompt from the checkpoint's \texttt{repetition\_penalty} of 1.05, so the run penalised a
+different set of tokens. Under the flag the kept prompt ids are now passed too (commit \texttt{95d1348}).
+
+The test of the fix is an identity check run on the GPU for each tier: ablating nothing must reproduce
+the clean reply token for token. It failed on every tier before the repetition-penalty fix, and passes after it on
+3B, 7B and 32B (jobs 494489, 494490, 494492) and on Qwen3-VL once its own faults were fixed (job 495466).
+All four Qwen2.5-VL tiers (3B, 7B 4-bit, 7B bf16, 32B) were then rerun for Stage~4 under the flag into their own tree, \texttt{results/scholar-a40-pos/}, so the earlier
+files stay as they were. The user chose on 2026-11-22 that the corrected version becomes the headline and
+the earlier one is kept as superseded, as for the region-frame fix (Chapter~\ref{chap:s2-8}).
+
+\textbf{Sink probes.} For each Qwen tier, \texttt{scripts/22\_sink\_probe.py} reads the attention grid on
+four images with no content (flat grey and three noise images), at each grid shape the sample produces,
+for every rule. A cell is a sink if its mean share over the probes is more than 10 times uniform; the
+threshold was fixed before any probe ran. \texttt{scripts/23\_sink\_corrected.py} then rescores every
+stored grid with the sink cells removed from both the attention mass and the area null. Before it does,
+it checks that the unmodified grid reproduces the stored Stage~5 value on every row.
+
+\textbf{Four new models.} Each needed an adapter in \texttt{backends/families.py} and passed Stage~0
+before its battery ran, all on Scholar A40s in bf16 into \texttt{results/scholar-a40-rf/}.
+\begin{itemize}
+\item \texttt{qwen3vl-8b} (environment B): the next Qwen generation. It also adds vision features to the
+image tokens' hidden states in the first decoder layers (DeepStack), so token ablation must remove those
+too; the adapter does, and the identity check covers it. Boxes in 0--1000. Full battery.
+\item \texttt{internvl35-8b} (environment B): another lab and vision encoder, on a generic chat adapter.
+Its image is cut into tiles, so its image tokens form no single grid: box-only (roster D4), so Stage~4
+masks with black only and Stages~5 and 9 do not apply.
+\item \texttt{llavaov-7b}: the standard academic baseline. Tiled like InternVL, so box-only. Boxes in 0--1.
+\item \texttt{llava15-13b}: the open baseline in the dataset paper. The photo is padded to a centred
+square as the model was trained, not centre-cropped (the processor's default drops about a quarter of
+a 4:3 photo). Boxes are read as 0--1 over that square.
+\end{itemize}
+
+\textbf{Copy-back.} Both trees were copied back as tar archives. In \texttt{scholar-a40-pos} all 30 files
+match Scholar by sha256; in \texttt{scholar-a40-rf} 11,992 files match. Six report files (3B and both 7B
+tiers) were not copied over, because the local ones are newer: they carry the sink-free sections added in
+commit \texttt{ac11d93}. They were regenerated after the new probes. The Qwen3-VL attention grids (3,882
+files) are committed with the tree, and so are the 58 job logs since 2026-11-23.
+
+\section{Results}
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{metric} & \textbf{3B} & \textbf{7B 4-bit} & \textbf{7B bf16} & \textbf{32B} \\
+\midrule
+rows with a region                  & 2,707 & 3,022 & 3,086 & 3,540 \\
+black verdicts identical to before  & 100.0 & 100.0 & 100.0 & 100.0 \\
+\multicolumn{5}{l}{\emph{token ablation, before $\to$ after the fix}} \\
+flip rate                           & 4.1 $\to$ 12.4 & 15.8 $\to$ 17.8 & 16.1 $\to$ 20.1 & 7.9 $\to$ 8.6 \\
+artefact floor (NO$\to$YES)         & 78.6 $\to$ 44.4 & 40.3 $\to$ 23.9 & 45.1 $\to$ 32.5 & 46.9 $\to$ 35.9 \\
+black and tokens disagree           & 17.7 $\to$ 18.7 & 18.5 $\to$ 15.3 & 20.7 $\to$ 16.7 & 12.9 $\to$ 11.2 \\
+\multicolumn{5}{l}{\emph{black mask (unchanged)}} \\
+flip rate                           & 14.4 & 25.8 & 27.9 & 15.7 \\
+artefact floor (NO$\to$YES)         & 55.3 & 24.4 & 33.8 & 32.8 \\
+\bottomrule
+\end{tabular}
+\caption{Stage~4 with the image's positions preserved (\texttt{results/scholar-a40-pos/}), in percent. The
+black path does not use token ablation, so its verdicts are identical on every row; this is the check that
+the rerun changed nothing else.}
+\label{tab:s211pos}
+\end{table}
+
+\textbf{The fix halves the token artefact, but tokens still do not clear the floor.} With positions
+preserved, the share of NO answers that turn into YES when tokens are removed (the artefact floor) falls
+by 11 to 34 points in every tier (Table~\ref{tab:s211pos}). Much of the old floor came from moving the
+whole image, not from removing the region. The flip rate on YES answers rises slightly. Pooled, it is still
+below its floor in every tier, so F4 stands: token ablation cannot separate ``the model uses its region''
+from ``the model reacts to any edit''. The gap is now smaller (7B 4-bit: 17.8 against 23.9).
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{metric} & \textbf{3B} & \textbf{7B 4-bit} & \textbf{7B bf16} & \textbf{32B} \\
+\midrule
+sink cells per grid shape               & 1--4 & 1--6 & 1--5 & 1--3 \\
+strongest sink ($\times$ uniform)       & 11--30 & 18--59 & 11--52 & 131--315 \\
+regions that contain a sink cell        & 1.4 & 3.4 & 2.9 & 4.9 \\
+\multicolumn{5}{l}{\emph{Stage 5: attention beats the area null, headline $\to$ sink-free}} \\
+all rules                               & 97.9 $\to$ 98.9 & 97.2 $\to$ 98.7 & 97.6 $\to$ 99.0 & 87.8 $\to$ 97.0 \\
+\multicolumn{5}{l}{\emph{Stage 9: completeness, headline $\to$ sink-free}} \\
+explanation supported                   & 68.3 $\to$ 69.0 & 75.7 $\to$ 76.8 & 77.6 $\to$ 78.7 & 80.0 $\to$ 88.5 \\
+explanation weak                        & 1.5 $\to$ 0.8 & 2.2 $\to$ 1.0 & 1.9 $\to$ 0.8 & 11.2 $\to$ 2.7 \\
+\bottomrule
+\end{tabular}
+\caption{Attention sinks measured on content-free images (jobs 498076--9), and the secondary sink-free
+Stage~5 and Stage~9 scores, in percent except the first two rows. Every stored grid was rescored: 2,707,
+3,022, 3,086 and 3,540 rows, none with a shape the probe did not measure.}
+\label{tab:s211sink}
+\end{table}
+
+\textbf{Every Qwen tier has sinks, and only the 32B's are large enough to matter.} Each tier puts more than
+10 times its uniform share on one to six fixed cells, in the first rows of the grid, on images with no
+content (Table~\ref{tab:s211sink}). On the 1200$\times$900 photos (grid 21$\times$29) the 32B's two cells
+are the top-left corner and row~1, column~26, the cell Chapter~\ref{chap:s2-10} found by hand. Its sinks
+hold 131 to 315 times the uniform share; the smaller tiers' hold 11 to 59. Removing the sink cells from
+both the attention mass and the area null raises the 32B's Stage~5 pass rate from 87.8 to 97.0\% and cuts
+its weak explanations from 11.2 to 2.7\%. The 32B's lower Stage~5 score in Chapter~\ref{chap:s2-10} was
+therefore mostly the sink, not weaker grounding. In the smaller tiers the sink-free scores move by about
+one point. The headline figures stay as computed; the sink-free ones are reported beside them as
+secondary, as decided before the probes ran.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{metric} & \textbf{Qwen3-VL 8B} & \textbf{InternVL3.5 8B} & \textbf{LLaVA-OV 7B} & \textbf{LLaVA-1.5 13B} \\
+\midrule
+\multicolumn{5}{l}{\emph{Stage 2 --- verdicts}} \\
+sensitivity                         & 99.4 & 99.7 & 98.6 & 72.7 \\
+specificity                         & 28.9 & 24.6 & 6.2  & 50.5 \\
+YES share                           & 80.7 & 83.7 & 95.0 & 57.4 \\
+\multicolumn{5}{l}{\emph{Stages 3, 10 --- the stated explanation}} \\
+no region stated (YES answers)      & 0.1  & 1.3  & 98.2 & 100.0 \\
+explanation correct                 & 42.0 & 8.3  & (17.4)$^{a}$ & --- \\
+\quad IoU $\geq$ 0.30               & 65.1 & 12.9 & (32.6)$^{a}$ & --- \\
+\multicolumn{5}{l}{\emph{Stages 4, 5, 9 --- does the model use the region?}} \\
+flip, region blacked out            & 20.7 & 6.7  & (21.2)$^{a}$ & --- \\
+\quad artefact floor (NO$\to$YES)   & (29.3)$^{b}$ & --- & --- & --- \\
+flip, region tokens removed         & 5.0  & ---  & ---  & --- \\
+attention beats area null           & 96.0 & ---  & ---  & --- \\
+explanation supported (attention)   & 78.5 & ---  & ---  & --- \\
+\multicolumn{5}{l}{\emph{Stages 6, 8 --- stability and robustness}} \\
+verdict unanimous over 5 reruns     & 87.1 & 74.0 & ---$^{c}$ & 10.5 \\
+majority overturns greedy verdict   & 3.1  & 5.9  & ---$^{c}$ & 27.3 \\
+verdict survives blur               & 74.6 & 67.6 & 81.1 & --- \\
+verdict survives occlusion          & 84.8 & 81.6 & 96.0 & --- \\
+\bottomrule
+\end{tabular}
+\caption{The four new models, in percent; per-tier reports with bootstrap intervals in
+\texttt{results/scholar-a40-rf/report\_<tier>.txt}. $^{a}$ LLaVA-OneVision states a region in under 2\% of
+YES answers, so $n=46$ (Stage~10) and $n=66$ (Stage~4). $^{b}$ $n=41$. $^{c}$ Stopped by the parse guard
+(83.2\% of sampled replies readable); see Problems. InternVL and LLaVA-OneVision are box-only and
+LLaVA-1.5 is verdict-only, so the dashes are not applicable, not missing.}
+\label{tab:s211new}
+\end{table}
+
+\textbf{Qwen3-VL is the best explainer so far at 8B.} Its stated explanation is correct on 42.0\% of
+hazard pairs answered YES, against 33.8\% for Qwen2.5-VL-7B in bf16 and 47.6\% for the 32B
+(Table~\ref{tab:s211new}). It states a region on nearly every YES answer, and its attention beats the
+area null on 96.0\% of rows. It is also the most stable model tested: all five reruns agree on 87.1\% of
+rows, above the 32B's 72.9\%. Its specificity (28.9\%) is below Qwen2.5-VL-7B's 36.0\%, so the YES bias
+seen in every tier is not a property of one generation.
+
+\textbf{InternVL3.5 gives boxes, but in the wrong place.} It states a region on 98.7\% of YES answers, yet
+only 12.9\% overlap the annotated box at IoU 0.3, and 8.3\% of its explanations are correct. Because a low
+IoU across a whole model is the signature of the region-frame fault (Chapter~\ref{chap:s2-8}), its raw
+boxes were scored under five readings of the coordinates (\texttt{scripts/diag\_box\_convention.py},
+output in \texttt{results/scholar-a40-rf/diag\_box\_convention.txt}). The 0--1000 reading the harness uses
+scores best (12.8\% at IoU 0.3; at most 8.1\% under pixels, a 448~px tile, width--height form or swapped
+axes), as it does for Qwen3-VL (65.0\% against at most 11.1\%). The mapping is right. InternVL's boxes are
+round numbers, about a third the size of the annotated ones (median area 0.5\% of the image against
+1.5\%), and in the wrong place.
+
+\textbf{LLaVA-OneVision almost never explains.} It answers YES to 95.0\% of questions (specificity 6.2\%)
+and states a region on 1.8\% of them. Its explanation metrics rest on 46--66 rows and are illustrative.
+
+\textbf{LLaVA-1.5 ignores the format entirely.} All 3,882 greedy replies are a bare ``Yes'' or ``No''.
+The full prompt reaches the model (checked by decoding its input tokens on Scholar), so this is the
+model's behaviour, not the harness's. Its verdicts are the most balanced in the roster (sensitivity 72.7,
+specificity 50.5\%), but it gives no reason and no region, so it runs as verdict-only like Llama~3.2:
+Stages 0--3, 6 and 7. Under sampling it is the least stable model tested (10.5\% unanimous, level with
+the 3B).
+
+\section{Problems and Solutions}
+
+\begin{itemize}
+\item \textbf{The identity check failed on every tier.} The prefill was bit-identical but the generated
+replies differed. A diagnostic (\texttt{scripts/diag\_embeds\_path.py}, jobs 494486--7) found that
+\texttt{generate()} given embeddings only applies \texttt{repetition\_penalty} to no prompt tokens. Fixed
+by passing the kept prompt ids under the flag (\texttt{95d1348}).
+\item \textbf{Qwen3-VL crashed on the clean path and then failed its identity check.} The attention read-out
+passed token-type ids of prompt length in environment B, and generation rebuilt positions its own way.
+Both fixed (\texttt{95d1348}, \texttt{94fb858}); the identity check then passed.
+\item \textbf{The base chains of three models died in the pre-flight tests.} Three CPU tests read the
+exported \texttt{XAI\_ABLATION\_POSITIONS}, and environment B loaded the environment-A Qwen2.5 test tier.
+The tests now pin the flags, and Qwen2.5 GPU tests skip in environment B (\texttt{71db1158}).
+\item \textbf{Stage~4's parse guard tripped on the 3B corrected rerun at 94.5\%}, 8 of 14 failures on the
+untouched black path. The guard is now per reply, as for Stages~6 and 8 (\texttt{94fb858}).
+\item \textbf{LLaVA-OneVision's Stage~6 was stopped by its parse guard} (83.2\% of sampled replies
+readable). A diagnostic (job 495477) found 18 of 100 unreadable replies were the chat template echoed or
+off-task drift; none was truncated and none was a parser miss. The user agreed on 2026-11-26 that the
+guard-stopped result is the result, with no secondary run at a higher limit.
+\item \textbf{LLaVA-1.5 passed Stage~0 without giving a single region.} Stage~0 checks verdicts, the
+small-object rate and the latency, not whether a region was stated. Its later chains then failed because
+Stage~4 had no rows to mask and wrote no file. It now runs the verdict-only chain; the failure marker and
+the empty Stage~4 state are kept (\texttt{FAILED.496294.no-regions}, \texttt{superseded/}).
+\item \textbf{The first sink probe of all 135 image sizes timed out on the 32B} (job 494493). The probe
+now reads one size per grid shape, since a sink is a grid position.
+\item \textbf{That probe then skipped the most common grid shape.} It grouped sizes by the shape
+\texttt{patch\_grid(image)} predicted, but \texttt{patch\_grid} called the image processor alone and
+missed the \texttt{qwen\_vl\_utils} resize the run applies first. On 39 of the 135 sizes it was a row or
+column off, so shapes such as 21$\times$29 (every 1200$\times$900 photo, 2,420 of 3,882 7B grids) were
+never probed, and \texttt{23\_sink\_corrected.py} left about two thirds of rows unscored. It said so in
+its output rather than borrowing another shape, which is how the fault was seen. \texttt{patch\_grid} now
+builds the inputs the run builds (\texttt{f4824b9}), the probe stops if a measured shape differs from the
+predicted one (\texttt{bd6dc09}), and all four tiers were probed again (jobs 498076--9). No stage maps
+regions with \texttt{patch\_grid}; the region-frame mapping already used the right path.
+\item \textbf{Scholar scratch reached its 1~TB quota} during the roster downloads (it is shared with
+another project). The weights of the later roster models were deleted and are downloaded just before
+each model's Stage~0.
+\end{itemize}
+
+\section{Standard vs.\ Non-Standard Choices}
+
+\textbf{Standard.} Preserving positions when tokens are removed is what an ablation means for a model
+with positional encodings; the earlier version was the departure. Content-free images for locating
+fixed attention positions follow the attention-sink and register-token literature. Padding LLaVA-1.5's
+input to a square is its own training preprocessing.
+
+\textbf{Non-standard, and stated in the paper.}
+\begin{itemize}
+\item The sink-free Stage~5 and Stage~9 figures are secondary. The headline figures are computed on the
+grids as read.
+\item Box-only and verdict-only models are scored on the stages that apply to them. A cross-model table
+has gaps by design; they are marked as not applicable, never imputed.
+\item LLaVA-1.5 receives the same structured prompt as every other model even though it answers in one
+word. Rewording the prompt for one model would make its verdicts incomparable with the rest.
+\end{itemize}
+
+\section{Implications}
+
+\begin{itemize}
+\item F4 holds after the fix: neither masking method shows, pooled, that a Qwen model's verdict depends
+on its stated region more than on any edit. The corrected token floor is low enough that per-rule
+results (rule~4 and rule~2 at 7B in Chapter~\ref{chap:s2-8}) should be re-read on the corrected files.
+\item Explanation quality depends on the model far more than on precision: at 8B, Qwen3-VL is right for
+the stated reason five times as often as InternVL3.5, with similar verdicts.
+\item Of the nine models run so far, two (LLaVA-OneVision, LLaVA-1.5) almost never or never give a region under
+the shared prompt. Stage~0 should also require that regions are stated before a model's battery is
+queued.
+\item Next: the remaining roster models in bf16 (Qwen3.5-9B, GLM-4.1V-9B, Gemma~4 12B, MiniCPM-V~4.5,
+Molmo-7B-D), each downloaded just before its Stage~0. GLM's thinking budget needs the user's decision. Then the 8-bit arm.
+\end{itemize}
