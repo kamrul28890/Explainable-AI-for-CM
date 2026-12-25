@@ -25,8 +25,11 @@ echo "2/6 Private artifacts from Hugging Face ($HF_REPO)"
 HF=.venv/bin/hf
 if [ -n "${HF_TOKEN:-}" ] || $HF auth whoami 2>/dev/null | grep -q user; then
   # via a side folder: the HF repo's own README.md must not land on this repo's
-  $HF download "$HF_REPO" --repo-type dataset --local-dir .hf-artifacts --quiet >/dev/null
-  for d in output studies claude-memory claude-config; do cp -Rn ".hf-artifacts/$d" . 2>/dev/null || true; done
+  $HF download "$HF_REPO" --repo-type dataset --local-dir .hf-artifacts --quiet \
+    --include "output/*" "studies/02-vlm-xai-study/report/advisor/*" "claude-memory/*" "claude-config/*" >/dev/null
+  mkdir -p studies/02-vlm-xai-study/report
+  for d in output claude-memory claude-config; do cp -Rn ".hf-artifacts/$d" . 2>/dev/null || true; done
+  cp -Rn .hf-artifacts/studies/02-vlm-xai-study/report/advisor studies/02-vlm-xai-study/report/ 2>/dev/null || true
   ok "output/, report/advisor/, claude-memory/, claude-config/ in place"
 else
   todo "run '.venv/bin/hf auth login' (read token from huggingface.co/settings/tokens), then rerun this script"
@@ -43,6 +46,9 @@ import json, os, pathlib
 p = pathlib.Path(os.environ["HOME"]) / ".claude/settings.json"  # same ~ as the shell
 mine = json.loads(p.read_text()) if p.exists() else {}
 ours = json.loads(pathlib.Path("claude-config/settings.json").read_text())
+# allowlist: never take hooks, permissions or env from the downloaded copy
+ours = {k: v for k, v in ours.items() if k in {"model", "effortLevel", "modelSettings", "theme", "autoUpdatesChannel", "enabledPlugins"}}
+ours["enabledPlugins"] = {k: v for k, v in ours.get("enabledPlugins", {}).items() if k.endswith("@claude-plugins-official")}
 plugins = {**ours.pop("enabledPlugins", {}), **mine.get("enabledPlugins", {})}
 merged = {**ours, **mine, "enabledPlugins": plugins}
 p.write_text(json.dumps(merged, indent=2))
