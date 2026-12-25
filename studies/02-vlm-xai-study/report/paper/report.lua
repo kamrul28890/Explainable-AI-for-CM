@@ -31,22 +31,22 @@ local F = {
     "(box = interquartile range, whiskers = 1.5\\,IQR).",
     "data"),
   verdicts = fig("figures/fig_verdicts.pdf",
-    "Verdict accuracy. (a) Sensitivity (1,327 should-be-YES pairs) against specificity (2,555 should-be-NO pairs); " ..
+    "Verdict accuracy. (a) Sensitivity (1,327 should-be-YES pairs) against specificity (2,555 should-be-NO pairs), pooled over rules; " ..
     "grey lines mark equal balanced accuracy. Almost every model sits in the top-left corner: the YES bias. Only " ..
     "GLM-4.1V and LLaVA-1.5 reach 50\\% specificity. (b) Sensitivity per rule, with the number of violating pairs " ..
     "under each column. Plant proximity separates models most; 4-bit quantisation drops the 7B model from 81\\% " ..
     "to 26\\% on it.",
     "verdicts"),
   correct = fig("figures/fig_correct.pdf",
-    "Correctness (M7) on YES answers to hazard questions whose rule has an annotated box (n = 651--1,324 per " ..
+    "Correctness (M7), pooled over rules (per-rule and macro values in Section~\\ref{sec:correct}), on YES answers to hazard questions whose rule has an annotated box (n = 651--1,324 per " ..
     "model; LLaVA-OneVision, n = 46, omitted). (a) The three components and their conjunction. The hazard type is " ..
     "named in 81--99\\% of explanations; box overlap is the binding constraint. Below the dotted line: appendix " ..
     "tiers. (b) Explanations score higher on ``poor info'' images than on ``rich info'' ones in every box model.",
     "correct"),
   faith = fig("figures/fig_faith.pdf",
     "Faithfulness. (a) Flip rate (YES$\\to$NO) after blacking out the stated region, against the artefact floor " ..
-    "(NO$\\to$YES under the same edit), with 95\\% bootstrap intervals; only GLM-4.1V clears its floor. (b) Share " ..
-    "of stated regions whose attention mass beats their area share, as pre-registered and with attention-sink " ..
+    "(NO$\\to$YES under the same edit), with 95\\% bootstrap intervals, pooled over rules; no model clears its floor by the rule specified in advance (GLM-4.1V misses by 1.2 points, but its flips exceed the floor by 14.5 points [1.7, 26.5] in a direct difference test). (b) Attention--region agreement: share " ..
+    "of stated regions whose attention mass beats their area share, as specified in advance and with attention-sink " ..
     "cells removed (no sink probe for GLM and Gemma). (c) Every scored explanation classed by correctness (M7) and " ..
     "black-out faithfulness (M1); the number is the correct-and-faithful share.",
     "faith"),
@@ -262,7 +262,7 @@ function Pandoc(doc)
     end
   end
   doc.blocks = out
-  doc.meta.date = pandoc.MetaInlines({pandoc.Str("Draft v0.1 · 19 December 2026 · for the advisor and committee")})
+  doc.meta.date = pandoc.MetaInlines({pandoc.Str("Draft v0.2 · 21 December 2026 · for the advisor and committee")})
   return doc
 end
 

@@ -43,3 +43,36 @@ def test_mcnemar_exact_matches_binomial_and_handles_no_discordance():
     assert (n10, n01) == (9, 1)
     assert abs(p - 2 * 11 / 1024) < 1e-12        # 2 * P(X <= 1), X ~ Bin(10, 0.5)
     assert cm.mcnemar([True, False], [True, False]) == (0, 0, 1.0)
+
+
+def test_beats_floor_needs_non_overlapping_intervals():
+    assert cm.beats_floor({"n": 50, "lo": 0.35, "hi": 0.40}, {"n": 40, "lo": 0.10, "hi": 0.30})
+    assert not cm.beats_floor({"n": 50, "lo": 0.29, "hi": 0.40}, {"n": 40, "lo": 0.10, "hi": 0.30})
+    assert not cm.beats_floor({"n": 50, "lo": 0.35, "hi": 0.40}, {"n": 0, "lo": 0.0, "hi": 0.0})
+
+
+def test_paired_keeps_only_shared_keys_in_one_order():
+    a = {("x", "rule_1"): True, ("y", "rule_1"): False, ("z", "rule_2"): True}
+    b = {("y", "rule_1"): True, ("x", "rule_1"): True, ("w", "rule_3"): False}
+    assert cm.paired(a, b) == ([True, False], [True, True])
+
+
+def test_weighted_ci_gives_differences_and_macro_averages():
+    d = cm.weighted_ci([[True] * 30 + [False] * 70, [True] * 10 + [False] * 90], [1, -1])
+    assert abs(d["point"] - 0.20) < 1e-12 and d["lo"] < 0.20 < d["hi"] and d["n"] == 200
+    m = cm.weighted_ci([[True], [False, False], [True, False], [True, True, False, False]], [0.25] * 4)
+    assert abs(m["point"] - (1 + 0 + 0.5 + 0.5) / 4) < 1e-12
+    assert cm.weighted_ci([[True], []], [1, -1]) is None
+
+
+def test_placebo_pairs_join_on_rows_where_both_masks_ran():
+    s4 = [{"image_id": "a", "rule_id": "rule_1", "baseline_verdict": "YES", "flip_black": "True"},
+          {"image_id": "b", "rule_id": "rule_1", "baseline_verdict": "YES", "flip_black": "False"},
+          {"image_id": "c", "rule_id": "rule_4", "baseline_verdict": "NO", "flip_black": "True"}]
+    pm = [{"image_id": "a", "rule_id": "rule_1", "flip_placebo": "False"},
+          {"image_id": "b", "rule_id": "rule_1", "flip_placebo": ""},        # no placement
+          {"image_id": "c", "rule_id": "rule_4", "flip_placebo": "True"}]    # NO baseline: not a pair
+    assert cm.placebo_pairs(s4, pm)["rule_1"] == [(True, False)]
+    assert cm.placebo_pairs(s4, pm)["rule_4"] == []
+    d = cm.paired_diff_ci([True, True, False, False], [False, False, False, False])
+    assert abs(d["point"] - 0.5) < 1e-12 and d["lo"] <= 0.5 <= d["hi"]

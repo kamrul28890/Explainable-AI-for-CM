@@ -1,0 +1,718 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Construction-VLM XAI — Study 2 progress</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>@page{size:1920px 1080px;margin:0}html,body{margin:0}:root {
+  --ink: #14213D;
+  --paper: #F7F5EF;
+  --paper2: #ECE8DE;
+  --body: #44506A;
+  --accent: #A6520F;
+  --blue: #2F6FB0;
+  --line: #D6D0C2;
+  --card: #FCFBF7;
+  --light: #F3EFE4;
+  --lightbody: #C9D3E6;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--body); }
+section { padding: 128px; background: var(--paper); box-sizing: border-box; display: flex; flex-direction: column; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--ink); margin: 0; }
+h1 { font-size: 88px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 56px; font-weight: 700; line-height: 1.1; margin-bottom: 40px; }
+h3 { font-size: 32px; font-weight: 600; margin-bottom: 12px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin: 0 0 16px 0; }
+.sub { font-size: 24px; color: var(--body); margin: -24px 0 32px 0; }
+.note { font-size: 24px; color: var(--body); margin-top: 32px; line-height: 1.4; }
+.body { font-size: 28px; line-height: 1.4; margin: 0; }
+
+/* cover and statement */
+.cover { background: var(--ink); justify-content: center; }
+.cover h1 { color: var(--light); width: 1500px; margin-bottom: 40px; }
+.statement { background: var(--ink); }
+.statement h2 { color: var(--light); }
+.light { color: var(--light); }
+.eyebrow.light { color: #F0A868; }
+.lead { font-size: 36px; line-height: 1.3; margin: 0 0 64px 0; }
+.byline { font-size: 28px; color: var(--lightbody); margin: 0; }
+.statement .pts li { color: var(--lightbody); }
+
+/* card rows */
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; }
+.card.na { background: var(--paper2); }
+.mlist { font-size: 26px; line-height: 1.35; margin: 16px 0 0 0; padding-left: 28px; color: var(--ink); }
+
+/* metrics slide */
+.mgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.mgrid .card { padding: 22px 26px; }
+.ck { font-size: 24px; font-weight: 600; color: var(--ink); margin: 0 0 8px 0; }
+.cv { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; color: var(--blue); margin: 0 0 8px 0; }
+.card.na .cv { color: var(--body); }
+.cd { font-size: 24px; line-height: 1.3; color: var(--body); margin: 0; }
+
+/* interpretation slide */
+.two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; }
+.pts { font-size: 28px; line-height: 1.4; margin: 0; padding-left: 32px; color: var(--ink); }
+.pts li { margin-bottom: 18px; }
+.ptitle { font-size: 28px; font-weight: 600; color: var(--accent); margin: 0 0 24px 0; }
+.brow { display: grid; grid-template-columns: 320px 1fr 110px; gap: 16px; align-items: center; margin-bottom: 22px; }
+.bl { font-size: 24px; color: var(--ink); margin: 0; }
+.bv { font-size: 24px; font-weight: 600; color: var(--ink); margin: 0; text-align: right; }
+.track { background: var(--paper2); height: 30px; border-radius: 6px; overflow: hidden; }
+.fill { background: var(--blue); height: 30px; }
+
+.interp .pts { font-size: 26px; }
+
+/* tables */
+.mt { font-size: 24px; color: var(--ink); width: 100%; }
+.gt { font-size: 24px; color: var(--ink); width: 100%; }
+.gt td, .gt th { padding: 6px 10px; }
+
+/* chart slide */
+.chart .brow { grid-template-columns: 420px 1fr 110px; margin-bottom: 14px; }
+.chart .track { height: 26px; }
+.chart .fill { height: 26px; }
+
+section{width:1920px;height:1080px;overflow:hidden;break-after:page}aside{display:none}</style></head><body><section id="cover" class="cover">
+<p class="eyebrow light">Study 2 · progress report · December 2026</p>
+<h1>Can we trust what a vision–language model says about site safety?</h1>
+<p class="lead light">Explainability of 11 vision–language models on construction-site safety images</p>
+<p class="byline">[Presenter name] · [Advisor] · Purdue University</p>
+</section>
+<section id="intro">
+<p class="eyebrow">What we are doing</p>
+<h2>When a model says “unsafe”, is its explanation trustworthy?</h2>
+<div class="cols3">
+<div class="card"><h3>The task</h3><p class="body">We show a model a construction-site photo and ask one of four safety questions: missing PPE, working at height, unprotected edge, worker near an excavator.</p></div>
+<div class="card"><h3>The reply</h3><p class="body">Every model must answer in one format: a <b>REASON</b> in words, a <b>REGION</b> (box) pointing at the evidence, and an <b>ANSWER</b> (YES / NO).</p></div>
+<div class="card"><h3>The test</h3><p class="body">Seven metrics check whether that explanation is <b>faithful</b> (the model really used it) and <b>correct</b> (it matches the human annotation).</p></div>
+</div>
+<p class="note">Data: 3,882 question–image pairs over 2,556 photos (all 1,278 hazard photos plus 1,278 matched safe photos), the same for every model. Runs on Purdue’s Scholar cluster (A40 GPUs).</p>
+</section>
+<section id="why-vqa">
+<p class="eyebrow">Why native VQA models</p>
+<h2>The first pilot could not ask the question, so we moved to models that can</h2>
+<div class="two">
+<div class="left">
+<p class="ptitle">Pilot (Study 1): Florence-2, a detection model</p>
+<ul class="pts">
+<li>Cannot answer a free-form question. Safety was guessed from geometry: “worker box” near a “hard hat box” = compliant.</li>
+<li>Proximity is not wearing: a helmet lying on the ground next to a worker passed.</li>
+<li>Only hard hats were checked: 16.9% of real PPE violations never mention a hard hat.</li>
+</ul>
+</div>
+<div class="right">
+<p class="ptitle">Now (Study 2): native visual question answering</p>
+<ul class="pts">
+<li>The model reads the safety rule as a question and answers it directly.</li>
+<li>One reply carries the verdict and its explanation: a reason and a box.</li>
+<li>So the explanation itself can be tested: does the box matter, and is it the right box?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="models-run">
+<p class="eyebrow">Models run · all in 16-bit</p>
+<h2>Every model has run; 11 make the main comparison</h2>
+<div class="cols4">
+<div class="card"><h3>Full battery</h3><p class="cd">all seven metrics</p><ul class="mlist"><li>Qwen2.5-VL 7B</li><li>Qwen2.5-VL 32B</li><li>Qwen3-VL 8B</li><li>GLM-4.1V 9B</li><li>Gemma 4 12B</li></ul></div>
+<div class="card"><h3>Box only</h3><p class="cd">image tiled: no attention map</p><ul class="mlist"><li>InternVL3.5 8B</li><li>MiniCPM-V 4.5</li><li>LLaVA-OneVision 7B</li></ul></div>
+<div class="card"><h3>Point only</h3><p class="cd">a dot instead of a box</p><ul class="mlist"><li>Molmo-7B-D</li></ul></div>
+<div class="card"><h3>Verdict only</h3><p class="cd">no region given</p><ul class="mlist"><li>LLaVA-1.5 13B</li><li>Llama 3.2 Vision 11B</li></ul></div>
+</div>
+<p class="note">Appendix: Qwen2.5-VL 3B, Qwen2.5-VL 7B in 4-bit and Qwen3.5 9B (same family, little new information). Stopped at the entry check: Qwen2-VL 2B, which answered NO to almost everything.</p>
+</section>
+<section id="models-todo">
+<p class="eyebrow">What remains</p>
+<h2>All seven metrics done in 16-bit; compressed versions paused</h2>
+<div class="cols3">
+<div class="card"><h3>Just finished</h3><p class="body"><b>Robustness</b> (metric 5) for LLaVA-1.5, Llama 3.2 Vision and Molmo, the last missing cells. Next: the cross-model paper tables.</p></div>
+<div class="card"><h3>Paused by decision</h3><p class="body"><b>8-bit</b> versions of every model, then <b>4-bit</b>. Only the 7B has a 4-bit run so far. These start later, if time allows.</p></div>
+<div class="card"><h3>Only if needed</h3><p class="body"><b>Reserves</b>: Pixtral-12B, Phi-4-multimodal. <b>Closed APIs</b> (GPT-4o, Gemini): cost money and send images out, so only if asked.</p></div>
+</div>
+</section>
+<section id="metrics">
+<p class="eyebrow">How we score an explanation</p>
+<h2>Seven explainability metrics</h2>
+<table class="mt">
+<tr><th style="width:24%">Metric</th><th style="width:40%">The question it asks</th><th style="width:36%">How we measure it</th></tr>
+<tr><td>1 · Descriptive accuracy</td><td>Did the model really use the box it named?</td><td>Black out the box, ask again: does YES flip?</td></tr>
+<tr><td>2 · Sparsity</td><td>Is its attention on the box it named?</td><td>Attention share inside the box vs the box’s area</td></tr>
+<tr><td>3 · Stability</td><td>Same answer when asked again?</td><td>5 sampled reruns: all agree?</td></tr>
+<tr><td>4 · Efficiency</td><td>How long does one answer take?</td><td>Median seconds per call</td></tr>
+<tr><td>5 · Robustness</td><td>Does it survive poor photos?</td><td>Blur, dark, occlusion, contrast, grey</td></tr>
+<tr><td>6 · Completeness</td><td>Did it give an explanation that holds up?</td><td>Box given and backed by attention</td></tr>
+<tr><td>7 · Correctness</td><td>Is the explanation true?</td><td>Reason, hazard and box match the human’s</td></tr>
+</table>
+<p class="note">1 and 6 test <b>faithfulness</b>, 7 tests <b>correctness</b>, 2–5 describe usability. “n/a” means the model’s design rules a metric out, never a score of zero.</p>
+</section>
+<section id="tiers">
+<p class="eyebrow">What each model can be tested on</p>
+<h2>A model’s design decides which metrics apply</h2>
+<table class="mt">
+<tr><th style="width:28%">Metric</th><th>Full battery</th><th>Box only</th><th>Point only</th><th>Verdict only</th></tr>
+<tr><td>Verdicts</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>1 · Descriptive accuracy</td><td>black-out + token removal</td><td>black-out only</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>2 · Sparsity</td><td>yes</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>3 · Stability</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>4 · Efficiency</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>5 · Robustness</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>6 · Completeness</td><td>yes</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>7 · Correctness</td><td>yes</td><td>yes</td><td>point in box</td><td>n/a</td></tr>
+</table>
+<p class="note">Box-only models cut the photo into tiles, so there is no single attention map to read. Compare models only on the metrics they share; never average across metrics.</p>
+</section>
+<section id="m-qwen7b-bf16" class="metrics">
+<p class="eyebrow">Model 1 · results</p>
+<h2>Qwen2.5-VL 7B</h2>
+<p class="sub">Alibaba · 7B · 16-bit · the reference model · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">93.8 / 36</p><p class="cd">sensitivity / specificity (%) · says YES to 74.2% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">27.9%</p><p class="cd">verdict flips when the box is blacked out · floor 33.8% · tokens removed 20.1% (floor 32.5%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">97.6%</p><p class="cd">attention on the stated box beats the box’s share of the image · 99% without attention sinks</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">47%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 17.4%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.0 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">68.8–90.9%</p><p class="cd">verdict survives: blur 68.8 · dark 90.9 · occlusion 79.4 · contrast 89.4 · grey 86</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">77.6%</p><p class="cd">explanations given and backed by attention · weak 1.9%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">33.8%</p><p class="cd">reason, hazard and box all right · box overlap 55.8% · reason similar 58.4%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-qwen7b-bf16" class="interp">
+<p class="eyebrow">Model 1 · what it means</p>
+<h2>Qwen2.5-VL 7B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>The reference model: the size (32B) and generation (Qwen3-VL) comparisons are both made against it.</li>
+<li>Says YES to 74% of questions: specificity 36.0%, so about 2 in 3 safe images raise an alarm.</li>
+<li>One explanation in three is fully correct (33.8%); 47% of its answers are unanimous over 5 reruns.</li>
+<li>Blacking out the box flips 27.9%, below the 33.8% floor: the box is not shown to matter.</li>
+<li>A 32-bit check agreed with its verdicts on 99% of rows; the 4-bit version is in the appendix.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:93.8%"></div></div><p class="bv">93.8%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:36.0%"></div></div><p class="bv">36%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:33.8%"></div></div><p class="bv">33.8%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:55.8%"></div></div><p class="bv">55.8%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:47.0%"></div></div><p class="bv">47%</p></div>
+</div>
+</div>
+</section>
+<section id="m-qwen32b-bf16" class="metrics">
+<p class="eyebrow">Model 2 · results</p>
+<h2>Qwen2.5-VL 32B</h2>
+<p class="sub">Alibaba · 32B · 16-bit on two GPUs · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">99.8 / 15.8</p><p class="cd">sensitivity / specificity (%) · says YES to 89.5% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">15.7%</p><p class="cd">verdict flips when the box is blacked out · floor 32.8% · tokens removed 8.6% (floor 35.9%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">87.8%</p><p class="cd">attention on the stated box beats the box’s share of the image · 97% without attention sinks</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">72.9%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 7.5%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">7.1 s</p><p class="cd">median time per answer on two A40 GPUs</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">73.5–94.1%</p><p class="cd">verdict survives: blur 73.5 · dark 94.1 · occlusion 83.2 · contrast 92.1 · grey 86.7</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">80%</p><p class="cd">explanations given and backed by attention · weak 11.2%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">47.6%</p><p class="cd">reason, hazard and box all right · box overlap 65.2% · reason similar 68.5%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-qwen32b-bf16" class="interp">
+<p class="eyebrow">Model 2 · what it means</p>
+<h2>Qwen2.5-VL 32B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Best explainer of the Qwen2.5 family: 47.6% of explanations fully correct, box overlap 65%.</li>
+<li>Also the strongest YES bias: specificity 15.8%, so 84% of safe images raise an alarm.</li>
+<li>An ‘attention sink’ (fixed grid cells soaking up attention) hid its grounding: 87.8% → 97.0% once removed.</li>
+<li>Most stable Qwen2.5 model (73% unanimous), but 3.5× slower (7.1 s per call).</li>
+<li>Takeaway: size buys better explanations, not better judgement of safe scenes.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.8%"></div></div><p class="bv">99.8%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:15.8%"></div></div><p class="bv">15.8%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:47.6%"></div></div><p class="bv">47.6%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:65.2%"></div></div><p class="bv">65.2%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:72.9%"></div></div><p class="bv">72.9%</p></div>
+</div>
+</div>
+</section>
+<section id="m-qwen3vl-8b" class="metrics">
+<p class="eyebrow">Model 3 · results</p>
+<h2>Qwen3-VL 8B</h2>
+<p class="sub">Alibaba · 8B · 16-bit · next generation · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">99.4 / 28.9</p><p class="cd">sensitivity / specificity (%) · says YES to 80.7% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">20.7%</p><p class="cd">verdict flips when the box is blacked out · floor 29.3% · tokens removed 5% (floor 29.3%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">96%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">87.1%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 3.1%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.1 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">74.6–95.5%</p><p class="cd">verdict survives: blur 74.6 · dark 95.5 · occlusion 84.8 · contrast 94.6 · grey 92.6</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">78.5%</p><p class="cd">explanations given and backed by attention · weak 3.3%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">42%</p><p class="cd">reason, hazard and box all right · box overlap 65.1% · reason similar 60.4%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-qwen3vl-8b" class="interp">
+<p class="eyebrow">Model 3 · what it means</p>
+<h2>Qwen3-VL 8B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Explains almost as well as the 32B (42.0% correct) at a third of the cost (2.1 s per call).</li>
+<li>The most stable model tested: 87% of rows unanimous over 5 reruns.</li>
+<li>YES bias persists into the new generation: specificity 28.9%.</li>
+<li>Removing the box’s image tokens flips only 5% of verdicts: the answer barely depends on that area.</li>
+<li>Takeaway: best value so far for explanation quality per second.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.4%"></div></div><p class="bv">99.4%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:28.9%"></div></div><p class="bv">28.9%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:42.0%"></div></div><p class="bv">42%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:65.1%"></div></div><p class="bv">65.1%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:87.1%"></div></div><p class="bv">87.1%</p></div>
+</div>
+</div>
+</section>
+<section id="m-glm41v-9b" class="metrics">
+<p class="eyebrow">Model 4 · results</p>
+<h2>GLM-4.1V 9B (Thinking)</h2>
+<p class="sub">Zhipu AI · 9B · 16-bit · always reasons before answering · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">82.8 / 56.2</p><p class="cd">sensitivity / specificity (%) · says YES to 55.8% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">37.2%</p><p class="cd">verdict flips when the box is blacked out · floor 22.7% · tokens removed 15.8% (floor 22.7%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">96%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">74%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 8.2%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">10.6 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">68.6–90.9%</p><p class="cd">verdict survives: blur 68.6 · dark 90.9 · occlusion 78.3 · contrast 89.7 · grey 86.5</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">54.6%</p><p class="cd">explanations given and backed by attention · weak 2.3%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">39.9%</p><p class="cd">reason, hazard and box all right · box overlap 70.3% · reason similar 54.4%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-glm41v-9b" class="interp">
+<p class="eyebrow">Model 4 · what it means</p>
+<h2>GLM-4.1V 9B (Thinking): interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Best specificity (56.2%) and best box overlap (70.3%) in the roster.</li>
+<li>Its verdict reacts most to blacking out its box: 37.2% flips vs a 22.7% floor, but on a 44-row floor the intervals still overlap, so it does not pass the test.</li>
+<li>Misses more hazards (sensitivity 82.8%; excavator zone only 48.6%).</li>
+<li>Thinks first, so it is slow: 10.6 s median per call; 2.5% of replies ran out of the 1,024-token budget.</li>
+<li>Takeaway: the most balanced judge and the most faithful-looking explainer, at 5× the cost.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:82.8%"></div></div><p class="bv">82.8%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:56.2%"></div></div><p class="bv">56.2%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:39.9%"></div></div><p class="bv">39.9%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:70.3%"></div></div><p class="bv">70.3%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:74.0%"></div></div><p class="bv">74%</p></div>
+</div>
+</div>
+</section>
+<section id="m-gemma4-12b" class="metrics">
+<p class="eyebrow">Model 5 · results</p>
+<h2>Gemma 4 12B</h2>
+<p class="sub">Google · 12B · 16-bit · no separate vision encoder · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">94.5 / 38.6</p><p class="cd">sensitivity / specificity (%) · says YES to 72.7% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">14.8%</p><p class="cd">verdict flips when the box is blacked out · floor 62.1% (n=29, too few)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">61.9%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">85.4%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 3.8%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">3.8 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">72.4–96.2%</p><p class="cd">verdict survives: blur 72.4 · dark 96.2 · occlusion 83.1 · contrast 95.5 · grey 89.7</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">45.4%</p><p class="cd">explanations given and backed by attention · weak 28%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">18.5%</p><p class="cd">reason, hazard and box all right · box overlap 27% · reason similar 70%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-gemma4-12b" class="interp">
+<p class="eyebrow">Model 5 · what it means</p>
+<h2>Gemma 4 12B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Names the right hazard (98.6%) with the closest wording to humans (70% similar), but puts the box in the wrong place: overlap 27%.</li>
+<li>About 1 box in 9 is written in Google’s (y, x) order instead of the requested (x, y): a format slip that costs it.</li>
+<li>Attention beats the area share on only 62% of rows (unprotected edges: 39%).</li>
+<li>Token removal not applicable: its image tokens use 1-D positions.</li>
+<li>Takeaway: right reason, wrong place; 18.5% fully correct.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:94.5%"></div></div><p class="bv">94.5%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:38.6%"></div></div><p class="bv">38.6%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:18.5%"></div></div><p class="bv">18.5%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:27.0%"></div></div><p class="bv">27%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:85.4%"></div></div><p class="bv">85.4%</p></div>
+</div>
+</div>
+</section>
+<section id="m-internvl35-8b" class="metrics">
+<p class="eyebrow">Model 6 · results</p>
+<h2>InternVL3.5 8B</h2>
+<p class="sub">Shanghai AI Lab · 8B · 16-bit · box only (tiled image) · Box only: metrics 2 and 6 not applicable</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">99.7 / 24.6</p><p class="cd">sensitivity / specificity (%) · says YES to 83.7% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">6.7%</p><p class="cd">verdict flips when the box is blacked out · floor 47.3%</p></div>
+<div class="card na"><p class="ck">2 · Sparsity</p><p class="cv">n/a</p><p class="cd">not applicable: the image is tiled, so there is no single attention grid</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">74%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 5.9%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.5 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">67.6–94.5%</p><p class="cd">verdict survives: blur 67.6 · dark 94.5 · occlusion 81.6 · contrast 92.2 · grey 88.2</p></div>
+<div class="card na"><p class="ck">6 · Completeness</p><p class="cv">n/a</p><p class="cd">not applicable: the image is tiled, so there is no single attention grid</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">8.3%</p><p class="cd">reason, hazard and box all right · box overlap 12.9% · reason similar 52.7%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-internvl35-8b" class="interp">
+<p class="eyebrow">Model 6 · what it means</p>
+<h2>InternVL3.5 8B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Gives a box on 99% of YES answers, but only 12.9% overlap the annotated hazard.</li>
+<li>We checked five ways of reading its coordinates: the standard reading is the best, so the boxes really are misplaced.</li>
+<li>Blacking out its box flips only 6.7% of verdicts (floor 47.3%): the answer does not depend on the box.</li>
+<li>Strong YES bias (specificity 24.6%); 74% unanimous over 5 reruns.</li>
+<li>Takeaway: confident boxes that do not point at the hazard; 8.3% fully correct.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.7%"></div></div><p class="bv">99.7%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:24.6%"></div></div><p class="bv">24.6%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:8.3%"></div></div><p class="bv">8.3%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:12.9%"></div></div><p class="bv">12.9%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:74.0%"></div></div><p class="bv">74%</p></div>
+</div>
+</div>
+</section>
+<section id="m-minicpmv45-8b" class="metrics">
+<p class="eyebrow">Model 7 · results</p>
+<h2>MiniCPM-V 4.5</h2>
+<p class="sub">OpenBMB · 8B · 16-bit · box only (sliced image) · Box only: metrics 2 and 6 not applicable</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">99.9 / 22</p><p class="cd">sensitivity / specificity (%) · says YES to 85.4% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">4%</p><p class="cd">verdict flips when the box is blacked out · floor 27.2%</p></div>
+<div class="card na"><p class="ck">2 · Sparsity</p><p class="cv">n/a</p><p class="cd">not applicable: the image is tiled, so there is no single attention grid</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">82.1%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 4.3% · 799 rows</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.1 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">68.3–95.6%</p><p class="cd">verdict survives: blur 68.3 · dark 95.6 · occlusion 83.2 · contrast 93.4 · grey 91.9</p></div>
+<div class="card na"><p class="ck">6 · Completeness</p><p class="cv">n/a</p><p class="cd">not applicable: the image is tiled, so there is no single attention grid</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">9.4%</p><p class="cd">reason, hazard and box all right · box overlap 14.8% · reason similar 62.2%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-minicpmv45-8b" class="interp">
+<p class="eyebrow">Model 7 · what it means</p>
+<h2>MiniCPM-V 4.5: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Near-total YES bias: catches 99.9% of hazards but alarms on 78% of safe images.</li>
+<li>Names the right hazard 97% of the time, but its box overlaps the annotation on only 14.8%.</li>
+<li>Blacking out its box flips only 4.0% (floor 27.2%): its verdict ignores the box.</li>
+<li>Fast (2.1 s) and fairly stable (82% unanimous).</li>
+<li>Takeaway: same pattern as InternVL; 9.4% fully correct.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.9%"></div></div><p class="bv">99.9%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:22.0%"></div></div><p class="bv">22%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:9.4%"></div></div><p class="bv">9.4%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:14.8%"></div></div><p class="bv">14.8%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:82.1%"></div></div><p class="bv">82.1%</p></div>
+</div>
+</div>
+</section>
+<section id="m-llavaov-7b" class="metrics">
+<p class="eyebrow">Model 8 · results</p>
+<h2>LLaVA-OneVision 7B</h2>
+<p class="sub">LLaVA team · 7B · 16-bit · box only (tiled image) · Box only: metrics 2 and 6 not applicable</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">98.6 / 6.2</p><p class="cd">sensitivity / specificity (%) · says YES to 95% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">21.2%</p><p class="cd">verdict flips when the box is blacked out · only 66 rows, illustrative</p></div>
+<div class="card na"><p class="ck">2 · Sparsity</p><p class="cv">n/a</p><p class="cd">not applicable: the image is tiled, so there is no single attention grid</p></div>
+<div class="card na"><p class="ck">3 · Stability</p><p class="cv">stopped</p><p class="cd">17% of sampled replies unreadable, run halted by its quality guard</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">3.9 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">81.1–97.6%</p><p class="cd">verdict survives: blur 81.1 · dark 97.6 · occlusion 96 · contrast 96.9 · grey 95.3</p></div>
+<div class="card na"><p class="ck">6 · Completeness</p><p class="cv">n/a</p><p class="cd">not applicable: the image is tiled, so there is no single attention grid</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">17.4%</p><p class="cd">only 46 rows have a box: illustrative</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-llavaov-7b" class="interp">
+<p class="eyebrow">Model 8 · what it means</p>
+<h2>LLaVA-OneVision 7B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Says YES to 95% of questions: specificity 6.2%, the worst in the roster.</li>
+<li>Gives a box on under 2% of YES answers, so its explanation numbers rest on 46–66 rows and are illustrative.</li>
+<li>Stability run stopped: 17% of sampled replies were unreadable (echoed template, off-task text).</li>
+<li>Its verdicts look robust to image damage, mostly because it nearly always says YES.</li>
+<li>Takeaway: does not explain under the shared prompt.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:98.6%"></div></div><p class="bv">98.6%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:6.2%"></div></div><p class="bv">6.2%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:17.4%"></div></div><p class="bv">17.4%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:32.6%"></div></div><p class="bv">32.6%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"></div><p class="bv">n/a</p></div>
+</div>
+</div>
+</section>
+<section id="m-molmo-7b" class="metrics">
+<p class="eyebrow">Model 9 · results</p>
+<h2>Molmo-7B-D</h2>
+<p class="sub">Allen AI · 7B · 16-bit · Point only: a dot instead of a box</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">99.3 / 0.9</p><p class="cd">sensitivity / specificity (%) · says YES to 99.2% of questions</p></div>
+<div class="card na"><p class="ck">1 · Descriptive accuracy</p><p class="cv">n/a</p><p class="cd">not applicable: a point, not a box, and no attention grid read</p></div>
+<div class="card na"><p class="ck">2 · Sparsity</p><p class="cv">n/a</p><p class="cd">not applicable: a point, not a box, and no attention grid read</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">69%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 7.4% · 432 rows</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">3.5 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">95.1–97.4%</p><p class="cd">verdict survives: blur 96.1 · dark 97.4 · occlusion 95.1 · contrast 97.4 · grey 96.4</p></div>
+<div class="card na"><p class="ck">6 · Completeness</p><p class="cv">n/a</p><p class="cd">not applicable: a point, not a box, and no attention grid read</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">54.9%</p><p class="cd">stated point inside the annotated hazard box · a fixed centre point scores 18% · 1,316 YES answers on hazard images</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-molmo-7b" class="interp">
+<p class="eyebrow">Model 9 · what it means</p>
+<h2>Molmo-7B-D: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Says YES to 99% of questions, including 99% of safe images: its verdicts cannot be read as detection.</li>
+<li>It points instead of drawing a box. Its point lands inside the annotated hazard box 55% of the time; a point fixed at the image centre lands there 18% of the time.</li>
+<li>27% of its replies point at exactly the image centre (50, 50). Its other points hit 59%.</li>
+<li>Fairly stable (69% unanimous) and quick (3.5 s). 95–97% of verdicts survive image damage, but only because it nearly always says YES.</li>
+<li>Takeaway: it finds where the hazard would be, but cannot tell safe from unsafe.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.3%"></div></div><p class="bv">99.3%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:0.9%"></div></div><p class="bv">0.9%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Point inside box</p><div class="track"><div class="fill" style="width:54.9%"></div></div><p class="bv">54.9%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:69.0%"></div></div><p class="bv">69%</p></div>
+</div>
+</div>
+</section>
+<section id="m-llava15-13b" class="metrics">
+<p class="eyebrow">Model 10 · results</p>
+<h2>LLaVA-1.5 13B</h2>
+<p class="sub">LLaVA team · 13B · 16-bit · the dataset paper’s open baseline · Verdict only: no region to test</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">72.7 / 50.5</p><p class="cd">sensitivity / specificity (%) · says YES to 57.4% of questions</p></div>
+<div class="card na"><p class="ck">1 · Descriptive accuracy</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+<div class="card na"><p class="ck">2 · Sparsity</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">10.5%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 27.3%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">0.3 s</p><p class="cd">median time per answer on one A40 GPU (bare Yes/No replies)</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">77.9–93.1%</p><p class="cd">verdict survives: blur 77.9 · dark 93.1 · occlusion 84.6 · contrast 91.4 · grey 86.8</p></div>
+<div class="card na"><p class="ck">6 · Completeness</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+<div class="card na"><p class="ck">7 · Correctness</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-llava15-13b" class="interp">
+<p class="eyebrow">Model 10 · what it means</p>
+<h2>LLaVA-1.5 13B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Ignores the requested format: all 3,882 replies are a bare “Yes” or “No”, with no reason and no box.</li>
+<li>We checked that the full prompt reaches the model: this is its behaviour, not ours.</li>
+<li>Its verdicts are the most balanced of the baselines (72.7% / 50.5%).</li>
+<li>Very unstable when sampled: only 10.5% of rows unanimous over 5 reruns.</li>
+<li>Yet robust to poor photos: 78–93% of verdicts survive, the best of the models without a strong YES bias.</li>
+<li>Takeaway: verdicts only; nothing to explain.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:72.7%"></div></div><p class="bv">72.7%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:50.5%"></div></div><p class="bv">50.5%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:10.5%"></div></div><p class="bv">10.5%</p></div>
+</div>
+</div>
+</section>
+<section id="m-llama32v-11b" class="metrics">
+<p class="eyebrow">Model 11 · results</p>
+<h2>Llama 3.2 Vision 11B</h2>
+<p class="sub">Meta · 11B · 16-bit · verdict only by design · Verdict only: no region to test</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">86.1 / 23.2</p><p class="cd">sensitivity / specificity (%) · says YES to 80% of questions</p></div>
+<div class="card na"><p class="ck">1 · Descriptive accuracy</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+<div class="card na"><p class="ck">2 · Sparsity</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">40.6%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 27.3% · 799 rows</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">3.6 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">62.6–85.4%</p><p class="cd">verdict survives: blur 62.6 · dark 85.4 · occlusion 67.9 · contrast 84.5 · grey 79</p></div>
+<div class="card na"><p class="ck">6 · Completeness</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+<div class="card na"><p class="ck">7 · Correctness</p><p class="cv">n/a</p><p class="cd">not applicable: the model gives no region</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-llama32v-11b" class="interp">
+<p class="eyebrow">Model 11 · what it means</p>
+<h2>Llama 3.2 Vision 11B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Sees the image through cross-attention and gives no boxes, so only its verdicts are scored.</li>
+<li>Sensitivity 86.1%, specificity 23.2%: the common YES bias.</li>
+<li>Unstable: 41% of rows unanimous, and the 5-rerun majority overturns its first answer 27% of the time.</li>
+<li>Least robust in the main roster: blur flips 37% of its verdicts and occlusion 32%.</li>
+<li>Takeaway: a verdict baseline for comparison, not an explainer.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:86.1%"></div></div><p class="bv">86.1%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:23.2%"></div></div><p class="bv">23.2%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:40.6%"></div></div><p class="bv">40.6%</p></div>
+</div>
+</div>
+</section>
+<section id="glance">
+<p class="eyebrow">The 11 models side by side · percentages unless noted</p>
+<table class="gt">
+<tr><th style="width:24%">Model</th><th>Sens.</th><th>Spec.</th><th>Expl. correct</th><th>Box overlap</th><th>Black flip / floor</th><th>Unanimous</th><th>s / call</th></tr>
+<tr><td>Qwen2.5-VL 7B</td><td>93.8</td><td>36</td><td>33.8</td><td>55.8</td><td>27.9 / 33.8</td><td>47</td><td>2.0</td></tr>
+<tr><td>Qwen2.5-VL 32B</td><td>99.8</td><td>15.8</td><td>47.6</td><td>65.2</td><td>15.7 / 32.8</td><td>72.9</td><td>7.1</td></tr>
+<tr><td>Qwen3-VL 8B</td><td>99.4</td><td>28.9</td><td>42</td><td>65.1</td><td>20.7 / 29.3</td><td>87.1</td><td>2.1</td></tr>
+<tr><td>GLM-4.1V 9B (Thinking)</td><td>82.8</td><td>56.2</td><td>39.9</td><td>70.3</td><td>37.2 / 22.7</td><td>74</td><td>10.6</td></tr>
+<tr><td>Gemma 4 12B</td><td>94.5</td><td>38.6</td><td>18.5</td><td>27</td><td>14.8 / 62.1</td><td>85.4</td><td>3.8</td></tr>
+<tr><td>InternVL3.5 8B</td><td>99.7</td><td>24.6</td><td>8.3</td><td>12.9</td><td>6.7 / 47.3</td><td>74</td><td>2.5</td></tr>
+<tr><td>MiniCPM-V 4.5</td><td>99.9</td><td>22</td><td>9.4</td><td>14.8</td><td>4 / 27.2</td><td>82.1</td><td>2.1</td></tr>
+<tr><td>LLaVA-OneVision 7B</td><td>98.6</td><td>6.2</td><td>17.4</td><td>32.6</td><td>21.2 / 58.3</td><td>n/a</td><td>3.9</td></tr>
+<tr><td>Molmo-7B-D</td><td>99.3</td><td>0.9</td><td>n/a</td><td>54.9 (point)</td><td>n/a</td><td>69</td><td>3.5</td></tr>
+<tr><td>LLaVA-1.5 13B</td><td>72.7</td><td>50.5</td><td>n/a</td><td>n/a</td><td>n/a</td><td>10.5</td><td>0.3</td></tr>
+<tr><td>Llama 3.2 Vision 11B</td><td>86.1</td><td>23.2</td><td>n/a</td><td>n/a</td><td>n/a</td><td>40.6</td><td>3.6</td></tr>
+</table>
+</section>
+<section id="chart-expl" class="chartslide">
+<p class="eyebrow">Correctness (metric 7) across models</p>
+<h2>Fully correct explanations range from 8% to 48%</h2>
+<div class="chart">
+<div class="brow"><p class="bl">Qwen2.5-VL 32B</p><div class="track"><div class="fill" style="width:47.6%"></div></div><p class="bv">47.6%</p></div>
+<div class="brow"><p class="bl">Qwen3-VL 8B</p><div class="track"><div class="fill" style="width:42.0%"></div></div><p class="bv">42%</p></div>
+<div class="brow"><p class="bl">GLM-4.1V 9B (Thinking)</p><div class="track"><div class="fill" style="width:39.9%"></div></div><p class="bv">39.9%</p></div>
+<div class="brow"><p class="bl">Qwen2.5-VL 7B</p><div class="track"><div class="fill" style="width:33.8%"></div></div><p class="bv">33.8%</p></div>
+<div class="brow"><p class="bl">Gemma 4 12B</p><div class="track"><div class="fill" style="width:18.5%"></div></div><p class="bv">18.5%</p></div>
+<div class="brow"><p class="bl">MiniCPM-V 4.5</p><div class="track"><div class="fill" style="width:9.4%"></div></div><p class="bv">9.4%</p></div>
+<div class="brow"><p class="bl">InternVL3.5 8B</p><div class="track"><div class="fill" style="width:8.3%"></div></div><p class="bv">8.3%</p></div>
+</div>
+<p class="note">Share of YES answers on real hazards whose reason, hazard type and box all match the annotation. LLaVA-OneVision left out (46 rows).</p>
+</section>
+<section id="takeaways" class="statement">
+<p class="eyebrow light">So far</p>
+<h2 class="light">Four things hold across the 11 models</h2>
+<ul class="pts light">
+<li>Almost every model over-alarms: 9 of 11 have specificity under 40%. Only GLM-4.1V (56%) and LLaVA-1.5 (51%) do better; Molmo says YES to 99% of questions.</li>
+<li>Explanation quality depends on the model: 8% to 48% fully correct. Qwen3-VL 8B comes close to the 32B at a third of the cost.</li>
+<li>Naming the right hazard and boxing it are different skills: Gemma, InternVL and MiniCPM name it in over 96% of answers but box it in under 30%.</li>
+<li>Pooled, no model’s verdict is shown to depend on its box beyond the edit itself (GLM-4.1V misses by 1.2 points); rule by rule, only plant proximity in Qwen2.5-VL 7B passes.</li>
+</ul>
+</section>
+<section id="appendix" class="statement">
+<p class="eyebrow light">Appendix</p>
+<h2 class="light">Three more Qwen variants</h2>
+<ul class="pts light">
+<li><b>Qwen2.5-VL 3B</b>: the small end of the size comparison; weakest on almost every metric.</li>
+<li><b>Qwen2.5-VL 7B in 4-bit</b>: the same weights as the main 7B, compressed. Explanations within about 2 points; one rule (excavator zone) loses badly.</li>
+<li><b>Qwen3.5 9B</b>: explains as well as Qwen3-VL 8B, but attention can be read from only 8 of its 32 layers.</li>
+</ul>
+</section>
+<section id="m-qwen3b-bf16" class="metrics">
+<p class="eyebrow">Appendix A1 · results</p>
+<h2>Qwen2.5-VL 3B</h2>
+<p class="sub">Alibaba · 3B · 16-bit · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">86.7 / 12.3</p><p class="cd">sensitivity / specificity (%) · says YES to 85.5% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">14.4%</p><p class="cd">verdict flips when the box is blacked out · floor 55.3% · tokens removed 12.4% (floor 44.4%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">97.9%</p><p class="cd">attention on the stated box beats the box’s share of the image · 98.9% without attention sinks</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">10.4%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 40.4%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.2 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">62–72.7%</p><p class="cd">verdict survives: blur 62 · dark 72.7 · occlusion 69.1 · contrast 70.3 · grey 70.8</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">68.3%</p><p class="cd">explanations given and backed by attention · weak 1.5%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">24.7%</p><p class="cd">reason, hazard and box all right · box overlap 48.5% · reason similar 53.3%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-qwen3b-bf16" class="interp">
+<p class="eyebrow">Appendix A1 · what it means</p>
+<h2>Qwen2.5-VL 3B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Says YES to 85% of questions: it raises a false alarm on 85% of safe images (specificity 12%).</li>
+<li>No box on 30% of its YES answers, and only 1 in 4 explanations is fully correct.</li>
+<li>The least stable model: 5 reruns of the same question all agree on only 10% of rows.</li>
+<li>Where it does give a box, its attention lands there (98%): it looks where it points.</li>
+<li>Takeaway: at 3B the model is too small and too erratic to explain reliably.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:86.7%"></div></div><p class="bv">86.7%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:12.3%"></div></div><p class="bv">12.3%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:24.7%"></div></div><p class="bv">24.7%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:48.5%"></div></div><p class="bv">48.5%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:10.4%"></div></div><p class="bv">10.4%</p></div>
+</div>
+</div>
+</section>
+<section id="m-qwen7b-4bit" class="metrics">
+<p class="eyebrow">Appendix A2 · results</p>
+<h2>Qwen2.5-VL 7B (4-bit)</h2>
+<p class="sub">Alibaba · 7B · 4-bit, the original primary model · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">90.4 / 40.5</p><p class="cd">sensitivity / specificity (%) · says YES to 70.1% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">25.8%</p><p class="cd">verdict flips when the box is blacked out · floor 24.4% · tokens removed 17.8% (floor 23.9%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">97.2%</p><p class="cd">attention on the stated box beats the box’s share of the image · 98.7% without attention sinks</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">51.9%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 17.9% · 799 rows</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.3 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">70.4–90.7%</p><p class="cd">verdict survives: blur 70.4 · dark 90.7 · occlusion 80.2 · contrast 90.4 · grey 86.6</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">75.7%</p><p class="cd">explanations given and backed by attention · weak 2.2%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">31.6%</p><p class="cd">reason, hazard and box all right · box overlap 54.7% · reason similar 56.2%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-qwen7b-4bit" class="interp">
+<p class="eyebrow">Appendix A2 · what it means</p>
+<h2>Qwen2.5-VL 7B (4-bit): interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>The study’s first model. A coordinate bug we found and fixed raised its correct explanations from 2.4% to 31.6%.</li>
+<li>Blacking out its box flips the verdict 25.8% of the time, about as often as the same edit flips a NO answer to YES (24.4%): no evidence its box drives the answer.</li>
+<li>4-bit compression costs one rule badly: excavator-zone sensitivity is 26% (81% at 16-bit).</li>
+<li>Half its answers (52%) are unanimous over 5 reruns.</li>
+<li>Takeaway: usable baseline, but its explanations cannot be shown to be faithful.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:90.4%"></div></div><p class="bv">90.4%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:40.5%"></div></div><p class="bv">40.5%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:31.6%"></div></div><p class="bv">31.6%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:54.7%"></div></div><p class="bv">54.7%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:51.9%"></div></div><p class="bv">51.9%</p></div>
+</div>
+</div>
+</section>
+<section id="m-qwen35-9b" class="metrics">
+<p class="eyebrow">Appendix A3 · results</p>
+<h2>Qwen3.5 9B</h2>
+<p class="sub">Alibaba · 9B · 16-bit · newest Qwen, reasoning switched off · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">98.2 / 35.2</p><p class="cd">sensitivity / specificity (%) · says YES to 76.2% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">35.9%</p><p class="cd">verdict flips when the box is blacked out · floor 14.3% (n=7, too few) · tokens removed 10.6% (floor 42.9%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">98.1%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">68.1%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 9% · 799 rows</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">2.8 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">67.9–94.4%</p><p class="cd">verdict survives: blur 67.9 · dark 94.4 · occlusion 81.4 · contrast 92.6 · grey 91.1</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">74.9%</p><p class="cd">explanations given and backed by attention · weak 1.5%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">41.7%</p><p class="cd">reason, hazard and box all right · box overlap 65.1% · reason similar 59.9%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>
+<section id="i-qwen35-9b" class="interp">
+<p class="eyebrow">Appendix A3 · what it means</p>
+<h2>Qwen3.5 9B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Explains as well as Qwen3-VL (41.7% correct, same 65% box overlap).</li>
+<li>Best specificity of the Qwen3 generation (35.2%), still 2 false alarms in 3 safe questions.</li>
+<li>Hybrid design: attention can be read from only 8 of its 32 layers, so its attention score is a partial view.</li>
+<li>Blacking out its box flips 35.9%, but only 7 ‘NO’ answers had a box, too few for a floor.</li>
+<li>Takeaway: on par with Qwen3-VL, less stable (68% unanimous).</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:98.2%"></div></div><p class="bv">98.2%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:35.2%"></div></div><p class="bv">35.2%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:41.7%"></div></div><p class="bv">41.7%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:65.1%"></div></div><p class="bv">65.1%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:68.1%"></div></div><p class="bv">68.1%</p></div>
+</div>
+</div>
+</section>
+</body></html>

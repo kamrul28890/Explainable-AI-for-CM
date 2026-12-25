@@ -2,7 +2,7 @@
 
 ### Explainability of 14 open vision–language models on construction-site hazard questions — Study 2 report
 
-*Draft v0.1, 2026-12-19. Written for the advisor and committee. Built from the outline in `study2_report_outline.md`.*
+*Draft v0.2, 2026-12-21. Written for the advisor and committee. Revised after the advisor's review (`report/advisor/2026-12-21_abdallah_review.md`): metrics renamed to match the E-XAI framework, per-rule results made primary with a macro average as the one-number summary, a direct difference test added to the faithfulness gate, an unconditional "detected and correctly explained" figure, and explanations on false alarms described.*
 *Markers: **[fig]** figure still to draw · **[cite]** reference to add · **[?]** a decision for the author.*
 *Source tags such as (s2_8) point to the engineering-log chapter `report/log/s2_8_*.tex` that holds the full record.*
 
@@ -10,9 +10,9 @@
 
 ## Abstract
 
-Vision–language models (VLMs) can look at a construction-site photograph, say whether a safety rule is broken, and explain why in a sentence, with a box around the spot. That makes them candidates for automated site inspection, but only if the explanation can be trusted. This report measures that trust. Fourteen open-weight VLMs answered the same 3,882 question–image pairs, drawn from 2,556 images of the ConstructionSite dataset and covering four hazard rules (PPE, fall protection, edge protection, plant proximity). Every reply was scored on seven explainability metrics: whether the model really used the region it named (descriptive accuracy), whether its attention sat on that region (sparsity), whether it gave the same answer when asked again (stability), cost (efficiency), survival under poor photographs (robustness), whether a supported explanation was given at all (completeness), and whether the explanation matched the human annotation (correctness).
+Vision–language models (VLMs) can look at a construction-site photograph, say whether a safety rule is broken, and explain why in a sentence, with a box around the spot. That makes them candidates for automated site inspection, but only if the explanation can be trusted. This report measures that trust. Fourteen open-weight VLMs answered the same 3,882 question–image pairs, drawn from 2,556 images of the ConstructionSite dataset and covering four hazard rules (PPE, fall protection, edge protection, plant proximity). Every reply was scored on seven explainability metrics: whether the model really used the region it named (descriptive accuracy), whether its attention sat on that region (attention–region agreement, with the Gini concentration of attention as sparsity), whether it gave the same answer when asked again (stability), cost (efficiency), survival under poor photographs (robustness), whether a region was given and supported by attention (explanation coverage), and whether the explanation matched the human annotation (correctness). Results are reported per rule first; one-number summaries are macro averages over the four rules, because pooled figures are three-quarters PPE.
 
-Three findings stand out. **(1) Almost every model is biased towards YES.** Sensitivity is 73–100%, but only two models reach 50% specificity. At the real hazard rate of 12.8%, at most about one alarm in five would be a true hazard. **(2) Models usually name the right hazard but often box the wrong place.** The hazard type is right in 94–100% of explanations, but only 8–48% of explanations are fully correct, and the box is the binding constraint. **(3) Stated regions are attended to but rarely causally used.** For four of the five models whose attention can be read, attention lands on the stated region in 88–98% of cases (Gemma 4: 62%). In every main model but one (GLM-4.1V), blacking the region out changes the verdict less often than the same edit changes a NO answer. Across the main models, only 2–18% of scored explanations are both correct and causally faithful. On none of the 11 main models does the PPE verdict collapse when colour is removed (89–100% of PPE "YES" verdicts survive greyscale), so the models do not rest on a hi-vis colour shortcut. The human annotations themselves are imperfect: an audit puts image-level disagreement with the reference at 11.9% [5.2, 19.9], and the annotation misses more plant-proximity violations than it marks.
+Three findings stand out. **(1) Almost every model is biased towards YES.** Sensitivity is 59–100% (macro average over rules), but only two models reach 50% specificity. At the real hazard rate of 12.8%, at most about one alarm in five would be a true hazard. **(2) Models usually name the right hazard but often box the wrong place.** The hazard type matches in 94–100% of explanations, close to ceiling by construction, but only 7–44% of explanations given on YES answers are fully correct (macro average over rules), and the box is the binding constraint. Counted over all hazard questions, whatever the model answered, a hazard is both detected and correctly explained 7–43% of the time by the models that give boxes (LLaVA-OneVision, which rarely does: 0.2%). **(3) Stated regions are attended to but rarely causally used.** For four of the five models whose attention can be read, attention lands on the stated region in 88–98% of cases (Gemma 4: 62%). Pooled over rules, in no model does blacking the region out change the verdict more often than the same edit changes a NO answer by the test specified in advance (non-overlapping intervals). GLM-4.1V comes closest: 37.2% against 22.7%, and a direct difference test, a stated deviation, puts its flips 14.5 points [1.7, 26.5] above the floor. Rule by rule, the test is passed for plant proximity in Qwen2.5-VL 7B (and, for its 4-bit version, fall protection). Across the main models, at most 2–18% of scored explanations are both correct and causally faithful, and these are upper bounds. On none of the 11 main models does the PPE verdict collapse when colour is removed (89–100% of PPE "YES" verdicts survive greyscale), so the models do not rest on a hi-vis colour shortcut. The human annotations themselves are imperfect: an audit puts image-level disagreement with the reference at 11.9% [5.2, 19.9], and the annotation misses more plant-proximity violations than it marks.
 
 ---
 
@@ -20,31 +20,31 @@ Three findings stand out. **(1) Almost every model is biased towards YES.** Sens
 
 **Question.** When a VLM says a construction scene is unsafe, is its stated reason (sentence + region) *true* (correctness) and *really used* (faithfulness)?
 
-**What was done.** One fixed prompt, parser and metric harness; 14 open VLMs (11 in the main comparison, 3 extra Qwen variants in an appendix, plus 1 that failed the entry gate); 3,882 question–image pairs; 12 pipeline stages; all runs on Purdue RCAC Scholar A40 GPUs in 16-bit precision; every threshold fixed before results were seen.
+**What was done.** One fixed prompt, parser and metric harness; 14 open VLMs (11 in the main comparison, 3 extra Qwen variants in an appendix, plus 1 that failed the entry gate); 3,882 question–image pairs; 12 pipeline stages; all runs on Purdue RCAC Scholar A40 GPUs in 16-bit precision; every threshold specified in advance in the design document.
 
-**Headline table (main roster, percent unless stated).** Full table in §4.12.
+**Headline table (main roster, percent unless stated).** Sensitivity, specificity and the two correctness columns are macro averages over the four rules (§3.10). Full table in §4.12.
 
-| Model | Sens. | Spec. | Explanation correct | Correct **and** faithful (black-out) | Attention on stated region | Unanimous over 5 reruns | s / answer |
-|---|---|---|---|---|---|---|---|
-| Qwen2.5-VL 7B | 93.8 | 36.0 | 33.8 | 18.3 | 97.6 | 47.0 | 2.0 |
-| Qwen2.5-VL 32B | 99.8 | 15.8 | **47.6** | 9.2 | 87.8 | 72.9 | 7.1 |
-| Qwen3-VL 8B | 99.4 | 28.9 | 42.0 | 13.5 | 96.0 | **87.1** | 2.1 |
-| GLM-4.1V 9B (Thinking) | 82.8 | **56.2** | 39.9 | 16.1 | 96.0 | 74.0 | 10.6 |
-| Gemma 4 12B | 94.5 | 38.6 | 18.5 | 5.1 | 61.9 | 85.4 | 3.8 |
-| InternVL3.5 8B | 99.7 | 24.6 | 8.3 | 1.8 | n/a | 74.0 | 2.5 |
-| MiniCPM-V 4.5 | 99.9 | 22.0 | 9.4 | 1.7 | n/a | 82.1 | 2.1 |
-| LLaVA-OneVision 7B | 98.6 | 6.2 | 17.4† | 6.5† | n/a | halted | 3.9 |
-| Molmo-7B-D | 99.3 | 0.9 | point in box 54.9 | n/a | n/a | 69.0 | 3.5 |
-| LLaVA-1.5 13B | 72.7 | 50.5 | n/a (no region) | n/a | n/a | 10.5 | 0.3 |
-| Llama 3.2 Vision 11B | 86.1 | 23.2 | n/a (no region) | n/a | n/a | 40.6 | 3.7 |
+| Model | Sens. | Spec. | Correct, given YES | Detected **and** correct | Correct **and** faithful (black-out) | Attention–region agreement | Unanimous over 5 reruns | s / answer |
+|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-VL 7B | 92.5 | 37.5 | 32.8 | 28.9 | 18.3 | 97.6 | 47.0 | 2.0 |
+| Qwen2.5-VL 32B | 99.6 | 15.9 | 42.8 | **42.5** | 9.2 | 87.8 | 72.9 | 7.1 |
+| Qwen3-VL 8B | 99.7 | 26.6 | 38.6 | 38.4 | 13.5 | 96.0 | **87.1** | 2.1 |
+| GLM-4.1V 9B (Thinking) | 79.8 | **57.9** | **44.2** | 32.6 | 16.1 | 96.0 | 74.0 | 10.6 |
+| Gemma 4 12B | 95.6 | 39.4 | 12.4 | 11.8 | 5.1 | 61.9 | 85.4 | 3.8 |
+| InternVL3.5 8B | 99.5 | 23.5 | 7.1 | 7.0 | 1.8 | n/a | 74.0 | 2.5 |
+| MiniCPM-V 4.5 | 99.7 | 21.2 | 11.3 | 11.3 | 1.7 | n/a | 82.1 | 2.1 |
+| LLaVA-OneVision 7B | 97.7 | 5.8 | 17.4†‡ | 0.2 | 6.5† | n/a | halted | 3.9 |
+| Molmo-7B-D | 99.1 | 0.9 | n/a (point)§ | n/a | n/a | n/a | 69.0 | 3.5 |
+| LLaVA-1.5 13B | 59.0 | 52.2 | n/a (no region) | n/a | n/a | n/a | 10.5 | 0.3 |
+| Llama 3.2 Vision 11B | 90.1 | 23.9 | n/a (no region) | n/a | n/a | n/a | 40.6 | 3.7 |
 
-† fewer than 50 rows. "n/a" means the metric does not apply to that model's design, never a score of zero.
+† fewer than 50 rows. ‡ rule_1 only (no boxes on other rules). § Molmo answers with a point, which falls inside the annotated box on 54.9% of its YES answers (§4.4); that is a different, easier test and is not ranked against IoU-based correctness. "Correct, given YES" is conditional on a YES answer with a box; "Detected and correct" counts every hazard question, so it neither rewards nor penalises YES bias. The faithful and attention columns are pooled over rules. "n/a" means the metric does not apply to that model's design, never a score of zero.
 
 **Five things a reader should take away.**
 1. **YES bias is the norm.** A model that "catches every hazard" usually also alarms on most safe scenes. Read sensitivity only beside specificity.
 2. **Naming ≠ locating.** Explanations name the right hazard almost always; the box is where they fail.
 3. **Looking ≠ using.** Attention says the model looks where it claims; masking says the verdict seldom depends on it.
-4. **No single best model.** GLM-4.1V is the most balanced judge and the only one whose verdict reacts to masking its region above the artefact floor; Qwen2.5-VL 32B gives the most correct explanations; Qwen3-VL is the most stable. Each costs something else.
+4. **No single best model.** GLM-4.1V is the most balanced judge, gives the most correct explanations when it answers YES, and its verdict reacts most to masking its region (above the artefact floor by a direct difference test, not by the stricter test specified in advance); Qwen2.5-VL 32B detects and correctly explains the most hazards overall; Qwen3-VL is the most stable. Each costs something else.
 5. **The reference is imperfect.** Around one image in eight disagrees with the annotation after audit; plant-proximity violations are under-annotated, which penalises the more sensitive models.
 
 ---
@@ -61,6 +61,8 @@ Three findings stand out. **(1) Almost every model is biased towards YES.** Sens
 | **Correct** | The explanation agrees with the human annotation (reason, hazard type and place). |
 | **Flip** | The verdict changes after an edit to the image (e.g. the region blacked out). |
 | **Artefact floor** | How often the same edit flips a NO answer to YES: the rate at which the edit itself, not the removed content, changes answers. A flip rate is evidence only if it beats this floor. |
+| **Conditional on YES** | Computed only over YES answers (with a region), so each model is scored on its own set of rows. Always read beside the YES share. |
+| **Macro average** | The mean of the four per-rule rates, each rule weighted equally; its interval comes from a bootstrap stratified by rule. Pooled rates are mostly PPE, which is 75% of violations. |
 | **Area null** | The share of attention a region would get if attention were spread evenly (= the region's share of the image area). |
 | **Attention sink** | A grid cell that collects a large share of attention even on images with no content. |
 | **Tier** | One model at one precision, e.g. `qwen7b-bf16`. |
@@ -99,12 +101,13 @@ The two are independent. A model can name the correct region without relying on 
 - **RQ2, faithfulness.** Does the verdict depend on the region the model names? Measured three ways: causally (masking the region by black fill, and by removing its image tokens) and attentionally (attention on the region).
 - **RQ3, reliability.** Are verdicts and explanations stable when the model is asked again, and robust to blur, low light, occlusion, low contrast and loss of colour?
 - **RQ4, model choice.** How much do model family, size, generation and numerical precision change all of the above?
-- **RQ5, the reference.** How reliable are the human annotations used as the yardstick, and how does correcting them change the conclusions? **[?]** keep RQ5 as a research question or fold it into the method (§3.9).
+
+How reliable the human annotations are as a yardstick is treated as validation of the reference standard, part of the method (§3.9), with its consequences in the limitations (§5.8).
 
 ### 1.4 Contributions
 
 1. A **seven-metric explainability battery** for VLM safety judgements, run through **one harness** on 14 open VLMs, so a difference between models is never a difference in the measuring instrument.
-2. **Pre-registered** thresholds and decision gates, written before results were seen; deviations are stated where they occur.
+2. Thresholds and decision gates **specified in advance in the design document**, before results were seen (not registered publicly); the one threshold changed afterwards and every deviation are stated where they occur.
 3. A **transparent record of corrections**: three measurement faults found and fixed during the study (box coordinate frame, token-ablation positions, attention sinks), with the superseded numbers kept beside the corrected ones.
 4. Two **reference-standard audits** (a stratified 100-image audit and a plant-proximity audit) that estimate annotation error and correct the affected metrics.
 5. The faithfulness × correctness cross-tabulation per model, which separates *right for the right reason* from the three ways of being wrong.
@@ -155,7 +158,7 @@ The images come from Chinese construction sites and the rules are the dataset's,
 - **The dataset paper** (Chen & Zou, arXiv 2508.11011) introduced ConstructionSite and evaluated LLaVA-1.5 7B/13B, LLaVA-1.6 34B, MiniGPT-4 v2 and GPT-4V/4o on rule-violation detection: accuracy only, no test of explanations.
 - **Sahraoui** (arXiv 2511.15720) evaluated Molmo-7B and Qwen2-VL-2B on the same data.
 - **Adil et al. (2025, 2026)** evaluated GPT-4o, Gemini, Llama 3.2, InternVL2/3, Gemma-3 and Qwen3-VL on construction-safety imagery **[cite full]**.
-- **XAI evaluation frameworks** for vision and language define metrics such as faithfulness, sparsity, stability and robustness **[cite]**; this study adapts seven of them to grounded VQA.
+- **XAI evaluation frameworks** define metrics such as descriptive accuracy, sparsity, stability, efficiency, robustness and completeness; the E-XAI framework applied them to black-box explainers for network intrusion detection **[cite Arreche et al. 2024, E-XAI]**. This study adapts them to grounded VQA, and §3.8 states where the adaptation changes a metric's meaning.
 - **The gap.** No prior work measures whether VLM safety explanations are faithful *and* correct, across many models, on one dataset, with one harness. That is this study's contribution.
 
 ### 2.5 Study 1: the Florence-2 pilot (brief)
@@ -212,7 +215,7 @@ The design principle is **one measuring instrument, many models**. Every model g
 
 [fig] **Figure 2.** Draw the pipeline above as a proper diagram, with one example row flowing through it.
 
-**Pre-registration.** Every threshold and decision rule (similarity floor, IoU floor, parse floor, latency ceiling, Stage 0 gates, Stage 8 strengths, sink threshold) was written down before the first result it governs was computed, and none was tuned afterwards (§3.10). Where a choice was changed after results, the change is listed in §3.11 with both versions reported.
+**Specified in advance.** Every threshold and decision rule (similarity floor, IoU floor, parse floor, latency ceiling, Stage 0 gates, Stage 8 strengths, sink threshold, the faithfulness decision rule) was written in the design document (`docs/architecture/vlm-xai-study-architecture.md`) before the first result it governs was computed. They were not registered publicly. One threshold was changed after data existed: the latency ceiling was raised from 12 s to 25 s per call after the first runs showed healthy in-run medians of 9.5–10.9 s on the local GPU, so the original ceiling would have stopped healthy runs (`src/xai_vlm/runner.py`). It is a run-health guard, not a metric threshold, and no metric threshold was changed. Analyses added after results (the difference test, the macro average, the sink-free score) are labelled as deviations or secondary analyses where they appear, and changes of method are listed in §3.11 with both versions reported.
 
 ### 3.2 Data: the ConstructionSite dataset
 
@@ -306,8 +309,8 @@ ANSWER: YES or NO
 | 5 | Gemma 4 12B | Google | 12B | box, 0–1000 | full battery* | B | no separate vision encoder |
 | 6 | InternVL3.5 8B | Shanghai AI Lab | 8B | box, 0–1000 | box only | B | tiled image; construction precedent |
 | 7 | MiniCPM-V 4.5 | OpenBMB | 8B | box, 0–1000 | box only | B | sliced image; widely used |
-| 8 | LLaVA-OneVision 7B | LLaVA team | 8B | box, 0–1 | box only | A | standard academic baseline |
-| 9 | Molmo-7B-D | Allen AI | 8B | point, percent | point only | A | used on this dataset |
+| 8 | LLaVA-OneVision 7B | LLaVA team | 8B‡ | box, 0–1 | box only | A | standard academic baseline |
+| 9 | Molmo-7B-D | Allen AI | 8B‡ | point, percent | point only | A | used on this dataset |
 | 10 | LLaVA-1.5 13B | LLaVA team | 13B | none in practice | verdict only | A | dataset paper's open baseline |
 | 11 | Llama 3.2 Vision 11B | Meta | 11B | none by design | verdict only | A | construction precedent |
 | A1 | Qwen2.5-VL 3B | Alibaba | 3B | box, input pixels | full battery | A | appendix: scale down |
@@ -316,6 +319,7 @@ ANSWER: YES or NO
 | — | Qwen2-VL 2B | Alibaba | 2B | box, 0–1000 | — | A | **stopped at Stage 0** |
 
 \* Gemma: no token removal, because its image tokens carry 1-D positions only.
+‡ Size counts every parameter, vision encoder included; the model's name follows the vendor's, which counts the language model only (7B).
 Env A = `transformers` 4.49.0; env B = 5.20.2 (for models that need it). All tiers 16-bit (bfloat16) except A2 (nf4 4-bit).
 
 **Why some metrics do not apply.**
@@ -324,11 +328,11 @@ Env A = `transformers` 4.49.0; env B = 5.20.2 (for models that need it). All tie
 |---|---|---|---|---|
 | Verdicts | ✓ | ✓ | ✓ | ✓ |
 | 1 Descriptive accuracy | black-out + token removal | black-out only | — | — |
-| 2 Sparsity (attention) | ✓ | — (tiles: no single grid) | — | — |
+| 2 Attention–region agreement; sparsity (Gini) | ✓ | — (tiles: no single grid) | — | — |
 | 3 Stability | ✓ | ✓ | ✓ (no region flicker) | ✓ |
 | 4 Efficiency | ✓ | ✓ | ✓ | ✓ |
 | 5 Robustness | ✓ | ✓ | ✓ | ✓ |
-| 6 Completeness | ✓ | — | — | — |
+| 6 Explanation coverage | ✓ | — | — | — |
 | 7 Correctness | ✓ | ✓ | point-in-box | — |
 
 **Notes per model** (full adapter record in Appendix B):
@@ -361,11 +365,11 @@ Each stage is listed as **input → procedure → output → guard**.
 | **2 Baseline** | manifest, model | one greedy reply per pair; parse | verdict, region, reason, latency | parse rate ≥ 95% (checked early); latency ceiling 25 s per call |
 | **3 Regions** | baseline | convert region to original pixels; flag NONE | region per row; no-region rate | — |
 | **4 Descriptive accuracy** | rows with a region | black out the region (snapped outward to the 28-px block grid) and re-ask; separately remove the region's image tokens and re-ask | flip flags; artefact floor | token removal must pass the identity check (removing nothing reproduces the clean reply) |
-| **5 Sparsity** | baseline rows | attention from generated tokens to image tokens, averaged over heads, tokens and layers, as a grid | mass inside region; area share; lift; Gini | grid shape must match the image's token layout |
+| **5 Attention** | baseline rows | attention from generated tokens to image tokens, averaged over heads, tokens and layers, as a grid | mass inside region; area share; lift; Gini | grid shape must match the image's token layout |
 | **6 Stability** | 800 rows (400 YES, 400 NO, stratified by rule) | 5 sampled replies, T = 0.7 | agreement, overturn, flicker, drift | per-reply parse guard |
 | **7 Efficiency** | timings from Stage 2 | warm-up discarded | median, p90 latency; memory | — |
 | **8 Robustness** | ≤ 1,600 rows (up to 800 YES + 800 NO, ≥ 40 per rule) | 5 perturbations at fixed strengths; greedy re-ask | survival, region drift | per-reply parse guard |
-| **9 Completeness** | Stages 3 + 5 | supported / weak / none | completeness per row | — |
+| **9 Explanation coverage** | Stages 3 + 5 | supported / weak / none | coverage per row | — |
 | **10 Correctness** | Stage 2 reasons and regions; annotation | similarity, hazard match, IoU | correct / incorrect / undefined | — |
 | **11 Report** | all stage files | bootstrap CIs; per rule; per annotation grade | `report_<tier>.txt/.tex` | reporting floor n ≥ 30 |
 
@@ -383,14 +387,16 @@ Each metric is given as: the question it answers · how it is computed · its de
 - *Flip rate* = share of baseline-YES rows with a region whose verdict becomes NO after the edit.
 - Two edits: **black-out** (region filled black, snapped outward to the patch grid) and **token removal** (image tokens overlapping the region deleted; the remaining tokens keep their original positions).
 - *Artefact floor* = share of baseline-NO rows with a region whose verdict becomes YES under the same edit. It measures how often the edit alone changes an answer.
-- **Evidence of faithfulness only if the flip rate exceeds the floor**, with intervals that do not overlap. Floors resting on fewer than 50 rows are marked †.
+- **Decision rule (specified in advance): evidence of faithfulness only if the flip rate's 95% interval lies wholly above the floor's.** This is the primary result. Non-overlap is a much stricter bar than a difference test at α = 0.05 and leans towards "not faithful", so the 95% bootstrap interval of (flip − floor) is also reported, as a stated deviation; the difference counts as positive when that interval excludes zero.
+- **Why the floors rest on few rows.** A floor row needs a NO answer that still comes with a region, and models rarely give one: most NO answers state REGION: NONE. Floors therefore have 12–81 rows for the main models other than the 7B (237), and 7 for Qwen3.5, against 66–3,476 flip rows, and per rule many floors have fewer than 10 rows. Floors under 30 rows are shown but not used as headlines; floors under 50 are marked †.
+- **The floor is a weak control, and it errs high.** It comes from different rows than the flips; it runs in the opposite direction (NO → YES), which a YES-biased model takes easily whatever is masked; and it is drawn from a selected subset, NO answers that came with a region, which are likely near misses, and NO answers are the least stable (§4.6). All three push the floor up, against finding faithfulness. A placebo-mask control (a random region of the same size, masked on the same YES rows) removes all three and is the planned next analysis (§5.10).
 - Caveats: a black box is out-of-distribution input; token removal changes the sequence length; neither is a perfect "deletion".
 
-**M2. Sparsity** (faithfulness, attentional): *Is the model's attention on the region it named?*
-- *Attention beats area null*: mass inside the stated region > the region's share of the image area. Share of rows with a region where this holds.
+**M2. Attention: attention–region agreement, and sparsity** (faithfulness, attentional): *Is the model's attention on the region it named, and how concentrated is it?*
+- *Attention–region agreement* (primary; called "sparsity" in draft v0.1): the share of rows with a region where the attention mass inside the stated region exceeds the region's share of the image area (beats the area null). This measures agreement between attention and the stated region, closer to a pointing-game score than to the conciseness E-XAI calls sparsity.
 - *Lift* = mass inside / area share; reported as the share with lift ≥ 2.
 - *Sink-free* (secondary): cells that hold more than 10× the uniform share on four content-free probe images (flat grey, three noise images) are removed from both mass and area before scoring.
-- *Gini* of the attention grid (0 = even, 1 = all on one cell) is recorded as a descriptive measure of concentration **[?] keep or drop**.
+- *Sparsity* = the Gini coefficient of the attention grid over image tokens (0 = attention spread evenly, 1 = all on one cell), median per model. This is the analogue of E-XAI sparsity: how concentrated the explanation is. Grids differ in size between models, so it compares models only roughly.
 - Caveat: attentional, not causal; only for single-grid models.
 
 **M3. Stability**: *Same answer when asked again?*
@@ -406,22 +412,41 @@ Each metric is given as: the question it answers · how it is computed · its de
 - *Survival* = verdict unchanged, per perturbation, **never pooled**. Also split by whether occlusion hides ≥ 10% of the annotated hazard, by baseline verdict (YES rows vs NO rows), and for PPE YES verdicts under desaturation (colour-shortcut test). *Region drift* among survivors.
 - Caveat: a model that always says YES "survives" every perturbation on YES rows; survival must be read beside the YES share.
 
-**M6. Completeness**: *Did the model give an explanation that holds up?*
-- Per row: *no usable explanation* (no region), *supported* (region given and attention beats the area null), *weak* (region given, attention does not).
-- Reported over all 3,882 rows, and as the **supported share of stated regions**, which does not depend on how often the model answers YES.
-- Caveat: this is the attention-based redefinition. The original design used the token-removal flip, which is not reportable because its artefact floor was nine times its signal (finding F7, s2_3).
+**M6. Explanation coverage** (called "completeness" in draft v0.1): *Over all questions, how often does the model give a region that its attention supports?*
+- Per row: *no usable explanation* (no region), *supported* (region given and attention beats the area null), *weak* (region given, attention does not). Reported as the supported share over all 3,882 rows.
+- Among rows that state a region, the supported share is exactly M2's attention–region agreement, so it is not reported again. Coverage adds only the no-region rate (Stage 3) and the YES share, which is why it falls with the share of NO answers.
+- **The original completeness metric failed.** The design defined completeness causally, by the token-removal flip; that version is not reportable because its artefact floor was nine times its signal (finding F7, s2_3). Coverage is an attention-based replacement, not the E-XAI metric.
 
 **M7. Correctness**: *Is the explanation true?*
-- Scored on YES answers to hazard questions whose rule has an annotated box.
-- **Correct = all three:** (a) reason similarity ≥ 0.60: cosine similarity of MiniLM sentence embeddings between the model's reason and the human reason; (b) hazard type matched: the model's reason is nearest, in the same embedding space, to the description of the rule that was asked; (c) IoU ≥ 0.30 between the stated box and any annotated box for that rule.
+- Scored on YES answers to hazard questions whose rule has an annotated box: **conditional on YES**, so each model is scored on its own rows. Paired comparisons use only the rows both models scored (§3.10).
+- **Correct = all three:** (a) reason similarity ≥ 0.60: cosine similarity of MiniLM sentence embeddings between the model's reason and the human reason; (b) hazard type matched (below); (c) IoU ≥ 0.30 between the stated box and any annotated box for that rule.
+- **How the hazard type is matched.** Four fixed sentences, one per rule, describe each hazard as the dataset would (e.g. rule_2: "A worker is at height without fall protection such as a harness or lanyard"; `src/xai_vlm/metrics/correctness.py`). The model's reason is embedded with the same MiniLM model, and the hazard counts as matched when the nearest of the four sentences belongs to the rule that was asked. The descriptions are worded differently from the questions, but they describe the same hazard, and a model that answers YES usually restates the question's hazard. **This component is therefore near ceiling by construction** (94–100% for every main model). It catches only gross category errors, such as answering a PPE question by describing a trench.
+- *Detected and correctly explained* (unconditional): over all 1,327 hazard pairs, the share where the model answered YES **and** its explanation is correct; a NO, an unreadable reply or a missing box counts as not explained. Roughly sensitivity × correctness, it neither rewards nor penalises YES bias. This is the figure a site manager cares about.
 - *Right answer, wrong reason* = 1 − correct, on the same rows.
 - For Molmo: *point in box* = the stated point lies inside any annotated box, compared with a fixed image-centre point on the same rows.
 - Box-convention check: for every box model, the stated boxes were also read five other ways (other scales, (y, x) order, x y w h); the prompted reading must score best, so a low IoU cannot be a coordinate misread.
-- Caveats: MiniLM is weaker than an expert judge (embedding model pinned, verified on the worked example: paraphrase 0.704, unrelated 0.340); IoU 0.30 is deliberately permissive because the model gives one box and the annotation may give several.
+- Caveats: MiniLM is weaker than an expert judge. The 0.60 similarity floor was fixed in advance as a common paraphrase threshold for MiniLM-class encoders **[cite]**, but so far it has been checked only on the worked example (paraphrase 0.704, unrelated 0.340). A human validation on about 100 reason pairs, reporting agreement between human judgement and the automatic score, is planned. IoU 0.30 is deliberately permissive because the model gives one box and the annotation may give several.
 
-### 3.9 Reference-standard audits
+**Mapping to the E-XAI metrics.** Six metrics take their names from the E-XAI framework **[cite Arreche et al. 2024]**, which evaluates post-hoc explainers (such as SHAP and LIME) of tabular intrusion-detection models. A VLM's self-explanation is a sentence and a box, not a feature ranking, so some meanings shift.
+
+| Metric | E-XAI definition | VLM adaptation here | What changes in meaning |
+|---|---|---|---|
+| M1 Descriptive accuracy | accuracy drops when the top features an explainer ranks highest are removed | verdict flips when the stated region is masked (black-out, token removal), against an artefact floor | the explanation is one region the model states itself, not a feature ranking; the edit is out-of-distribution, hence the floor |
+| M2 Sparsity | the explanation concentrates on few features | Gini of the attention grid | attention stands in for the explanation's weights; grid sizes differ by model |
+| M2 Attention–region agreement | (none) | attention mass on the stated region beats its area share | new: agreement between internal attention and the stated region, a pointing-game-style score |
+| M3 Stability | the same input gives the same explanation across runs | five sampled replies at T = 0.7: verdict agreement, region flicker and drift | variation comes from sampling, not from an explainer's own randomness |
+| M4 Efficiency | the explainer's run time | seconds per answer | the explanation comes with the answer, so its cost is the model's cost |
+| M5 Robustness | the explanation survives small input perturbations | the verdict (and region) survive five photographic degradations | the perturbations are realistic photo faults, not adversarial noise |
+| M6 Explanation coverage | completeness: the explanation covers every case and the evidence that matters | a region is given and supported by attention, over all questions | the causal version failed its floor (F7); coverage is an attention-based replacement, not E-XAI completeness |
+| M7 Correctness | (none) | reason similarity, hazard type and box overlap against the human annotation | new: possible because the dataset has human reasons and boxes |
+
+### 3.9 Validating the reference standard (audits)
+
+The annotation is the yardstick for verdicts and correctness, so its reliability is part of the method. Two audits estimate how often it is wrong and correct the metrics it affects; the consequences are discussed in the limitations (§5.8).
 
 **§5.5 audit (s2_6).** 100 images, stratified: 25 hazard and 25 compliant images in each annotation grade (rich/poor). For each applicable rule the auditor answered violation yes / no / can't tell, and judged whether each annotated box sits on its hazard. **The first reader was Claude (Opus 5.5, an AI model), working blind to the annotation; the study owner then reviewed the 40 hardest images (all disagreements and all "can't tell" cases) and their decision is final.** Owner and first reader agreed on 127 of 139 reviewed rule questions (91.4%); all 12 changes moved towards the annotation. Corpus figures reweight the draw to each grade's real prevalence.
+
+**What this design does not establish.** The 60 images on which the first reader agreed with the annotation were never checked by a human, and there is no second human rater, so no inter-rater agreement can be reported. The owner's review covered only the hardest cases. A second human rater on a stratified subsample, with Cohen's κ against the adjudicated labels, is planned before publication.
 
 **Rule_4 audit (s2_7).** The 7B models disagreed sharply on plant proximity (16-bit sensitivity 81% vs 4-bit 26%; 16-bit false alarms 31% on compliant images). 92 of the 323 rule_4 sample rows were drawn by cell (stratum × the two tiers' verdicts) and audited the same way: first reader blind, owner reviewed 40, changed 8.
 
@@ -432,16 +457,19 @@ Each metric is given as: the question it answers · how it is computed · its de
 - **Intervals.** Every proportion: 95% percentile bootstrap, 10,000 resamples.
 - **Reporting floor.** A group with n < 30 is shown but marked and never used as a headline; values resting on fewer than 50 rows are marked †.
 - **Paired comparisons.** All models answer the same pairs, so models are compared with an exact McNemar test on per-pair correctness, separately on hazard pairs (sensitivity) and compliant pairs (specificity), against the Qwen2.5-VL 7B reference; Bonferroni-corrected over 20 tests (significant at p < 0.0025).
+- **Aggregation: per rule first.** Three in four violations are PPE, so a pooled rate is essentially a PPE rate. Results are therefore reported **per rule as the primary result**, especially for faithfulness, where the conclusion changes by rule. The one-number summary is the **macro average**: the mean of the four per-rule rates, each rule weighted equally, with a 95% interval from a bootstrap stratified by rule (each rule resampled on its own). Macro intervals are wide because rule_2 (84 violations) and rule_4 (70) are small. Pooled figures are kept for reference, labelled as essentially PPE results, and pooled specificity is still used for precision at the real hazard rate (§3.3).
+- **Conditional metrics.** Metrics computed only on YES answers (correctness, flip rate, attention–region agreement) are labelled conditional and read beside the YES share; the unconditional "detected and correctly explained" figure is given beside them.
+- **Faithfulness difference test** (stated deviation): 95% bootstrap interval of (flip − floor), the two groups resampled independently. The decision rule specified in advance, non-overlapping intervals, stays primary.
 - **Breakdowns.** Every metric per rule and, for correctness, per annotation grade. Metrics are never averaged into a single score; models are compared only on metrics they share.
 
-**Pre-registered thresholds.**
+**Thresholds specified in advance** (in the design document; not registered publicly).
 
 | Threshold | Value | Fixed because |
 |---|---|---|
 | Reason similarity floor | 0.60 | standard paraphrase floor for MiniLM-class encoders |
 | IoU floor | 0.30 | permissive: one model box vs possibly several annotated boxes |
 | Parse-rate floor | 0.95 | below this the prompt, not the model, is being measured |
-| Latency ceiling | 25 s per call | recalibrated from measured in-run latency |
+| Latency ceiling | 25 s per call | run-health guard; raised from 12 s after the first runs, the one value changed after data (§3.1) |
 | Stage 0 small-object gate | ≥ 80% GO; 50–80% limitation; < 50% stop | decided before Stage 0 ran |
 | Sink threshold | > 10× uniform on content-free probes | fixed before any probe ran |
 | Stage 8 strengths | blur σ 1% long side; −2 EV; 50% × 50% occlusion; contrast 0.4; greyscale | approved by the owner before any run |
@@ -490,24 +518,24 @@ All figures are percentages unless stated, over the 3,882-pair sample, from `res
 
 ### 4.2 Verdict accuracy (M0)
 
-| Model | Sens. | Spec. | YES share | Parse | Balanced acc. | PPV at 12.8% |
-|---|---|---|---|---|---|---|
-| Qwen2.5-VL 7B | 93.8 | 36.0 | 74.2 | 100.0 | 64.9 | 17.7 |
-| Qwen2.5-VL 32B | 99.8 | 15.8 | 89.5 | 100.0 | 57.8 | 14.8 |
-| Qwen3-VL 8B | 99.4 | 28.9 | 80.7 | 100.0 | 64.2 | 17.0 |
-| GLM-4.1V 9B | 82.8 | **56.2** | 55.8 | 97.2 | **69.5** | **21.7** |
-| Gemma 4 12B | 94.5 | 38.6 | 72.7 | 100.0 | 66.5 | 18.4 |
-| InternVL3.5 8B | 99.7 | 24.6 | 83.7 | 100.0 | 62.2 | 16.2 |
-| MiniCPM-V 4.5 | 99.9 | 22.0 | 85.4 | 100.0 | 61.0 | 15.8 |
-| LLaVA-OneVision 7B | 98.6 | 6.2 | 95.0 | 99.4 | 52.4 | 13.3 |
-| Molmo-7B-D | 99.3 | 0.9 | 99.2 | 100.0 | 50.1 | 12.8 |
-| LLaVA-1.5 13B | 72.7 | 50.5 | 57.4 | 100.0 | 61.6 | 17.7 |
-| Llama 3.2 Vision 11B | 86.1 | 23.2 | 80.0 | 99.5 | 54.6 | 14.1 |
-| *Qwen2.5-VL 3B* | *86.7* | *12.3* | *85.5* | *98.1* | *49.5* | *12.6* |
-| *Qwen2.5-VL 7B 4-bit* | *90.4* | *40.5* | *70.1* | *100.0* | *65.5* | *18.2* |
-| *Qwen3.5 9B* | *98.2* | *35.2* | *76.2* | *100.0* | *66.7* | *18.1* |
+| Model | Sens., macro | Spec., macro | Sens., pooled | Spec., pooled | YES share | Parse | Balanced acc. (pooled) | PPV at 12.8% |
+|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-VL 7B | 92.5 | 37.5 | 93.8 | 36.0 | 74.2 | 100.0 | 64.9 | 17.7 |
+| Qwen2.5-VL 32B | 99.6 | 15.9 | 99.8 | 15.8 | 89.5 | 100.0 | 57.8 | 14.8 |
+| Qwen3-VL 8B | 99.7 | 26.6 | 99.4 | 28.9 | 80.7 | 100.0 | 64.2 | 17.0 |
+| GLM-4.1V 9B | 79.8 | **57.9** | 82.8 | **56.2** | 55.8 | 97.2 | **69.5** | **21.7** |
+| Gemma 4 12B | 95.6 | 39.4 | 94.5 | 38.6 | 72.7 | 100.0 | 66.5 | 18.4 |
+| InternVL3.5 8B | 99.5 | 23.5 | 99.7 | 24.6 | 83.7 | 100.0 | 62.2 | 16.2 |
+| MiniCPM-V 4.5 | 99.7 | 21.2 | 99.9 | 22.0 | 85.4 | 100.0 | 61.0 | 15.8 |
+| LLaVA-OneVision 7B | 97.7 | 5.8 | 98.6 | 6.2 | 95.0 | 99.4 | 52.4 | 13.3 |
+| Molmo-7B-D | 99.1 | 0.9 | 99.3 | 0.9 | 99.2 | 100.0 | 50.1 | 12.8 |
+| LLaVA-1.5 13B | 59.0 | 52.2 | 72.7 | 50.5 | 57.4 | 100.0 | 61.6 | 17.7 |
+| Llama 3.2 Vision 11B | 90.1 | 23.9 | 86.1 | 23.2 | 80.0 | 99.5 | 54.6 | 14.1 |
+| *Qwen2.5-VL 3B* | *95.1* | *11.9* | *86.7* | *12.3* | *85.5* | *98.1* | *49.5* | *12.6* |
+| *Qwen2.5-VL 7B 4-bit* | *78.8* | *47.0* | *90.4* | *40.5* | *70.1* | *100.0* | *65.5* | *18.2* |
+| *Qwen3.5 9B* | *98.9* | *34.6* | *98.2* | *35.2* | *76.2* | *100.0* | *66.7* | *18.1* |
 
-n = 1,327 (sens.), 2,555 (spec.), 3,882 (YES share, parse). Interval half-widths about ±2 points (sens.) and ±2 (spec.). PPV at 12.8% is computed from sens./spec. with the formula in §3.3: an illustration of deployed precision, not a separate measurement.
+n = 1,327 (sens.), 2,555 (spec.), 3,882 (YES share, parse). Macro = mean of the four per-rule rates (§3.10); macro interval half-widths about ±2–4 points, pooled about ±2. Pooled rates are mostly PPE. PPV at 12.8% is computed from the pooled sens./spec. with the formula in §3.3: an illustration of deployed precision, not a separate measurement.
 
 [fig] **Figure 5.** Sensitivity against specificity per model, with the chance diagonal and iso-balanced-accuracy lines.
 
@@ -537,6 +565,30 @@ n = 1,327 (sens.), 2,555 (spec.), 3,882 (YES share, parse). Interval half-widths
 - **Quantisation hurts one rule.** The same 7B model finds 81% of rule_4 violations in 16-bit and 26% in 4-bit; the other rules move by under 1.5 points.
 - **False alarms by rule** (7B 4-bit, all 8,735 compliant images): rule_3 93.2%, rule_1 57.5%, rule_2 35.4%, rule_4 8.5%. The model sees an unguarded edge in almost every site photo.
 
+**Specificity per rule.**
+
+| Model | rule_1 PPE (n = 502) | rule_2 fall (935) | rule_3 edge (865) | rule_4 plant (253) |
+|---|---|---|---|---|
+| Qwen2.5-VL 7B | 39.4 | 59.0 | 6.5 | 45.1 |
+| Qwen2.5-VL 32B | 13.3 | 29.4 | 1.3 | 19.8 |
+| Qwen3-VL 8B | 20.3 | 60.1 | 1.5 | 24.5 |
+| GLM-4.1V 9B | **55.8** | 75.8 | **31.6** | 68.4 |
+| Gemma 4 12B | 40.4 | 63.2 | 9.2 | 44.7 |
+| InternVL3.5 8B | 23.5 | 46.7 | 2.1 | 21.7 |
+| MiniCPM-V 4.5 | 15.5 | 45.0 | 0.5 | 23.7 |
+| LLaVA-OneVision 7B | 3.2 | 7.6 | 6.6 | 5.9 |
+| Molmo-7B-D | 0.4 | 1.5 | 0.5 | 1.2 |
+| LLaVA-1.5 13B | 40.8 | **92.2** | 5.3 | **70.4** |
+| Llama 3.2 Vision 11B | 31.3 | 29.7 | 11.3 | 23.3 |
+| *Qwen2.5-VL 3B* | *14.3* | *12.4* | *12.0* | *8.7* |
+| *Qwen2.5-VL 7B 4-bit* | *39.0* | *63.2* | *5.1* | *80.6* |
+| *Qwen3.5 9B* | *37.6* | *60.0* | *7.5* | *33.2* |
+
+n = should-be-NO pairs per rule: negative-control questions on hazard images plus the compliant images' questions.
+
+- **Unprotected edges (rule_3) are where specificity collapses.** Every model but GLM-4.1V answers YES to at least 88% of the rule_3 questions it should answer NO; GLM reaches 31.6%.
+- **Rule_2 is the easiest NO.** Most models reach 45–76% there (LLaVA-1.5 92%, because it rarely says YES to rule_2 at all: sensitivity 29%).
+
 **Whole-corpus specificity (s2_2).** On the 7,457 compliant images outside the sample, the 7B model's specificity is 42.6% [41.5, 43.7] (4-bit) and 40.5% (16-bit). On the matched compliant stratum it is 45.1% (4-bit). The matched stratum stands for the whole compliant corpus to within 2.5 points, which supports the sampling design.
 
 **Corrected by the audits (s2_6, s2_7).** About a third of the 16-bit 7B model's rule_4 "false alarms" on compliant images are real hazards the annotation missed. Its corrected rule_4 false-alarm rate is 20.3% [10.8, 28.6], not 31.2%, and its rule_4 specificity 58.1%, not 45.1%. The 4-bit model's rule_4 blindness is real (corrected sensitivity 26.4%). On the 106 audit questions, scoring against the adjudicated labels instead of the annotation moves the 16-bit model from 60.4% to 67.0% accuracy and the 4-bit from 64.2% to 63.2%: the annotation's omissions penalise the more sensitive model.
@@ -557,73 +609,141 @@ Two of the 11 main models give no usable explanation under the shared prompt. Bo
 
 ### 4.4 Correctness (M7): is the explanation true?
 
-| Model | **Correct** | Reason sim. ≥ 0.60 | Hazard named | IoU ≥ 0.30 | Right answer, wrong reason | n | Correct, poor-info / rich-info |
-|---|---|---|---|---|---|---|---|
-| Qwen2.5-VL 7B | 33.8 | 58.4 | 93.6 | 55.8 | 66.2 | 1,232 | 44.4 / 27.2 |
-| Qwen2.5-VL 32B | **47.6** | 68.5 | 98.0 | 65.2 | 52.4 | 1,322 | 53.6 / 43.6 |
-| Qwen3-VL 8B | 42.0 | 60.4 | 96.0 | 65.1 | 58.0 | 1,317 | 50.7 / 36.2 |
-| GLM-4.1V 9B | 39.9 | 54.4 | 97.7 | **70.3** | 60.1 | 1,096 | 46.7 / 35.2 |
-| Gemma 4 12B | 18.5 | **70.0** | 98.6 | 27.0 | 81.5 | 1,252 | 20.5 / 17.2 |
-| InternVL3.5 8B | 8.3 | 52.7 | 96.6 | 12.9 | 91.7 | 1,320 | 9.3 / 7.6 |
-| MiniCPM-V 4.5 | 9.4 | 62.2 | 97.1 | 14.8 | 90.6 | 1,324 | 13.4 / 6.7 |
-| LLaVA-OneVision 7B | 17.4† | 45.7† | 100.0† | 32.6† | 82.6† | 46 | 15.8† / 18.5† |
-| *Qwen2.5-VL 3B* | *24.7* | *53.3* | *81.0* | *48.5* | *75.3* | *651* | *30.5 / 20.9* |
-| *Qwen2.5-VL 7B 4-bit* | *31.6* | *56.2* | *91.5* | *54.7* | *68.4* | *1,187* | *43.3 / 24.2* |
-| *Qwen3.5 9B* | *41.7* | *59.9* | *96.3* | *65.1* | *58.3* | *1,301* | *51.1 / 35.4* |
+| Model | **Correct, macro** | Correct, pooled | Reason sim. ≥ 0.60 | Hazard named | IoU ≥ 0.30 | n | Correct, poor-info / rich-info | **Detected and correct, macro** | Detected and correct, pooled |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-VL 7B | 32.8 | 33.8 | 58.4 | 93.6 | 55.8 | 1,232 | 44.4 / 27.2 | 28.9 | 31.4 |
+| Qwen2.5-VL 32B | 42.8 | 47.6 | 68.5 | 98.0 | 65.2 | 1,322 | 53.6 / 43.6 | **42.5** | **47.4** |
+| Qwen3-VL 8B | 38.6 | 42.0 | 60.4 | 96.0 | 65.1 | 1,317 | 50.7 / 36.2 | 38.4 | 41.7 |
+| GLM-4.1V 9B | **44.2** | 39.9 | 54.4 | 97.7 | **70.3** | 1,096 | 46.7 / 35.2 | 32.6 | 32.9 |
+| Gemma 4 12B | 12.4 | 18.5 | **70.0** | 98.6 | 27.0 | 1,252 | 20.5 / 17.2 | 11.8 | 17.5 |
+| InternVL3.5 8B | 7.1 | 8.3 | 52.7 | 96.6 | 12.9 | 1,320 | 9.3 / 7.6 | 7.0 | 8.2 |
+| MiniCPM-V 4.5 | 11.3 | 9.4 | 62.2 | 97.1 | 14.8 | 1,324 | 13.4 / 6.7 | 11.3 | 9.3 |
+| LLaVA-OneVision 7B | — | 17.4† | 45.7† | 100.0† | 32.6† | 46 | 15.8† / 18.5† | 0.2 | 0.6 |
+| *Qwen2.5-VL 3B* | *22.5* | *24.7* | *53.3* | *81.0* | *48.5* | *651* | *30.5 / 20.9* | *14.5* | *12.1* |
+| *Qwen2.5-VL 7B 4-bit* | *30.3* | *31.6* | *56.2* | *91.5* | *54.7* | *1,187* | *43.3 / 24.2* | *19.5* | *28.3* |
+| *Qwen3.5 9B* | *42.2* | *41.7* | *59.9* | *96.3* | *65.1* | *1,301* | *51.1 / 35.4* | *41.7* | *40.8* |
 
-Rows: YES answers to hazard questions whose rule has an annotated box. Interval half-widths about ±3 points.
+Rows: YES answers to hazard questions whose rule has an annotated box, so every column but the last two is **conditional on YES**. Macro = mean of the four per-rule rates (table below); LLaVA-OneVision gives boxes on rule_1 only, so it has no macro. *Detected and correct* counts all 1,327 hazard pairs: YES with a correct explanation over every hazard question, whatever the model answered. Right answer, wrong reason = 100 − correct (pooled). Interval half-widths about ±3 points pooled, ±4–5 macro.
+
+**Correct explanations per rule** (conditional on YES; n = scored rows).
+
+| Model | rule_1 PPE | rule_2 fall | rule_3 edge | rule_4 plant |
+|---|---|---|---|---|
+| Qwen2.5-VL 7B | 37.8 (928) | 29.5 (78) | 5.9 (169) | 57.9 (57) |
+| Qwen2.5-VL 32B | 53.5 (997) | 46.4 (84) | 7.6 (172) | 63.8 (69) |
+| Qwen3-VL 8B | 47.0 (992) | 42.9 (84) | 5.8 (171) | 58.6 (70) |
+| GLM-4.1V 9B | 42.4 (817) | **52.6** (76) | **17.2** (169) | **64.7**† (34) |
+| Gemma 4 12B | 21.4 (935) | 8.8 (80) | 11.7 (171) | 7.6 (66) |
+| InternVL3.5 8B | 9.5 (996) | 2.4 (83) | 0.6 (171) | 15.7 (70) |
+| MiniCPM-V 4.5 | 9.6 (999) | 9.6 (83) | 1.7 (172) | 24.3 (70) |
+| LLaVA-OneVision 7B | 17.4† (46) | — | — | — |
+| *Qwen2.5-VL 3B* | *32.7 (382)* | *26.1 (69)* | *1.4 (146)* | *29.6 (54)* |
+| *Qwen2.5-VL 7B 4-bit* | *36.4 (924)* | *30.7 (75)* | *4.1 (170)* | *50.0 (18), below n = 30* |
+| *Qwen3.5 9B* | *45.2 (978)* | *54.2 (83)* | *6.5 (170)* | *62.9 (70)* |
+
+- **Unprotected edges are almost never explained correctly**: 1–17% for every model, against 30–65% for plant proximity in the Qwen and GLM models. Edge boxes are long and thin, and the model's single box rarely overlaps the annotated stretch of edge.
+- **The ranking changes with aggregation.** Pooled (mostly PPE), Qwen2.5-VL 32B gives the most correct explanations; macro, GLM-4.1V does (44.2 vs 42.8, intervals overlapping), because it is the best on the three rare rules. Counted over all hazard questions (detected and correct), 32B leads again (42.5 macro), because GLM detects fewer hazards (sensitivity 79.8 macro).
 
 [fig] **Figure 6.** Stacked decomposition per model: share failing on location only, on reason only, on both.
 
-- **Even the best model is right for the right reason less than half the time.** 32B: 47.6%; the rest of the full-battery models 18–42%; the tiled box-only models under 10%.
+- **Even the best model is right for the right reason less than half the time.** Macro over rules, the best are GLM-4.1V (44.2%) and Qwen2.5-VL 32B (42.8%); the other full-battery models 12–39%; the tiled box-only models 7–11%. Pooled (mostly PPE): 32B 47.6%, the rest 18–42%.
 - **Naming the hazard is nearly solved; locating it is not.** Hazard type is right in 94–99% of explanations for every main model (LLaVA-OV 100%, n = 46). The box is the binding constraint: Gemma 4 writes the most human-like reasons (70% similar) but its box overlaps on only 27%; InternVL and MiniCPM name the hazard 97% of the time and box it 13–15% of the time.
 - **Low IoU is the models, not the harness.** For every box model the stated boxes were also read under five alternative conventions; the prompted reading scored best in every case (e.g. MiniCPM 14.8% vs ≤ 10.3% for any other reading; GLM 70.2% vs ≤ 13.1%). Gemma alone mixes orders: about 1 box in 9 is in (y, x) order.
 - **Molmo points well, given that it always says YES.** On 1,316 scored YES answers its point lies inside the annotated box 54.9% of the time; a point fixed at the image centre scores 18.0% on the same rows. A quarter of its replies (1,061 of 3,882) point at exactly (50, 50); those hit 34.4%, its other points 58.9%. Point-in-box is an easier test than IoU ≥ 0.3 and is not ranked against it.
-- **Explanations are judged more correct on "poor info" images than "rich info" ones, for every box model with enough rows** (e.g. 7B 44.4 vs 27.2; 32B 53.6 vs 43.6). The opposite of the expected direction. A likely cause is that poor-info annotations have shorter, more generic reasons and larger boxes that are easier to match **[to check: compare reason length and box area by grade]**.
+- **Explanations are judged more correct on "poor info" images than "rich info" ones, for every box model with enough rows** (e.g. 7B 44.4 vs 27.2; 32B 53.6 vs 43.6). The opposite of the expected direction. Both reason similarity and box overlap are higher on poor-info images (7B: similarity ≥ 0.60 on 63.1% vs 55.5%; IoU ≥ 0.3 on 63.9% vs 50.6%). The obvious explanations do not hold. Human reasons are the same length in both grades (median 11 words). Poor-info boxes are somewhat larger (median largest box 2.8% vs 1.9% of the image), but the gap survives within box-size halves (7B, boxes below the median: 54.8% vs 34.8% correct; above: 36.4% vs 18.7%), and larger boxes score *lower*, not higher. The paradox stays unexplained (cross-model table 6).
+- **Paired against the reference** (exact McNemar on rows both models scored, Bonferroni p < 0.0025): Qwen2.5-VL 32B, Qwen3-VL and Qwen3.5 give correct explanations significantly more often than the 7B; Gemma 4, InternVL and MiniCPM significantly less often. GLM (40.2% vs 36.5%, p = 0.04), the 7B 4-bit, the 3B and LLaVA-OneVision are not distinguishable from it.
+
+**Explanations on false alarms.** The explanations a supervisor would see most often are the ones attached to false alarms, since most YES answers on safe questions are wrong (cross-model table 12).
+
+| Model | False alarms | Region given | Median box, % of image (false alarm / true positive) | False alarms on hazard images | Box on a real violation of another rule |
+|---|---|---|---|---|---|
+| Qwen2.5-VL 7B | 1,635 | 98.8 | 4.1 / 1.4 | 902 | 23.5 [20.8, 26.3] |
+| Qwen2.5-VL 32B | 2,152 | 100.0 | 3.2 / 1.2 | 1,123 | 26.4 [23.9, 28.9] |
+| Qwen3-VL 8B | 1,815 | 99.9 | 2.8 / 1.2 | 957 | 29.6 [26.8, 32.5] |
+| GLM-4.1V 9B | 1,068 | 99.8 | 6.2 / 1.2 | 609 | 27.0 [23.5, 30.6] |
+| Gemma 4 12B | 1,568 | 100.0 | 5.4 / 1.3 | 839 | 8.6 [6.8, 10.5] |
+| InternVL3.5 8B | 1,927 | 97.8 | 1.0 / 0.5 | 1,018 | 7.6 [6.0, 9.3] |
+| MiniCPM-V 4.5 | 1,991 | 99.9 | 1.5 / 1.0 | 1,045 | 8.6 [7.0, 10.3] |
+| LLaVA-OneVision 7B | 2,379 | 0.8 | — | 1,215 | — |
+| *Qwen2.5-VL 3B* | *2,168* | *77.6* | *3.1 / 1.9* | *1,161* | *35.5 [32.4, 38.6]* |
+| *Qwen2.5-VL 7B 4-bit* | *1,520* | *94.5* | *6.0 / 1.5* | *819* | *18.5 [15.8, 21.2]* |
+| *Qwen3.5 9B* | *1,656* | *100.0* | *2.1 / 1.0* | *920* | *36.3 [33.3, 39.4]* |
+
+False alarm = YES on a pair that should be NO. Last column: on hazard images (negative-control questions), the stated box has IoU ≥ 0.30 with an annotated violation box of a *different* rule on the same image.
+
+- **False alarms come with a box, and the box looks as specific as a real one.** Every model that gives regions gives one on 94–100% of its false alarms, so a supervisor cannot tell a false alarm from a true one by whether a box is present.
+- **False-alarm boxes are 1.5–5× larger** than boxes on true positives (median 1–6% of the image against 0.5–1.9%): the model points at a general area rather than at a person or an object.
+- **About a quarter of false alarms on hazard images point at a real hazard under the wrong rule** (23–30% for the Qwen and GLM models; 8–9% for Gemma, InternVL and MiniCPM). There the model has seen a genuine violation and answered the wrong question with it. The rest point at nothing the annotation marks.
 
 ### 4.5 Faithfulness (M1, M2, M6): does the model use the region it names?
 
-**Causal test: masking the stated region.**
+**Causal test: masking the stated region.** Per rule is the primary view, because the conclusion changes by rule; pooled figures follow.
 
-| Model | Flip, black-out | Floor, black-out (n) | Flip, tokens removed | Floor, tokens (n) | Beats floor? |
-|---|---|---|---|---|---|
-| Qwen2.5-VL 7B | 27.9 | 33.8 (237) | 20.1 | 32.5 (237) | no |
-| Qwen2.5-VL 32B | 15.7 | 32.8 (64) | 8.6 | 35.9 (64) | no |
-| Qwen3-VL 8B | 20.7 | 29.3† (41) | 5.0 | 29.3† (41) | no |
-| GLM-4.1V 9B | **37.2** [35.2, 39.3] | 22.7† [11.4, 36.4] (44) | 15.8 | 22.7† (44) | **black-out yes**; tokens no |
-| Gemma 4 12B | 14.8 | 62.1† (29) | — | — | no |
-| InternVL3.5 8B | 6.7 | 47.3 (55) | — | — | no |
-| MiniCPM-V 4.5 | 4.0 | 27.2 (81) | — | — | no |
-| LLaVA-OneVision 7B | 21.2 | 58.3† (12) | — | — | no |
-| *Qwen2.5-VL 3B* | *14.4* | *55.3 (374)* | *12.4* | *44.4 (374)* | *no* |
-| *Qwen2.5-VL 7B 4-bit* | *25.8* | *24.4 (397)* | *17.8* | *23.9 (397)* | *at floor* |
-| *Qwen3.5 9B* | *35.9* | *14.3† (7)* | *10.6* | *42.9† (7)* | *floor too small* |
+**Black-out flip minus artefact floor, per rule** (percentage points, 95% bootstrap CI; floor rows in brackets).
+
+| Model | rule_1 PPE | rule_2 fall | rule_3 edge | rule_4 plant |
+|---|---|---|---|---|
+| Qwen2.5-VL 7B | −9.3 [−18.8, −0.1] (113) | **+12.2 [0.9, 23.2] (77)** | floor n = 5 | **+26.0 [10.5, 41.2] (42) ✓** |
+| Qwen2.5-VL 32B | floor n = 1 | −5.6 [−18.2, 6.4] (57) | floor n = 0 | floor n = 6 |
+| Qwen3-VL 8B | floor n = 7 | +10.6 [−5.0, 24.3] (31) | floor n = 1 | floor n = 2 |
+| GLM-4.1V 9B | +4.6 [−18.1, 26.3] (18)‡ | floor n = 4 | floor n = 0 | **+57.2 [39.1, 72.6] (22)‡ ✓** |
+| Gemma 4 12B | −49.8 [−67.2, −32.0] (29)‡ | floor n = 0 | floor n = 0 | floor n = 0 |
+| InternVL3.5 8B | floor n = 7 | −26.9 [−41.3, −12.6] (48) | floor n = 0 | floor n = 0 |
+| MiniCPM-V 4.5 | floor n = 0 | −14.1 [−24.5, −4.2] (78) | floor n = 1 | floor n = 2 |
+| LLaVA-OneVision 7B | −42.4 [−71.2, −10.6] (11)‡ | floor n = 0 | floor n = 0 | floor n = 1 |
+| *Qwen2.5-VL 3B* | *−48.6 [−56.8, −40.3] (150)* | *−28.2 [−38.7, −17.6] (96)* | *−41.5 [−51.3, −31.7] (108)* | *−46.0 [−67.3, −23.3] (20)‡* |
+| *Qwen2.5-VL 7B 4-bit* | *−12.4 [−22.0, −2.6] (107)* | ***+20.3 [10.2, 30.1] (103) ✓*** | *−62.9 [−89.4, −35.1] (11)‡* | ***+55.5 [42.8, 67.6] (176) ✓*** |
+| *Qwen3.5 9B* | *floor n = 1* | *floor n = 6* | *floor n = 0* | *floor n = 0* |
+
+Bold = the difference interval excludes zero (difference test, a stated deviation). ✓ = passes the rule specified in advance (flip and floor intervals do not overlap). ‡ floor under 30 rows: shown, not reportable. Floors under 10 rows are not tested. A floor row needs a NO answer that still comes with a region, which models rarely give (§3.8), so most rule × model floors are empty or tiny: the per-rule test is underpowered, not negative.
+
+**Pooled over rules** (appendix-level figures; about three in four rows are PPE).
+
+| Model | Flip, black-out | Floor, black-out (n) | Flip − floor, black-out [95% CI] | Flip, tokens removed | Floor, tokens (n) | Passes, rule set in advance |
+|---|---|---|---|---|---|---|
+| Qwen2.5-VL 7B | 27.9 | 33.8 (237) | −5.9 [−12.2, 0.3] | 20.1 | 32.5 (237) | no |
+| Qwen2.5-VL 32B | 15.7 | 32.8 (64) | −17.1 [−28.7, −5.6] | 8.6 | 35.9 (64) | no |
+| Qwen3-VL 8B | 20.7 | 29.3† (41) | −8.6 [−23.0, 5.1] | 5.0 | 29.3† (41) | no |
+| GLM-4.1V 9B | **37.2** [35.2, 39.3] | 22.7† [11.4, 36.4] (44) | **+14.5 [1.7, 26.5]** | 15.8 | 22.7† (44) | no (intervals overlap by 1.2 points) |
+| Gemma 4 12B | 14.8 | 62.1‡ (29) | −47.2 [−64.6, −29.5] | — | — | no |
+| InternVL3.5 8B | 6.7 | 47.3 (55) | −40.6 [−53.6, −27.5] | — | — | no |
+| MiniCPM-V 4.5 | 4.0 | 27.2 (81) | −23.2 [−33.1, −13.6] | — | — | no |
+| LLaVA-OneVision 7B | 21.2 | 58.3‡ (12) | −37.1 [−65.9, −6.1] | — | — | no |
+| *Qwen2.5-VL 3B* | *14.4* | *55.3 (374)* | *−40.9 [−46.2, −35.8]* | *12.4* | *44.4 (374)* | *no* |
+| *Qwen2.5-VL 7B 4-bit* | *25.8* | *24.4 (397)* | *+1.4 [−3.2, 5.8]* | *17.8* | *23.9 (397)* | *no (at floor)* |
+| *Qwen3.5 9B* | *35.9* | *14.3‡ (7)* | *not reportable (floor n = 7)* | *10.6* | *42.9‡ (7)* | *not testable (floor n = 7)* |
+
+† floor under 50 rows; ‡ under 30 rows (not reportable). Flip rates are conditional on a YES answer with a region; read them beside the YES share (§4.2).
 
 [fig] **Figure 7.** Flip rate vs artefact floor per model with intervals.
 
-- **Only GLM-4.1V's verdict reacts to blacking out its region more than to the edit in general:** 37.2% vs a floor of 22.7%. The intervals do not overlap, but only just, and the floor rests on 44 rows. It is the strongest causal evidence of faithfulness in the study and is reported with that caveat.
-- **Token removal never beats its floor**, in any model where it applies.
+- **By rule, the causal test detects reliance where flips are highest.** By the rule specified in advance, Qwen2.5-VL 7B passes on plant proximity (16-bit: flips 54.6% [47.4, 61.7] vs floor 28.6% [14.3, 42.9], n = 42; 4-bit: 65.2% vs 9.7%, n = 176), and the 4-bit also on fall protection (45.5% vs 25.2%, n = 103). The difference test adds fall protection for the 16-bit 7B (+12.2 points [0.9, 23.2]). GLM's plant-proximity flips (70.8% vs 13.6%, +57.2 points) also clear their floor, but on 22 floor rows, below the reporting floor. These cases show that the test can pass when a model does rely on its region, which matters for reading the negative results below.
+- **Pooled over rules, no model passes the rule specified in advance.** GLM-4.1V comes closest: 37.2% [35.2, 39.3] against a floor of 22.7% [11.4, 36.4]; the intervals overlap by 1.2 points, and the floor rests on only 44 rows. The direct difference test (a stated deviation) puts GLM's flips **14.5 points [1.7, 26.5] above its floor**, the only pooled positive difference among reportable floors; a one-sided Fisher exact test gives p = 0.032. *Correction: an earlier engineering-log chapter (s2_13) read the intervals as not overlapping; they do.*
+- **The floor is a conservative control.** It comes from different rows, runs in the opposite direction, and is drawn from near-miss NO answers (§3.8); all three push it up. Where a model's flips sit below its floor (most pooled differences are negative), the floor is measuring how easily a black box turns a hesitant NO into YES, not proving that the region is unused. A placebo-mask control on the same YES rows is the planned fix (§5.10).
+- **Paired against the reference**, on the YES-with-region rows both models answered, GLM flips more often than Qwen2.5-VL 7B (35.3% vs 28.2%, exact McNemar p = 2 × 10⁻⁸), as does Qwen3.5 (32.4% vs 26.8%, p = 2 × 10⁻⁸). Every other model flips significantly less, except the 7B 4-bit (24.3% vs 24.1%, p = 0.83) and LLaVA-OneVision (n = 61). GLM's verdicts are the most sensitive to their stated region.
+- **Token removal never beats its floor**, by either test, in any model where it applies (cross-model table 10).
 - **Per rule**, flips are highest for rule_4 (plant) and rule_2 (fall) and lowest for rule_3 (edge) in every full-battery model (e.g. GLM: rule_4 70.8, rule_2 50.7, rule_1 38.0, rule_3 26.0). Edge regions are large and diffuse; removing one part of a long edge may leave the rest visible.
 - **The box-only models ignore their own boxes.** InternVL and MiniCPM flip 4–7% against floors of 27–47%: their verdict does not depend on the region they state.
 
-**Attentional test: is attention on the stated region?**
+**Attentional test: is attention on the stated region?** (M2, pooled over rules; conditional on a stated region)
 
-| Model | Attention beats area null | Sink-free | Lift ≥ 2× | Supported share of stated regions | Supported over all rows |
+| Model | Attention–region agreement (beats area null) | Sink-free | Lift ≥ 2× | Sparsity: median Gini | Explanation coverage, all rows (M6) |
 |---|---|---|---|---|---|
-| Qwen2.5-VL 7B | 97.6 | 99.0 | 78.7 | 97.6 | 77.6 |
-| Qwen2.5-VL 32B | 87.8 | **97.0** | 71.0 | 87.8 (sink-free 97.0) | 80.0 |
-| Qwen3-VL 8B | 96.0 | 96.4 | 78.2 | 96.0 | 78.5 |
-| GLM-4.1V 9B | 96.0 | · | 75.2 | 96.0 | 54.6 |
-| Gemma 4 12B | **61.9** | · | 36.9 | 61.9 | 45.4 |
-| *Qwen2.5-VL 3B* | *97.9* | *98.9* | *80.3* | *97.9* | *68.3* |
-| *Qwen2.5-VL 7B 4-bit* | *97.2* | *98.7* | *77.5* | *97.2* | *75.7* |
-| *Qwen3.5 9B* | *98.1* | *98.2* | *84.1* | *98.1* | *74.9* |
+| Qwen2.5-VL 7B | 97.6 | 99.0 | 78.7 | 0.56 | 77.6 |
+| Qwen2.5-VL 32B | 87.8 | **97.0** | 71.0 | 0.71 | 80.0 |
+| Qwen3-VL 8B | 96.0 | 96.4 | 78.2 | 0.63 | 78.5 |
+| GLM-4.1V 9B | 96.0 | · | 75.2 | 0.46 | 54.6 |
+| Gemma 4 12B | **61.9** | · | 36.9 | 0.79 | 45.4 |
+| *Qwen2.5-VL 3B* | *97.9* | *98.9* | *80.3* | *0.59* | *68.3* |
+| *Qwen2.5-VL 7B 4-bit* | *97.2* | *98.7* | *77.5* | *0.56* | *75.7* |
+| *Qwen3.5 9B* | *98.1* | *98.2* | *84.1* | *0.66* | *74.9* |
 
-· = no sink probe run (optional for GLM and Gemma).
+· = no sink probe run (optional for GLM and Gemma). Gini = concentration of the whole attention grid (0 = even, 1 = one cell), the E-XAI sense of sparsity; grids differ in size between models, so compare roughly. Coverage = supported regions over all 3,882 questions; among rows with a region it equals the agreement column, so only the all-rows figure is shown.
 
 - **Models look where they say.** In four of five main full-battery models, attention on the stated region beats its area share on 88–98% of rows, and typically by 2× or more. Gemma 4 is the exception (62%; unprotected edges only 39%).
-- **The 32B dip is an attention sink.** One fixed grid cell holds 35.7% of 32B's attention on any image, including blank ones. Removing sink cells lifts 32B from 87.8% to 97.0%, and its rule_3 figure from 59.6% to 92.8%. The pre-registered figure is the first; the sink-free one is a secondary analysis.
-- **Completeness depends on YES share; the supported share of stated regions does not.** GLM's 54.6% "supported over all rows" is low only because it answers NO more often; of the regions it states, 96% are supported.
+- **The 32B dip is an attention sink.** One fixed grid cell holds 35.7% of 32B's attention on any image, including blank ones. Removing sink cells lifts 32B from 87.8% to 97.0%, and its rule_3 figure from 59.6% to 92.8%. The figure specified in advance is the first; the sink-free one is a secondary analysis.
+- **Sparsity does not track agreement.** Gemma 4 has the most concentrated attention (Gini 0.79) and the weakest agreement with its stated region (62%); GLM-4.1V has the most spread attention (0.46) and 96% agreement. Concentrated attention is not the same as attention on the right place.
+- **Coverage mostly restates the YES share.** GLM's 54.6% coverage is low only because it answers NO more often; of the regions it states, 96% are supported.
 
 **Faithfulness × correctness.** The central cross-tabulation (§5.2) puts every scored explanation in one of four cells:
 
@@ -641,7 +761,7 @@ Rows: YES answers to hazard questions whose rule has an annotated box. Interval 
 | *Qwen2.5-VL 7B 4-bit* | *17.1* | *12.0* | *14.5* | *56.4* | *1,187* |
 | *Qwen3.5 9B* | *22.1* | *10.3* | *19.5* | *48.0* | *1,301* |
 
-Faithful = blacking out the stated region flips the verdict. Because black-out flips rarely beat their floor (above), "faithful" here is an upper bound on causal faithfulness. With faithful = attention-supported instead, nearly every explanation is "faithful" (the two unfaithful cells together shrink to 0.2–8% for all Qwen and GLM tiers; Gemma 32%), which shows how much weaker the attentional criterion is.
+Faithful = blacking out the stated region flips the verdict. Because pooled black-out flips beat their floor in no model by the rule set in advance (above), "faithful" here is an upper bound on causal faithfulness. With faithful = attention-supported instead, nearly every explanation is "faithful" (the two unfaithful cells together shrink to 0.2–8% for all Qwen and GLM tiers; Gemma 32%), which shows how much weaker the attentional criterion is.
 
 ### 4.6 Stability (M3)
 
@@ -756,8 +876,8 @@ n ≈ 1,600 rows per perturbation (Llama 1,556; Molmo 831, because it gave only 
 
 ### 4.11 Breakdowns by rule and annotation grade
 
-- **By rule.** rule_4 separates models most on sensitivity (§4.2), and gives the highest flip rates (§4.5). rule_3 draws the most false alarms (93% for 7B 4-bit on all compliant images) and the lowest attention-on-region (32B 59.6% before sink removal; Gemma 39%).
-- **By annotation grade.** Correctness is higher on poor-info images for every box model with enough rows (§4.4). **[TODO]** Same split for the faithfulness metrics and for verdict accuracy.
+- **By rule** (the primary view; per-rule tables in §4.2, §4.4 and §4.5, all values in cross-model table 9). rule_4 separates models most on sensitivity and gives the highest flip rates and the only causal passes. rule_3 draws the most false alarms (specificity under 12% for every model but GLM), the fewest correct explanations (1–17%), and the lowest attention–region agreement (32B 59.6% before sink removal; Gemma 39%). Because rule_3 is weak on almost every metric and carries a quarter of the macro weight, macro averages sit below pooled ones for correctness and detection-plus-correctness in most models.
+- **By annotation grade** (cross-model table 5). Poor-info images draw fewer false alarms in almost every model: specificity rises from rich to poor info by 9–17 points for every Qwen tier but the 3B, and for Gemma, InternVL, MiniCPM, LLaVA-1.5 and Llama (e.g. 7B 28.2% → 45.7%), but by only about 2 points for GLM and the 3B, and not at all for LLaVA-OneVision or Molmo. Sensitivity changes little, mostly slightly lower on poor-info images (7B 95.3% → 91.5%; Llama 88.7% → 82.3%). Black-out flips are also more frequent on poor-info images (7B 21.2% → 38.7%; Qwen3-VL 13.9% → 30.9%), and floors tend to be lower there, but the floors rest on 2–203 rows per grade and their intervals are wide. The attention-supported share of stated regions does not depend on the grade (within 5 points). Together with the correctness paradox, this suggests the models find poor-info images *easier*, not harder; the grade appears to describe the annotation, not the photograph.
 
 ### 4.12 Headline summary table
 
@@ -769,15 +889,15 @@ The full table, every metric for all 14 tiers with symbols for not-applicable an
 
 ### 5.1 Answers to the research questions
 
-**RQ1, correctness.** Explanations are correct in 8–48% of scored cases; the best (Qwen2.5-VL 32B) is under half. The failure is location, not content: models name the right hazard type 94–99% of the time, and their reasons reach the 0.60 similarity threshold in 53–70% of cases, but the stated box overlaps the annotated one (IoU ≥ 0.3) in only 13–70%. "Right answer, wrong reason" (a YES on a real hazard with an incorrect explanation) is 52–92% in every model.
+**RQ1, correctness.** Explanations given on YES answers are correct in 7–44% of cases (macro over rules; 8–48% pooled); the best (GLM-4.1V macro, Qwen2.5-VL 32B pooled) is under half. Counted over every hazard question, a hazard is detected and correctly explained 7–43% of the time (macro), best for 32B. The failure is location, not content: models name the right hazard type 94–99% of the time, and their reasons reach the 0.60 similarity threshold in 53–70% of cases, but the stated box overlaps the annotated one (IoU ≥ 0.3) in only 13–70%. "Right answer, wrong reason" (a YES on a real hazard with an incorrect explanation) is 52–92% in every model.
 
-**RQ2, faithfulness.** Two kinds of evidence disagree. *Attentionally*, models look where they say: attention favours the stated region on 88–98% of rows in four of five readable models. *Causally*, the verdict seldom depends on it: removing the region's pixels or tokens changes the verdict less often than the same edit changes a NO answer, in every main model except GLM-4.1V under black-out. The safest reading is that the stated region is *where the model looked*, not *what decided the answer*. GLM is the one model with evidence of both.
+**RQ2, faithfulness.** Two kinds of evidence disagree. *Attentionally*, models look where they say: attention favours the stated region on 88–98% of rows in four of five readable models. *Causally*, the verdict seldom depends on it: removing the region's pixels or tokens changes the verdict less often than the same edit changes a NO answer, in every model when pooled over rules, by the test specified in advance. Rule by rule the test does detect reliance: plant proximity in Qwen2.5-VL 7B (16-bit and 4-bit) and fall protection in the 4-bit pass, which shows the test can pass. GLM-4.1V comes closest pooled under black-out (intervals overlapping by 1.2 points); a direct difference test, a stated deviation, puts its flips 14.5 points above the floor, and it flips more than the reference in a paired test. Because the floor errs high (§3.8), the pooled negatives are conservative. The safest reading is that the stated region is *where the model looked*, not *what decided the answer*.
 
 **RQ3, reliability.** Stability ranges from 10% to 87% unanimous; newer and larger models are steadier, and NO answers are less stable than YES. Robustness is fair for mild degradations (low light, contrast: 85–97%), poorer for blur and occlusion, and there is no sign of a colour shortcut for PPE. Apparent robustness in YES-biased models is an artefact of the bias.
 
 **RQ4, model choice.** It matters a great deal, and no model wins on every metric. Paired tests separate every main model from the reference except Gemma 4. Scale improves explanations and stability but not judgement; a newer generation at the same size gets most of the benefit of scale; 4-bit quantisation is nearly free for explanation metrics but can wreck one rule (plant proximity). Tiled-image models (InternVL, MiniCPM, LLaVA-OV) are the weakest explainers: confident boxes that neither match the hazard nor matter to the verdict.
 
-**RQ5, the reference.** The annotation is a good but incomplete reference: annotated violations are almost always real, and the errors are omissions, especially for plant proximity. About one image in eight disagrees with the annotation after audit. Correcting the reference raises the more sensitive models' scores, so annotation omissions systematically understate them.
+**The reference standard (§3.9, validation).** The annotation is a good but incomplete reference: annotated violations are almost always real, and the errors are omissions, especially for plant proximity. About one image in eight disagrees with the annotation after audit. Correcting the reference raises the more sensitive models' scores, so annotation omissions systematically understate them.
 
 ### 5.2 Faithfulness × correctness: right for the right reason?
 
@@ -790,9 +910,9 @@ The four cells of §4.5 give each model a profile:
 | **Correct + unfaithful** | the right region is named but the verdict does not depend on it: decorative but accurate | 32B (38.4%), Qwen3-VL (28.5%) |
 | **Incorrect + unfaithful** | wrong and unused | the majority in every model; 88–89% for InternVL and MiniCPM |
 
-Two observations matter for deployment. First, **32B's high correctness is mostly "correct but unfaithful"**: it names the right place, but blacking that place out rarely changes its YES. That fits its YES bias (99.8% sensitivity, 15.8% specificity): a model that says YES regardless has little reason to change its answer when evidence is removed. Second, **GLM's profile is the most causal**: its verdicts depend on its regions more than any other model's, both when the region is right and when it is wrong. This is what a supervisor would want from an explainer, though 60% of GLM's explanations are still incorrect, more often on the wording of the reason (54% reach the similarity threshold) than on the box (70% overlap).
+Two observations matter for deployment. First, **32B's high correctness is mostly "correct but unfaithful"**: it names the right place, but blacking that place out rarely changes its YES. That fits its YES bias (99.8% sensitivity, 15.8% specificity): a model that says YES regardless has little reason to change its answer when evidence is removed. Second, **GLM's profile is the most causal**: its verdicts depend on its regions more than any other model's (paired test, §4.5), both when the region is right and when it is wrong, and its pooled flips clear the artefact floor by the difference test, though not by the stricter rule specified in advance. This is what a supervisor would want from an explainer, though 60% of GLM's explanations are still incorrect, more often on the wording of the reason (54% reach the similarity threshold) than on the box (70% overlap).
 
-Because black-out flips rarely beat their floor, the "faithful" cells are upper bounds. **[?]** Option: recompute the cross-tab counting a flip as faithful only where the model's black-out rate beats its floor (i.e. GLM only), which would collapse every other model's faithful cells to "not shown".
+Because no model's pooled black-out flips beat their floor by the rule specified in advance, the "faithful" cells are upper bounds for every model. Gating the cross-tab by that rule would leave no model with a demonstrated faithful cell; the cells are kept to compare models' profiles, not as evidence of faithfulness.
 
 ### 5.3 Naming the hazard is not locating it
 
@@ -802,9 +922,9 @@ Every main model names the hazard type almost perfectly, and the reasons it writ
 
 The reason-first prompt (chosen for measurability, §3.4) and the models' own tendencies produce a strong YES bias, and it propagates:
 - **Robustness**: a model that always says YES survives every perturbation on YES rows; damage pushes biased models further towards YES (Molmo: 0% of NO verdicts survive blur).
-- **Completeness**: the share of supported explanations over all rows rises with the YES share; the supported share of *stated* regions does not, and should be the reported figure.
+- **Explanation coverage**: the share of supported explanations over all rows rises with the YES share; attention–region agreement, computed over stated regions, does not.
 - **Faithfulness**: a model that says YES regardless rarely flips when evidence is removed, which lowers its flip rate independently of how it uses regions.
-- **Correctness**: it is computed only on YES answers, so a YES-biased model has more, and easier, rows.
+- **Correctness**: it is computed only on YES answers, so a YES-biased model is scored on more rows. Its extra rows are not easier: on the rows a model scored but the 7B reference did not (the reference said NO or gave no box), correctness differs from the shared rows by −5 to +7 points, with every interval including zero (cross-model table 11). The unconditional "detected and correctly explained" figure (§4.4) and paired comparisons on rows both models scored remove the issue.
 
 The study's rule, never read sensitivity without specificity, generalises: **never read any metric of a model without its YES share.**
 
@@ -812,14 +932,15 @@ The study's rule, never read sensitivity without specificity, generalises: **nev
 
 - **Black-out** is out-of-distribution: it flips 23–62% of NO answers to YES, presumably because a black rectangle looks like a hole, a shadow or an opening. The floor exists to catch exactly this, and it is large.
 - **Token removal** avoids pixel artefacts but changes the sequence the model sees. Its floor was inflated until token positions were preserved (§3.11), and remains 23–44%.
-- Neither method beats its floor in most models. Either the stated region truly does not drive the verdict, or both tests are too blunt to show it. The pre-registered rule (claim faithfulness only above the floor) answers that ambiguity conservatively: **no claim of causal faithfulness except for GLM under black-out.**
+- Pooled, neither method beats its floor in any model by the rule specified in advance. Either the stated region truly does not drive the verdict, or the tests are too blunt to show it. Three features of the floor push it up: it comes from different rows, runs NO → YES (the direction a YES-biased model takes easily), and is drawn from near-miss NO answers. The rule answers the ambiguity conservatively: **no pooled claim of causal faithfulness for any model**, and per-rule claims for plant proximity in Qwen2.5-VL 7B (plus fall protection in the 4-bit). The difference test adds GLM pooled (+14.5 points) and fall protection for the 16-bit 7B. GLM's plant-proximity pass rests on 22 floor rows.
+- **The placebo-mask control** fixes the floor's three confounds: on the same YES rows, mask a random region of the same size that overlaps neither the stated region nor any annotated hazard, and compare flips pair by pair (McNemar). If stated-region masks flip more often than placebo masks, the model relies on its region beyond the edit itself. Together with the per-rule passes, this is what shows the causal test can pass. It is the next analysis (§5.10).
 - Attention gives a consistent but weaker signal, and needs sink correction for some models (32B). It cannot be read at all for tiled models.
 - Methods for a sharper test: inpainting the region with plausible background, counterfactual insertion (adding a hazard to a safe image), and per-model floors on matched rows. See §5.10.
 
 ### 5.6 Design effects across models
 
 - **Tiled images** (InternVL, MiniCPM, LLaVA-OV) produce the weakest explanations: low IoU, and verdicts that ignore the box. Tiling may break the link between a coordinate on the full image and what each tile encodes; this is a hypothesis, not tested here.
-- **Thinking before answering** (GLM) brings the best balance of sensitivity and specificity, the best box overlap and the only causal faithfulness, at 5× the latency and with 2.5% of replies running out of budget.
+- **Thinking before answering** (GLM) brings the best balance of sensitivity and specificity, the best box overlap and the verdicts most sensitive to their stated region, at 5× the latency and with 2.5% of replies running out of budget.
 - **Points vs boxes** (Molmo): a point is easier to state and to score, but Molmo's verdicts are uninformative, so its points describe *where a hazard would be* rather than *whether there is one*.
 - **Cross-attention** (Llama) leaves no grid to read and no tokens to remove; such models can only be judged on verdicts, which here were also the least robust and among the least stable.
 - **No separate encoder** (Gemma 4): the most human-like reasons in the roster but the worst-placed boxes among full-battery models, partly a coordinate-order slip.
@@ -828,19 +949,19 @@ The study's rule, never read sensitivity without specificity, generalises: **nev
 
 - **None of these models is ready to raise alarms unsupervised.** At real hazard rates most alarms would be false (PPV 13–22%).
 - **As a triage aid**, high-sensitivity models with stable answers (Qwen3-VL: 99% sensitivity, 87% unanimous, 2 s) could pre-screen images for a human, if their false-alarm load is acceptable.
-- **As an explainer**, GLM-4.1V is the most trustworthy profile (balanced verdicts, best boxes, faithful under black-out), if 10 s per answer is acceptable.
+- **As an explainer**, GLM-4.1V is the most trustworthy profile (balanced verdicts, best boxes, verdicts most sensitive to masking its region), if 10 s per answer is acceptable.
 - **Show the box, check the box.** The sentence is persuasive and mostly on topic; the box is where errors are visible.
 - **Run several times.** Disagreement among sampled replies is a cheap uncertainty signal; for LLaVA-1.5 and Llama the majority overturns the greedy answer in 27% of cases.
 - **Beware plant proximity.** It is the rule with the fewest examples, the most model disagreement, the strongest quantisation effect, and the most annotation omissions.
 
 ### 5.8 Limitations
 
-- **Reference quality.** The annotation omits real violations (§4.10); 47% of images are self-graded "poor info"; no inter-annotator agreement is published. The audits used an AI first reader with one human adjudicator (the study owner), not independent experts.
+- **Reference quality.** The annotation omits real violations (§4.10); 47% of images are self-graded "poor info"; no inter-annotator agreement is published. The audits used an AI first reader with one human adjudicator (the study owner), who reviewed only the 40 hardest images: the first reader's agreements with the annotation were never independently checked, and no inter-rater agreement can be reported. A second human rater on a subsample is planned.
 - **Rare rules.** rule_4 (70) and rule_2 (84) have wide intervals whatever the method.
 - **One prompt, one format, one language.** Results may change with prompt wording, answer order, or format; the reason-first order deliberately trades specificity for measurability.
 - **Greedy decoding** for all main metrics; vendor defaults (beam search, sampling) were not used.
-- **Automatic correctness judge.** MiniLM similarity and embedding-based hazard matching are weaker than expert judgement; IoU ≥ 0.3 is permissive; one model box is compared with possibly several annotated boxes.
-- **Faithfulness tests are blunt.** Black-out and token removal both have large artefact floors; attention is correlational; tiled and cross-attention models cannot be tested internally.
+- **Automatic correctness judge.** MiniLM similarity and embedding-based hazard matching are weaker than expert judgement; the 0.60 similarity floor has not yet been validated against human judgement (planned: about 100 pairs); hazard matching is near ceiling by construction; IoU ≥ 0.3 is permissive; one model box is compared with possibly several annotated boxes.
+- **Faithfulness tests are blunt.** Black-out and token removal both have large artefact floors, built on few rows and confounded upwards; attention is correlational; tiled and cross-attention models cannot be tested internally.
 - **Deviations.** GLM's 1,024-token budget; LLaVA-1.5's padded square; Gemma's mixed coordinate order kept as error; sink-free scores are secondary.
 - **Scope.** Zero-shot only, no fine-tuning; open models only, no closed APIs; 16-bit only for 13 of 14 models.
 - **Images.** All from one dataset of Chinese construction sites; generalisation to other regions, camera set-ups or video is untested.
@@ -851,12 +972,12 @@ Before any results, the architecture document listed outcomes that would falsify
 
 | Criterion (stated in advance) | Result | Verdict |
 |---|---|---|
-| Explanation correctness below ~0.4 for **every** model | 32B 47.6%, Qwen3-VL 42.0% above; all others below | **not met** (narrowly) |
+| Explanation correctness below ~0.4 for **every** model | macro: GLM 44.2%, 32B 42.8% above (pooled: 32B 47.6%, Qwen3-VL 42.0%); all others below | **not met** (narrowly) |
 | Token-removal flip rates near zero (explanations decorative) | 5–20%, not near zero, but never above their artefact floor | **ambiguous**; in spirit, met |
-| Right-answer-wrong-reason rate above ~0.4 | 52–92% in **every** model | **met** |
+| Right-answer-wrong-reason rate above ~0.4 | 52–92% in **every** model | **met**, but see note |
 | Greyscale collapses PPE detection everywhere | 89–100% of PPE YES verdicts survive | **not met** |
 
-By the study's own standard, **the premise is falsified on the right-answer-wrong-reason criterion for every model**, and survives only narrowly on correctness for two models. As the architecture document said in advance: if any of these hold, that is the finding. The finding is that current open VLMs give explanations that are plausible, mostly on topic and attended to, but too often misplaced, and too seldom causally used, to be audited as they stand.
+**The first and third criteria measure the same quantity.** Right answer, wrong reason is defined as 1 − correct on the same rows, so "above 0.4" means "correct below 0.6": the third criterion is the first at a looser cut, and it is met because no model reaches 60% correct explanations. Read together, they say no model's explanations are correct as often as 60% of the time, and only two reach 40%. By the study's own standard, any criterion met falsifies the premise, so **the premise is falsified for every model**, while correctness alone clears the stricter 0.4 bar narrowly for two models. As the architecture document said in advance: if any of these hold, that is the finding. The finding is that current open VLMs give explanations that are plausible, mostly on topic and attended to, but too often misplaced, and too seldom causally used, to be audited as they stand.
 
 ### 5.10 Future work
 
@@ -866,14 +987,15 @@ By the study's own standard, **the premise is falsified on the right-answer-wron
 4. **A stronger correctness judge**: expert review of a stratified sample, and agreement between it and the automatic score.
 5. **Closed models** (GPT-4o, Gemini) on verdicts and boxes, if cost and data-sharing allow.
 6. **Fine-tuning** a small model on the training split to see whether explanations become more faithful, not only more accurate.
-7. **Paired comparisons on explanation metrics** (correctness, flips) across models, not only verdicts.
-8. **The poor-info paradox** (§4.4): explain why explanations score higher on poorly annotated images.
+7. **Placebo-mask control** (next; advisor review 2026-12-21): mask a random same-size region on the same YES rows and compare pair by pair with stated-region masks, for every model that gives boxes. It removes the floor's three confounds and settles GLM-4.1V, whose pooled flips miss the rule specified in advance by 1.2 points on a 44-row floor.
+8. **The poor-info paradox** (§4.4, §4.11): reason length and box size do not explain it; inspect what distinguishes the two grades' photographs.
+9. **Validation of the judges**: human judgement on about 100 reason pairs against the 0.60 similarity floor, and a second human rater for the audit subsample (Cohen's κ).
 
 ---
 
 ## 6. Conclusion
 
-Fourteen open vision–language models were asked the same safety questions about the same construction-site photographs, and every answer was scored on seven explainability metrics through one harness, with thresholds fixed in advance and three measurement faults corrected in the open. The models are good at sounding right: they name the right hazard almost every time, write reasons close to a human's, and look at the region they claim. They are poor at being checkably right: most say YES too readily, at most half their explanations put the box in the right place, and in all but one model the verdict does not depend on the region they cite. Against the study's own pre-stated criteria, explanations from current open VLMs are not yet good enough to audit unsupervised. GLM-4.1V comes closest, as a balanced judge whose verdicts react to its regions, while Qwen2.5-VL 32B and Qwen3-VL give the most correct boxes. The way forward is to show, check and test the box, not only the sentence.
+Fourteen open vision–language models were asked the same safety questions about the same construction-site photographs, and every answer was scored on seven explainability metrics through one harness, with thresholds specified in advance and three measurement faults corrected in the open. The models are good at sounding right: they name the right hazard almost every time, write reasons close to a human's, and look at the region they claim. They are poor at being checkably right: most say YES too readily, at most half their explanations put the box in the right place, and, outside plant proximity in one model, the verdict does not demonstrably depend on the region they cite. Against the study's own criteria, stated in advance, explanations from current open VLMs are not yet good enough to audit unsupervised. GLM-4.1V comes closest, as a balanced judge whose verdicts react to its regions more than any other model's, while Qwen2.5-VL 32B detects and correctly explains the most hazards overall. The way forward is to show, check and test the box, not only the sentence.
 
 ---
 

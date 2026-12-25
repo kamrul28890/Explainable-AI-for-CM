@@ -393,7 +393,7 @@ def fig_faith():
     for yi, a, b in zip(y2, pre, free):
         if not np.isnan(b):
             ax.plot([a, b], [yi, yi], color="#bdbdbd", lw=1.2, zorder=1)
-    ax.scatter(pre, y2, s=18, color=S1, label="pre-registered", zorder=2)
+    ax.scatter(pre, y2, s=18, color=S1, label="specified in advance", zorder=2)
     ax.scatter(free, y2, s=18, color=S3, marker="D", label="sink-free", zorder=2)
     ax.set_yticks(y2, [NAME[t] for t in tiers2])
     ax.set_xlim(55, 101)

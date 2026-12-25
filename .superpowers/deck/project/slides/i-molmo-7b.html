@@ -1,0 +1,20 @@
+<section id="i-molmo-7b" class="interp">
+<p class="eyebrow">Model 9 · what it means</p>
+<h2>Molmo-7B-D: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Says YES to 99% of questions, including 99% of safe images: its verdicts cannot be read as detection.</li>
+<li>It points instead of drawing a box. Its point lands inside the annotated hazard box 55% of the time; a point fixed at the image centre lands there 18% of the time.</li>
+<li>27% of its replies point at exactly the image centre (50, 50). Its other points hit 59%.</li>
+<li>Fairly stable (69% unanimous) and quick (3.5 s). 95–97% of verdicts survive image damage, but only because it nearly always says YES.</li>
+<li>Takeaway: it finds where the hazard would be, but cannot tell safe from unsafe.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.3%"></div></div><p class="bv">99.3%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:0.9%"></div></div><p class="bv">0.9%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Point inside box</p><div class="track"><div class="fill" style="width:54.9%"></div></div><p class="bv">54.9%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:69.0%"></div></div><p class="bv">69%</p></div>
+</div>
+</div>
+</section>

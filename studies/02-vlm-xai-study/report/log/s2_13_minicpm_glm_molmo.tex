@@ -109,11 +109,13 @@ reasoning had not finished within 1,024 tokens, and 56 of the 108 were hazard qu
 replies only, sensitivity is 86.5\% and specificity 57.3\%. The headline figures count an unparsed reply as
 a miss, as for every model.
 
-\textbf{GLM is the first model whose verdict reacts to its blacked-out region more than to the edit in
-general.} Blacking out its region flips 37.2\% [35.2, 39.3] of verdicts against an artefact floor of 22.7\%
-[11.4, 36.4]. The intervals do not overlap, but only just, and the floor rests on 44 rows. Removing the
-region's tokens flips 15.8\%, below the same floor. The black-mask result is the strongest faithfulness
-evidence in the study so far and is reported with its small floor.
+\textbf{GLM's verdict reacts to its blacked-out region more than any earlier model's, but not beyond the
+artefact floor.} Blacking out its region flips 37.2\% [35.2, 39.3] of verdicts against an artefact floor of
+22.7\% [11.4, 36.4], with the floor resting on 44 rows. \emph{Correction (2026-12-19): this chapter first read
+the two intervals as not overlapping. They overlap by 1.2 points (35.2 $<$ 36.4), so by the pre-registered rule
+GLM, like every other tier, shows no causal faithfulness; \texttt{scripts/25\_cross\_model.py} now checks the
+rule mechanically.} Removing the region's tokens flips 15.8\%, below the same floor. The black-mask result is
+still the closest any model comes, and a larger floor sample would settle it.
 
 \textbf{GLM's completeness is low for a reason that is not about its explanations.} Stage~9's supported
 share (54.6\%) is counted over all 3,882 questions, and GLM states a region on 56.9\% of them, because it

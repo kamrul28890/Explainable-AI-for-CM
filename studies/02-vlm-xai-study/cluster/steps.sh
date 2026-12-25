@@ -83,6 +83,8 @@ chain_s4() { step stage4 $PY scripts/04_descriptive_accuracy.py --model "$MODEL"
 chain_s5() { step stage5 $PY scripts/05_sparsity.py --model "$MODEL" --resume ${S5_EXTRA:-}; }
 chain_s6() { step stage6 $PY scripts/06_stability.py --model "$MODEL" --resume; }
 chain_s8() { step stage8 $PY scripts/08_robustness.py --model "$MODEL" --resume; }
+# Placebo-mask control for Stage 4 (advisor review 2026-12-21): its own chain, after s4.
+chain_pm() { step placebo $PY scripts/26_placebo_mask.py --model "$MODEL" --resume; }
 
 # Rebuild the report from whatever is in the tree. Not a step: it must rerun
 # every time a late chain (s8, comp) adds results to an already-final tree.
@@ -134,6 +136,7 @@ after_chain() {
         comp) echo "== COMPLEMENT COMPLETE  $(date -Is)"
               [[ -e $STATE/final.done ]] && report_now && echo "== report rebuilt with comp" ;;
         final) echo "== BATTERY COMPLETE  $(date -Is)" | tee "$STATE/COMPLETE" ;;
+        pm)    echo "== PLACEBO MASK COMPLETE  $(date -Is)" ;;
         vo)    echo "== VERDICT-ONLY BATTERY COMPLETE  $(date -Is)" | tee "$STATE/COMPLETE" ;;
         s2)    report_now && echo "== STAGE 2 ONLY COMPLETE  $(date -Is)" | tee "$STATE/COMPLETE" ;;
     esac

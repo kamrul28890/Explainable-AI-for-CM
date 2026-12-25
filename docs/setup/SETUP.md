@@ -101,7 +101,7 @@ pip install -r requirements/base.txt -r requirements/cuda.txt
 ### A6. Install the pilot package (editable)
 
 ```bash
-pip install -e studies/01-florence2-pilot
+pip install -e studies/01-florence2-pilot -e studies/02-vlm-xai-study
 ```
 
 ### A7. Register the Jupyter kernel
@@ -159,7 +159,7 @@ torch for macOS comes from the normal PyPI index — no `--index-url`, unlike CU
 
 ```bash
 pip install -r requirements/base.txt -r requirements/mac.txt
-pip install -e studies/01-florence2-pilot
+pip install -e studies/01-florence2-pilot -e studies/02-vlm-xai-study
 python -m ipykernel install --user --name xai-pilot --display-name "Python (xai-pilot)"
 ```
 
@@ -299,6 +299,7 @@ Jupyter kernels first.
 | dataset (~4.5 GB) | far too large for git | `scripts/download_data.py` |
 | model weights | several GB, and freely re-downloadable | `scripts/download_data.py` |
 | `personal_notes.docx` | private | not published |
+| `output/`, `report/advisor/`, `claude-memory/` | private, or derived from dataset images | private HF dataset; see [HANDOFF.md](../HANDOFF.md) |
 
 Results CSVs **are** committed. That is what lets the development machine do all
 analysis without a GPU.

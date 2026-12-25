@@ -17,6 +17,7 @@ XAI framework, extended with a seventh metric of our own.
 
 | you want to… | read |
 |---|---|
+| **resume work on another machine** | **[docs/HANDOFF.md](docs/HANDOFF.md)**: where code, artifacts and data live, current status, next steps |
 | understand the research design | **[Architecture document](docs/architecture/vlm-xai-study-architecture.md)** — self-contained, assumes no background |
 | set up a new machine | [docs/setup/SETUP.md](docs/setup/SETUP.md) |
 | regenerate the results | [docs/setup/REPRODUCE.md](docs/setup/REPRODUCE.md) |
@@ -57,7 +58,7 @@ Results: [`studies/01-florence2-pilot/results/`](studies/01-florence2-pilot/resu
 | robustness (answer survival) | 0.807 | 652 |
 | bounded completeness | 0.436 | 163 |
 
-### Study 2 — VLM XAI study *(designed; implementation starting)*
+### Study 2 — VLM XAI study *(14 models run; report in draft)*
 
 Replaces the geometric proxy with models that can simply be **asked the question**,
 and compares three of them — isolating the effect of model *scale* and model
@@ -186,8 +187,11 @@ python scripts/check_environment.py
 - [x] Study 1 — pilot complete, results frozen and published
 - [x] Study 1 — walkthrough notebook with committed outputs
 - [x] Study 2 — architecture and methodology designed
-- [ ] Study 2 — Stage 0 feasibility gate
-- [ ] Study 2 — implementation and full run
+- [x] Study 2 — Stage 0 feasibility gate
+- [x] Study 2 — full battery on 14 open VLMs in 16-bit (RCAC Scholar A40)
+- [x] Study 2 — report draft v0.2 (`studies/02-vlm-xai-study/report/`)
+- [ ] Study 2 — placebo-mask control across models (validated on Qwen2.5-VL-7B)
+- [ ] Study 2 — manuscript
 
 ---
 

@@ -103,3 +103,27 @@ median latency  2.43 s vs 10.82 s frozen
 
 Greedy decoding reproduces exactly on one machine (a GPU test checks this) and
 not across machines.
+
+## Placebo-mask control (2026-12-21)
+
+`scripts/26_placebo_mask.py` blacks out a same-size block at a free position
+(no overlap with the stated box or any annotated violation) on the rows Stage 4
+masked. Each tier needs the same environment flags it was run with:
+
+| tier | flags |
+|---|---|
+| qwen7b-bf16, qwen7b-4bit | `XAI_REGION_FRAME=rescaled` |
+| qwen32b-bf16 (`NGPU=2`, `--gres=gpu:2`), qwen3b-bf16 | `XAI_BACKEND=hf,XAI_REGION_FRAME=rescaled` |
+| glm41v-9b (also `MAX_LINKS=20`), gemma4-12b, minicpmv45-8b, qwen35-9b | `XAI_ENV=/scratch/scholar/mkamrul/xai/envB,XAI_REGION_FRAME=rescaled,XAI_ABLATION_POSITIONS=preserved` |
+| qwen3vl-8b, internvl35-8b | `XAI_ENV=/scratch/scholar/mkamrul/xai/envB,XAI_ABLATION_POSITIONS=preserved` |
+| llavaov-7b | none |
+
+```
+# 40-row validation (pytest + stated-region rerun check), then the full run
+sbatch --export=ALL,MODEL=<tier>,<flags> cluster/placebo_validate.sbatch
+sbatch --export=ALL,MODEL=<tier>,<flags> --gres=gpu:1 --job-name=pm_<tier> cluster/chain.sbatch pm
+```
+
+Validated on qwen7b-bf16 (job 507067): the stated-region rerun reproduced
+Stage 4 on 32/32 rows; placebo flips 2/32 vs 17/32 for the stated box; 8/40
+rows had no legal placement.

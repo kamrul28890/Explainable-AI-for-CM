@@ -21,7 +21,7 @@
 #SBATCH --output=/scratch/scholar/mkamrul/xai/logs/chain-%x-%j.out
 
 set -uo pipefail
-CHAIN="${1:?usage: chain.sbatch <base|s4|s5|s6|s8|final|comp|vo|s2>}"
+CHAIN="${1:?usage: chain.sbatch <base|s4|s5|s6|s8|final|comp|vo|s2|pm>}"
 # Not $(dirname "$0"): SLURM runs a COPY of this script from its spool
 # directory, so $0 points there and env.sh is not beside it.
 HERE="${XAI_CLUSTER_DIR:-/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/cluster}"

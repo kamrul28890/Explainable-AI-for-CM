@@ -6,6 +6,9 @@
 personal_notes.docx
 *personal*.docx
 output/
+# Kept in the private Hugging Face repo instead (docs/HANDOFF.md).
+studies/02-vlm-xai-study/report/advisor/
+claude-memory/
 
 # --- Legacy pre-migration path ---------------------------------------------
 # pilot/ was renamed to studies/01-florence2-pilot/. On this machine a stub
@@ -64,7 +67,9 @@ __pycache__/
 
 # --- Tooling state (not project artifacts) ---------------------------------
 .claude/
-.superpowers/
+# .superpowers/ is tool state, except the deck builder the report tables come from.
+.superpowers/*
+!.superpowers/deck/
 
 # --- OS / editor cruft -----------------------------------------------------
 .DS_Store
