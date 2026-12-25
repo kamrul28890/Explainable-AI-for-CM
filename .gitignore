@@ -9,6 +9,8 @@ output/
 # Kept in the private Hugging Face repo instead (docs/HANDOFF.md).
 studies/02-vlm-xai-study/report/advisor/
 claude-memory/
+claude-config/
+.hf-artifacts/
 
 # --- Legacy pre-migration path ---------------------------------------------
 # pilot/ was renamed to studies/01-florence2-pilot/. On this machine a stub

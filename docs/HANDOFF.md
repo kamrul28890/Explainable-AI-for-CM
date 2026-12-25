@@ -8,42 +8,42 @@ Status as of 2026-12-25. Read this first after cloning.
 |---|---|---|
 | code, configs, tests, results CSVs, reports, engineering log | this GitHub repo, branch **`scaleup/phase1`** | `git clone -b scaleup/phase1 …` |
 | deck builder + per-model numbers (`metrics.json`) | `.superpowers/deck/` in this repo | comes with the clone |
-| audit images, meeting briefing, advisor notes, Claude Code memory | private HF dataset `kamrul28890/explainable-ai-cm-artifacts` | `hf download` (below) |
+| audit images, meeting briefing, advisor notes, Claude Code memory and config | private HF dataset `kamrul28890/explainable-ai-cm-artifacts` | `scripts/bootstrap.sh` (below) |
 | ConstructionSite dataset (~4.5 GB) | public HF dataset `LouisChen15/ConstructionSite` | `python scripts/download_data.py --what dataset` |
 | model weights | Hugging Face hub; working copies on Scholar `/scratch/scholar/mkamrul/xai/repo/models/` | `scripts/download_data.py --what models`, only needed on a GPU machine |
 | GPU runs in progress | RCAC Scholar, `studies/02-vlm-xai-study/cluster/` | see "Scholar" below |
 
-## Set up a Mac (about 15 minutes)
+## Set up a Mac (one script)
+
+Before you start, put two things on the Mac by hand. Neither goes in git or on Hugging Face:
+- a Hugging Face read token: run `hf auth login` once the venv exists, or `export HF_TOKEN=…`;
+- the Scholar SSH key, at `~/.ssh/rcac_scholar`.
 
 ```bash
 git clone -b scaleup/phase1 https://github.com/kamrul28890/Explainable-AI-for-CM.git
 cd Explainable-AI-for-CM
-python3.10 -m venv .venv && source .venv/bin/activate
-pip install -r requirements/base.txt -r requirements/mac.txt
-pip install -e studies/01-florence2-pilot -e studies/02-vlm-xai-study
-
-hf auth login                       # a read token from huggingface.co/settings/tokens
-hf download kamrul28890/explainable-ai-cm-artifacts --repo-type dataset --local-dir .
+bash scripts/bootstrap.sh            # add --with-dataset for the 4.5 GB images
 ```
 
-The download puts `output/`, `studies/02-vlm-xai-study/report/advisor/` and `claude-memory/` in place. All three are gitignored.
+`scripts/bootstrap.sh` is safe to rerun and never overwrites files the machine already has. It:
+1. builds `.venv` (Python 3.10) with the base and Mac requirements and both study packages;
+2. downloads the private HF repo into `.hf-artifacts/`, then copies `output/`, `studies/02-vlm-xai-study/report/advisor/`, `claude-memory/` and `claude-config/` into place;
+3. sets up Claude Code: the global `~/.claude/CLAUDE.md`, user skills, and `settings.json` (model, effort, enabled plugins) merged into any existing one. It copies the project memory into `~/.claude/projects/<slug>/memory/`;
+4. adds the `Host scholar` SSH entry and tests `ssh scholar`;
+5. downloads the dataset, if asked;
+6. runs the study-2 test suite on CPU.
 
-**Claude Code memory.** Start `claude` once in the repo, so it creates its project folder. Then copy:
+It ends with a list of anything left for you. Restart Claude Code afterwards, so it loads the memory. If a plugin from `enabledPlugins` doesn't appear, run `/plugin install <name>@claude-plugins-official`.
+
+**Daily commands** (CPU only, no dataset needed):
 
 ```bash
-cp claude-memory/*.md ~/.claude/projects/$(pwd | sed 's#[/ ]#-#g')/memory/
-```
-
-If the folder name differs, look in `~/.claude/projects/`.
-
-**Check it works** (CPU only, no dataset needed):
-
-```bash
-cd studies/02-vlm-xai-study && python -m pytest tests -q
+source .venv/bin/activate
+cd studies/02-vlm-xai-study && python -m pytest tests
 XAI_RESULTS_DIR="$(pwd)/results/scholar-a40-rf" python scripts/25_cross_model.py
 ```
 
-On Windows the same scripts run as `../../pilot/.venv/Scripts/python`. On the Mac, use the `.venv` at the repo root.
+On the Windows machine the same scripts run as `../../pilot/.venv/Scripts/python`. Notes and memory that say so mean `.venv/bin/python` at the repo root on the Mac.
 
 **LaTeX report** (`studies/02-vlm-xai-study/report/paper/`): needs MacTeX (`brew install --cask mactex-no-gui`).
 
@@ -51,7 +51,7 @@ On Windows the same scripts run as `../../pilot/.venv/Scripts/python`. On the Ma
 
 Every GPU job, including smoke tests, runs on RCAC Scholar (A40). None runs on a laptop. The workflow, sbatch files and per-model environment flags are in [studies/02-vlm-xai-study/cluster/README.md](../studies/02-vlm-xai-study/cluster/README.md).
 
-To reach Scholar from a new machine, copy the private key `~/.ssh/rcac_scholar` yourself, by USB or a password manager. **Never put it in git or on Hugging Face.** Then add this to `~/.ssh/config`:
+To reach Scholar from a new machine, copy the private key `~/.ssh/rcac_scholar` yourself, by USB or a password manager. **Never put it in git or on Hugging Face.** `bootstrap.sh` adds this to `~/.ssh/config` if it is missing:
 
 ```
 Host scholar

@@ -17,7 +17,7 @@ XAI framework, extended with a seventh metric of our own.
 
 | you want to… | read |
 |---|---|
-| **resume work on another machine** | **[docs/HANDOFF.md](docs/HANDOFF.md)**: where code, artifacts and data live, current status, next steps |
+| **resume work on another machine** | **[docs/HANDOFF.md](docs/HANDOFF.md)**: clone, run `bash scripts/bootstrap.sh`; it pulls the private artifacts from Hugging Face ([kamrul28890/explainable-ai-cm-artifacts](https://huggingface.co/datasets/kamrul28890/explainable-ai-cm-artifacts), private) and sets up Claude Code ([CLAUDE.md](CLAUDE.md)) |
 | understand the research design | **[Architecture document](docs/architecture/vlm-xai-study-architecture.md)** — self-contained, assumes no background |
 | set up a new machine | [docs/setup/SETUP.md](docs/setup/SETUP.md) |
 | regenerate the results | [docs/setup/REPRODUCE.md](docs/setup/REPRODUCE.md) |
