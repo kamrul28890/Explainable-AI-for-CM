@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Explainable AI for Construction-Site Safety"
+authors:
+  - given-names: Md Kamruzzaman
+    family-names: Kamrul
+    affiliation: Purdue University
+    email: kamrul28890@gmail.com
+repository-code: "https://github.com/kamrul28890/Explainable-AI-for-CM"
+license: CC-BY-4.0

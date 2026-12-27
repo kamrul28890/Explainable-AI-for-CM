@@ -195,6 +195,23 @@ python scripts/check_environment.py
 
 ---
 
+## Licence and citation
+
+Copyright © 2026 Md Kamruzzaman Kamrul (Purdue University). The code, results, figures and text in this repository
+are licensed under [CC BY 4.0](LICENSE). You may use, share and adapt them, including
+commercially, if you credit the author, link to the licence and say what you changed.
+In academic work, please cite the repository ([CITATION.cff](CITATION.cff)).
+
+The licence does not cover other people's work, which keeps its own terms:
+
+- ConstructionSite photographs and annotations (Chen & Zou), including where they
+  appear in figures, reports and result files:
+  [CC BY-NC 4.0](https://huggingface.co/datasets/LouisChen15/ConstructionSite), so
+  non-commercial use only.
+- The published articles in `papers/`, and any other material credited to someone else.
+
+---
+
 ## Acknowledgements
 
 Six-metric XAI evaluation framework: Prof. Mustafa Abdallah. Dataset:
