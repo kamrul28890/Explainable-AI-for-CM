@@ -27,7 +27,7 @@ local F = {
     "The data. (a) Violating images per rule over all 10,013 images: PPE dominates, plant proximity has 70. " ..
     "(b) The annotators' own grade: 47\\% of images are ``poor info''. (c) The two sample strata are matched on " ..
     "scene metadata (illumination shown; largest divergence on any cell 1.5\\%). (d) Annotated hazards are small: " ..
-    "median box 0.8--1.4\\% of the image for PPE, fall and plant, 16.4\\% for the long edges of rule\\_3 " ..
+    "median box 0.8 to 1.4\\% of the image for PPE, fall and plant, 16.4\\% for the long edges of rule\\_3 " ..
     "(box = interquartile range, whiskers = 1.5\\,IQR).",
     "data"),
   verdicts = fig("figures/fig_verdicts.pdf",
@@ -38,14 +38,14 @@ local F = {
     "to 26\\% on it.",
     "verdicts"),
   correct = fig("figures/fig_correct.pdf",
-    "Correctness (M7), pooled over rules (per-rule and macro values in Section~\\ref{sec:correct}), on YES answers to hazard questions whose rule has an annotated box (n = 651--1,324 per " ..
+    "Correctness (M7), pooled over rules (per-rule and macro values in Section~\\ref{sec:correct}), on YES answers to hazard questions whose rule has an annotated box (n = 651 to 1,324 per " ..
     "model; LLaVA-OneVision, n = 46, omitted). (a) The three components and their conjunction. The hazard type is " ..
-    "named in 81--99\\% of explanations; box overlap is the binding constraint. Below the dotted line: appendix " ..
+    "named in 81 to 99\\% of explanations; in most models the box fails most often. Below the dotted line: appendix " ..
     "tiers. (b) Explanations score higher on ``poor info'' images than on ``rich info'' ones in every box model.",
     "correct"),
   faith = fig("figures/fig_faith.pdf",
     "Faithfulness. (a) Flip rate (YES$\\to$NO) after blacking out the stated region, against the artefact floor " ..
-    "(NO$\\to$YES under the same edit), with 95\\% bootstrap intervals, pooled over rules; no model clears its floor by the rule specified in advance (GLM-4.1V misses by 1.2 points, but its flips exceed the floor by 14.5 points [1.7, 26.5] in a direct difference test). (b) Attention--region agreement: share " ..
+    "(NO$\\to$YES under the same edit), with 95\\% bootstrap intervals, pooled over rules; no model clears its floor by the rule specified in advance (GLM-4.1V misses by 1.2 points, but its flips exceed the floor by 14.5 points [1.7, 26.5] in a direct difference test). (b) Attention-region agreement: share " ..
     "of stated regions whose attention mass beats their area share, as specified in advance and with attention-sink " ..
     "cells removed (no sink probe for GLM and Gemma). (c) Every scored explanation classed by correctness (M7) and " ..
     "black-out faithfulness (M1); the number is the correct-and-faithful share.",
@@ -58,7 +58,7 @@ local F = {
     "stab"),
   robust = fig("figures/fig_robust.pdf",
     "Robustness (M5). (a) Share of verdicts unchanged under each perturbation ($\\approx$1,600 rows per cell; " ..
-    "Llama 1,556, Molmo 831). Blur is the hardest for every model. (b) Survival on baseline-YES rows minus survival " ..
+    "Llama 1,556, Molmo 831). Blur is the hardest for every model except Molmo. (b) Survival on baseline-YES rows minus survival " ..
     "on baseline-NO rows, in points. Blue: the perturbation pushes answers towards YES (Molmo keeps every YES under " ..
     "blur and loses every NO); red: towards NO (blur mostly removes evidence). Bottom block: appendix tiers.",
     "robust"),
@@ -78,7 +78,8 @@ local BY_NUMBER = {
 local AFTER_HEADER = {["Stability (M3)"] = "stab", ["Scale, generation and precision (the Qwen ladder)"] = "qwen"}
 local LABEL = {["Correctness (M7): is the explanation true?"] = "sec:correct"}
 local NOT_CAPTION = {["Data insights."] = true}  -- lead-ins that head the bullets, not the table
-local UNNUMBERED = {["Executive summary"] = true, ["Glossary"] = true, ["Appendices"] = true}
+local UNNUMBERED = {["Executive summary"] = true, ["Glossary"] = true, ["References"] = true,
+  ["Appendices"] = true}
 
 local SUMMARY = pandoc.RawBlock("latex", [[
 The full table, every metric for all 14 tiers with symbols for not-applicable and small-n values, is
@@ -202,6 +203,12 @@ end
 function Pandoc(doc)
   local out = pandoc.List()
   local in_abstract, started = false, false
+  local draft
+  local open = false  -- the title block explains the open markers only if the text has any
+  doc:walk({Strong = function(el)
+    local s = str(el)
+    open = open or s:match("^%[cite") or s:match("^%[%?%]") or s:match("^%[TODO")
+  end})
   local i = 0
   while i < #doc.blocks do
     i = i + 1
@@ -215,6 +222,7 @@ function Pandoc(doc)
       out:insert(pandoc.RawBlock("latex", "\\begin{abstract}"))
     elseif not started then
       -- md front matter (draft line, marker legend): carried by the title block instead
+      draft = draft or str(blk):match("^Draft v[%d.]+, %d+%-%d+%-%d+")
     elseif blk.t == "HorizontalRule" then
       if in_abstract then
         out:insert(pandoc.RawBlock("latex", "\\end{abstract}"))
@@ -262,7 +270,16 @@ function Pandoc(doc)
     end
   end
   doc.blocks = out
-  doc.meta.date = pandoc.MetaInlines({pandoc.Str("Draft v0.2 · 21 December 2026 · for the advisor and committee")})
+  local version, y, m, d = assert(draft, "no 'Draft vX, YYYY-MM-DD' line above the abstract"):match("^(Draft v[%d.]+), (%d+)%-(%d+)%-(%d+)")
+  local month = ({"January", "February", "March", "April", "May", "June", "July", "August", "September",
+    "October", "November", "December"})[tonumber(m)]
+  doc.meta.date = pandoc.MetaInlines({pandoc.Str(string.format("%s · %d %s %s · for the advisor and committee",
+    version, tonumber(d), month, y))})
+  if open then
+    doc.meta.date:insert(pandoc.RawInline("latex", "\\hfill Open items: \\marker{[cite]} reference to add " ..
+      "\\;\\marker{[?]} author's decision \\;\\marker{[TODO]} analysis to add"))
+  end
+  doc.blocks:insert(1, pandoc.RawBlock("latex", string.format("\\gdef\\draftlabel{%s, %s %s}", version, month, y)))
   return doc
 end
 

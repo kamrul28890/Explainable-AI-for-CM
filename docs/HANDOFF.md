@@ -65,7 +65,7 @@ Code is deployed to Scholar with `tar … | ssh scholar 'cd …/studies/02-vlm-x
 ## Where the study stands
 
 - **Done:** 14 open VLMs in 16-bit, all stages each model's design allows, including Stage 8 robustness. Cross-model tables are in `results/scholar-a40-rf/cross_model_tables.txt`.
-- **Report:** draft v0.2 is at `studies/02-vlm-xai-study/report/study2_report.md`. The LaTeX build is in `report/paper/` and the engineering log in `report/log/`. Prof. Abdallah's 2026-12-21 review decisions are applied; the notes are in `report/advisor/` (private HF).
+- **Report:** draft v0.4 is at `studies/02-vlm-xai-study/report/study2_report_v0.4.md`, with its changes in `study2_report_v0.4_changes.md`; v0.3 is kept beside it and v0.2 as `study2_report.md`. The LaTeX build is in `report/paper/` (`bash build.sh study2_report_v0.4`) and the engineering log in `report/log/`. Prof. Abdallah's 2026-12-21 review decisions are applied; the notes are in `report/advisor/` (private HF).
 - **In progress: placebo-mask control** (advisor item 5), `scripts/26_placebo_mask.py`.
   - Validated on Qwen2.5-VL-7B, job 507067. Re-masking the stated box reproduced the Stage 4 verdict on 32/32 rows.
   - Placebo flips: 2/32 (6%), against 17/32 for the stated box.
