@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Recreate the full working setup on a fresh macOS/Linux machine. Safe to rerun:
-# it never overwrites files that already exist on this machine.
+# it never overwrites files that already exist on this machine (it may append one
+# missing section to ~/.claude/CLAUDE.md).
 #   bash scripts/bootstrap.sh                 # code env + private artifacts + Claude config
 #   bash scripts/bootstrap.sh --with-dataset  # also the 4.5 GB ConstructionSite dataset
 set -euo pipefail
@@ -39,6 +40,10 @@ echo "3/6 Claude Code config and project memory"
 if [ -d claude-config ]; then
   mkdir -p ~/.claude/skills
   cp -n claude-config/CLAUDE.md ~/.claude/CLAUDE.md 2>/dev/null || true
+  # an existing CLAUDE.md is kept as is; only the reports section is appended if missing
+  # read it from the fresh download, as step 2 keeps an older local claude-config/
+  src=.hf-artifacts/claude-config/CLAUDE.md; [ -f "$src" ] || src=claude-config/CLAUDE.md
+  grep -q '^# Reports and papers' ~/.claude/CLAUDE.md || { echo; sed -n '/^# Reports and papers/,$p' "$src" | tr -d '\r'; } >> ~/.claude/CLAUDE.md
   cp -Rn claude-config/skills/. ~/.claude/skills/ 2>/dev/null || true
   # merge: keys already set on this machine win
   .venv/bin/python - <<'EOF'
