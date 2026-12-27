@@ -1,0 +1,16 @@
+<section id="m-gemma4-12b" class="metrics">
+<p class="eyebrow">Model 5 · results</p>
+<h2>Gemma 4 12B</h2>
+<p class="sub">Google · 12B · 16-bit · no separate vision encoder · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">94.5 / 38.6</p><p class="cd">sensitivity / specificity (%) · says YES to 72.7% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">14.8%</p><p class="cd">verdict flips when the box is blacked out · floor 62.1% (n=29, too few)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">61.9%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">85.4%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 3.8%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">3.8 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">72.4–96.2%</p><p class="cd">verdict survives: blur 72.4 · dark 96.2 · occlusion 83.1 · contrast 95.5 · grey 89.7</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">45.4%</p><p class="cd">explanations given and backed by attention · weak 28%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">18.5%</p><p class="cd">reason, hazard and box all right · box overlap 27% · reason similar 70%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>

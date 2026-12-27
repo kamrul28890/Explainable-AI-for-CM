@@ -1,0 +1,20 @@
+<section id="i-qwen35-9b" class="interp">
+<p class="eyebrow">Appendix A3 · what it means</p>
+<h2>Qwen3.5 9B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Explains as well as Qwen3-VL (41.7% correct, same 65% box overlap).</li>
+<li>Best specificity of the Qwen3 generation (35.2%), still 2 false alarms in 3 safe questions.</li>
+<li>Hybrid design: attention can be read from only 8 of its 32 layers, so its attention score is a partial view.</li>
+<li>Blacking out its box flips 35.9%, but only 7 ‘NO’ answers had a box, too few for a floor.</li>
+<li>Takeaway: on par with Qwen3-VL, less stable (68% unanimous).</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:98.2%"></div></div><p class="bv">98.2%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:35.2%"></div></div><p class="bv">35.2%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:41.7%"></div></div><p class="bv">41.7%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:65.1%"></div></div><p class="bv">65.1%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:68.1%"></div></div><p class="bv">68.1%</p></div>
+</div>
+</div>
+</section>

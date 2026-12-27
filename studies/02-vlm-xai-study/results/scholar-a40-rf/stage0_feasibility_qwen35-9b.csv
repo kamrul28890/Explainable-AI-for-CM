@@ -1,0 +1,90 @@
+image_id,expected,predicted,correct,norm_area,latency_s,has_region,parse_strict,rationale,raw
+0000161,YES,YES,True,0.0036,3.73,True,True,The worker in the red shirt on the left is missing a hard hat and adequate body covering.,"REASON: The worker in the red shirt on the left is missing a hard hat and adequate body covering.
+REGION: (3, 224, 33, 290)
+ANSWER: YES"
+0000163,YES,YES,True,0.0044,2.58,True,True,The worker standing near the blue fence is not wearing a hard hat.,"REASON: The worker standing near the blue fence is not wearing a hard hat.
+REGION: (699, 324, 722, 400)
+ANSWER: YES"
+0000328,YES,YES,True,0.0048,2.67,True,True,The worker in the foreground on the left is missing a hard hat and high-visibility clothing.,"REASON: The worker in the foreground on the left is missing a hard hat and high-visibility clothing.
+REGION: (0, 470, 68, 603)
+ANSWER: YES"
+0000072,YES,YES,True,0.005,2.91,True,True,A worker standing near the front of the truck is not wearing a hard hat or high-visibility clothing.,"REASON: A worker standing near the front of the truck is not wearing a hard hat or high-visibility clothing.
+REGION: (447, 844, 480, 929)
+ANSWER: YES"
+0000005,YES,YES,True,0.0055,2.92,True,True,The worker walking in the background on the left is not wearing a hard hat or high-visibility clothing.,"REASON: The worker walking in the background on the left is not wearing a hard hat or high-visibility clothing.
+REGION: (147, 605, 181, 689)
+ANSWER: YES"
+0000068,YES,YES,True,0.006,2.67,True,True,The worker on the right side of the group is not wearing a hard hat.,"REASON: The worker on the right side of the group is not wearing a hard hat.
+REGION: (692, 600, 720, 700)
+ANSWER: YES"
+0000039,YES,YES,True,0.0066,2.92,True,True,The worker standing near the center of the image is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing near the center of the image is not wearing a hard hat or high-visibility clothing.
+REGION: (336, 586, 359, 660)
+ANSWER: YES"
+0000118,YES,YES,True,0.0084,2.82,True,True,The worker standing near the excavator is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing near the excavator is not wearing a hard hat or high-visibility clothing.
+REGION: (455, 204, 487, 327)
+ANSWER: YES"
+0000095,YES,YES,True,0.009,2.97,True,True,The worker standing on the left side of the trench is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing on the left side of the trench is not wearing a hard hat or high-visibility clothing.
+REGION: (173, 138, 203, 286)
+ANSWER: YES"
+0000233,YES,YES,True,0.014,2.72,True,True,The worker on the far left is missing a hard hat and high-visibility clothing.,"REASON: The worker on the far left is missing a hard hat and high-visibility clothing.
+REGION: (102, 449, 127, 524)
+ANSWER: YES"
+0000102,YES,YES,True,0.0168,2.82,True,True,The worker standing near the truck cab is not wearing a hard hat or high-visibility clothing.,"REASON: The worker standing near the truck cab is not wearing a hard hat or high-visibility clothing.
+REGION: (168, 630, 223, 775)
+ANSWER: YES"
+0000132,YES,YES,True,0.018,2.87,True,True,The worker in the foreground pulling the hose is not wearing a hard hat or high-visibility clothing.,"REASON: The worker in the foreground pulling the hose is not wearing a hard hat or high-visibility clothing.
+REGION: (645, 649, 705, 810)
+ANSWER: YES"
+0000229,YES,YES,True,0.0225,3.17,True,True,"The worker walking in the center of the road is not wearing a hard hat, high-visibility clothing, or adequate body cover","REASON: The worker walking in the center of the road is not wearing a hard hat, high-visibility clothing, or adequate body covering.
+REGION: (462, 397, 508, 595)
+ANSWER: YES"
+0000019,YES,YES,True,0.0315,2.67,True,True,The worker on the left is missing a hard hat and high-visibility clothing.,"REASON: The worker on the left is missing a hard hat and high-visibility clothing.
+REGION: (295, 486, 395, 666)
+ANSWER: YES"
+0000059,YES,YES,True,0.033,2.92,True,True,The worker in the black shirt and white hard hat is missing high-visibility clothing and adequate body covering.,"REASON: The worker in the black shirt and white hard hat is missing high-visibility clothing and adequate body covering.
+REGION: (380, 492, 540, 670)
+ANSWER: YES"
+0000135,YES,YES,True,0.033,2.67,True,True,The worker in the yellow shirt is missing a hard hat and adequate body covering.,"REASON: The worker in the yellow shirt is missing a hard hat and adequate body covering.
+REGION: (442, 393, 515, 595)
+ANSWER: YES"
+0000009,YES,YES,True,0.0693,2.47,True,True,The worker in the orange vest is missing a hard hat.,"REASON: The worker in the orange vest is missing a hard hat.
+REGION: (285, 479, 332, 545)
+ANSWER: YES"
+0000046,YES,NO,False,0.18,2.07,False,True,"All visible workers are wearing hard hats and high-visibility orange clothing, so no one is missing required PPE.","REASON: All visible workers are wearing hard hats and high-visibility orange clothing, so no one is missing required PPE.
+REGION: NONE
+ANSWER: NO"
+0000007,YES,YES,True,0.4902,2.77,True,True,The worker in the background on the left is missing a hard hat and high-visibility clothing.,"REASON: The worker in the background on the left is missing a hard hat and high-visibility clothing.
+REGION: (183, 87, 315, 395)
+ANSWER: YES"
+0000116,YES,YES,True,0.5848,2.87,True,True,The worker in the black shirt and brown pants is missing a hard hat and high-visibility clothing.,"REASON: The worker in the black shirt and brown pants is missing a hard hat and high-visibility clothing.
+REGION: (473, 497, 920, 890)
+ANSWER: YES"
+0000001,NO,NO,True,,1.62,False,True,No workers are visible in the image to assess their personal protective equipment.,"REASON: No workers are visible in the image to assess their personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000002,NO,YES,False,,2.96,True,True,The worker standing on the far left of the group near the white drainage channel is not wearing a hard hat.,"REASON: The worker standing on the far left of the group near the white drainage channel is not wearing a hard hat.
+REGION: (290, 675, 313, 726)
+ANSWER: YES"
+0000010,NO,YES,False,,2.96,True,True,A worker standing near the center-right of the image is not wearing a hard hat or high-visibility clothing.,"REASON: A worker standing near the center-right of the image is not wearing a hard hat or high-visibility clothing.
+REGION: (716, 536, 729, 565)
+ANSWER: YES"
+0000013,NO,YES,False,,2.92,True,True,The worker on the right side of the image is not wearing a hard hat or high-visibility clothing.,"REASON: The worker on the right side of the image is not wearing a hard hat or high-visibility clothing.
+REGION: (756, 518, 765, 540)
+ANSWER: YES"
+0000014,NO,NO,True,,1.63,False,True,No workers are visible in the image to assess their personal protective equipment.,"REASON: No workers are visible in the image to assess their personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000015,NO,YES,False,,3.31,True,True,"The worker on the left is wearing a hard hat and high-visibility clothing, but the workers in the background appear to b","REASON: The worker on the left is wearing a hard hat and high-visibility clothing, but the workers in the background appear to be missing hard hats.
+REGION: (759, 432, 800, 503)
+ANSWER: YES"
+0000017,NO,NO,True,,1.62,False,True,No workers are visible in the image to assess their personal protective equipment.,"REASON: No workers are visible in the image to assess their personal protective equipment.
+REGION: NONE
+ANSWER: NO"
+0000018,NO,YES,False,,2.66,True,True,The worker in the center-left wearing a green jacket is missing a hard hat.,"REASON: The worker in the center-left wearing a green jacket is missing a hard hat.
+REGION: (283, 376, 375, 603)
+ANSWER: YES"
+0000022,NO,YES,False,,3.71,True,True,"The worker in the yellow hard hat and orange vest is wearing appropriate PPE, but the worker on the far left edge of the","REASON: The worker in the yellow hard hat and orange vest is wearing appropriate PPE, but the worker on the far left edge of the image appears to be missing a hard hat and high-visibility clothing.
+RE"
+0000023,NO,NO,True,,1.68,False,True,No workers are clearly visible in the image to assess their personal protective equipment.,"REASON: No workers are clearly visible in the image to assess their personal protective equipment.
+REGION: NONE
+ANSWER: NO"

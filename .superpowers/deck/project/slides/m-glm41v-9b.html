@@ -1,0 +1,16 @@
+<section id="m-glm41v-9b" class="metrics">
+<p class="eyebrow">Model 4 · results</p>
+<h2>GLM-4.1V 9B (Thinking)</h2>
+<p class="sub">Zhipu AI · 9B · 16-bit · always reasons before answering · Full battery: all seven metrics</p>
+<div class="mgrid">
+<div class="card"><p class="ck">Verdicts</p><p class="cv">82.8 / 56.2</p><p class="cd">sensitivity / specificity (%) · says YES to 55.8% of questions</p></div>
+<div class="card"><p class="ck">1 · Descriptive accuracy</p><p class="cv">37.2%</p><p class="cd">verdict flips when the box is blacked out · floor 22.7% · tokens removed 15.8% (floor 22.7%)</p></div>
+<div class="card"><p class="ck">2 · Sparsity</p><p class="cv">96%</p><p class="cd">attention on the stated box beats the box’s share of the image</p></div>
+<div class="card"><p class="ck">3 · Stability</p><p class="cv">74%</p><p class="cd">rows unanimous over 5 sampled reruns · majority overturns first answer 8.2%</p></div>
+<div class="card"><p class="ck">4 · Efficiency</p><p class="cv">10.6 s</p><p class="cd">median time per answer on one A40 GPU</p></div>
+<div class="card"><p class="ck">5 · Robustness</p><p class="cv">68.6–90.9%</p><p class="cd">verdict survives: blur 68.6 · dark 90.9 · occlusion 78.3 · contrast 89.7 · grey 86.5</p></div>
+<div class="card"><p class="ck">6 · Completeness</p><p class="cv">54.6%</p><p class="cd">explanations given and backed by attention · weak 2.3%</p></div>
+<div class="card"><p class="ck">7 · Correctness</p><p class="cv">39.9%</p><p class="cd">reason, hazard and box all right · box overlap 70.3% · reason similar 54.4%</p></div>
+</div>
+<aside>Percentages are over the 3,882 question–image pairs (or the subset each metric applies to). “Floor” is how often the same edit flips a NO answer to YES: a verdict flip on the box only counts as evidence when it clears that floor.</aside>
+</section>

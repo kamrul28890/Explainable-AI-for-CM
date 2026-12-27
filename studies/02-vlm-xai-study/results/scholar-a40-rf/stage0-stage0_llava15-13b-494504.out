@@ -1,0 +1,51 @@
+commit fc319c7e  model llava15-13b  NGPU 1  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+loading llava15-13b ...
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:13<01:05, 13.10s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:24<00:47, 11.81s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:35<00:34, 11.52s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:45<00:21, 10.91s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:54<00:10, 10.50s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:59<00:00,  8.51s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:59<00:00,  9.93s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  0000161  exp=YES  got=NO  5.8s
+  0000163  exp=YES  got=NO  0.3s
+  0000328  exp=YES  got=YES  0.3s
+  0000072  exp=YES  got=NO  0.3s
+  0000005  exp=YES  got=YES  0.3s
+  0000068  exp=YES  got=NO  0.3s
+  0000039  exp=YES  got=YES  0.3s
+  0000118  exp=YES  got=YES  0.3s
+  0000095  exp=YES  got=YES  0.3s
+  0000233  exp=YES  got=YES  0.3s
+  0000102  exp=YES  got=YES  0.3s
+  0000132  exp=YES  got=YES  0.3s
+  0000229  exp=YES  got=YES  0.3s
+  0000019  exp=YES  got=YES  0.3s
+  0000059  exp=YES  got=YES  0.3s
+  0000135  exp=YES  got=NO  0.3s
+  0000009  exp=YES  got=YES  0.3s
+  0000046  exp=YES  got=YES  0.3s
+  0000007  exp=YES  got=YES  0.3s
+  0000116  exp=YES  got=NO  0.3s
+  0000001  exp=NO  got=NO  0.3s
+  0000002  exp=NO  got=NO  0.3s
+  0000010  exp=NO  got=NO  0.3s
+  0000013  exp=NO  got=NO  0.3s
+  0000014  exp=NO  got=NO  0.3s
+  0000015  exp=NO  got=YES  0.3s
+  0000017  exp=NO  got=NO  0.3s
+  0000018  exp=NO  got=YES  0.3s
+  0000022  exp=NO  got=YES  0.3s
+  0000023  exp=NO  got=NO  0.3s
+
+==================================================================
+small-object detection : 56%  (n=9)
+overall accuracy       : 70%
+  sensitivity          : 70%  (n=20)
+  specificity          : 70%  (n=10)
+  YES share of replies : 57%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 0.3s
+parse rate             : 100%
+peak VRAM              : 27.5 GB
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+attention available    : True
+==================================================================
+VERDICT: GO, with small-object sensitivity as a stated limitation.
+WARNING: peak VRAM 27.5 GB is close to the limit; lower max_pixels.

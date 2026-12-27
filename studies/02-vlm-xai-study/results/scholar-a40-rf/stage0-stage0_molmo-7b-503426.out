@@ -1,0 +1,51 @@
+commit 071ec463  model molmo-7b  NGPU 1  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:08<00:52,  8.74s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:16<00:40,  8.04s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:23<00:31,  7.79s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:31<00:22,  7.60s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:37<00:14,  7.30s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:44<00:06,  6.98s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:52<00:00,  7.55s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:52<00:00,  7.56s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  0000161  exp=YES  got=YES  7.0s
+  0000163  exp=YES  got=YES  3.3s
+  0000328  exp=YES  got=YES  3.7s
+  0000072  exp=YES  got=YES  3.3s
+  0000005  exp=YES  got=YES  3.4s
+  0000068  exp=YES  got=YES  3.6s
+  0000039  exp=YES  got=YES  3.4s
+  0000118  exp=YES  got=YES  3.2s
+  0000095  exp=YES  got=YES  3.1s
+  0000233  exp=YES  got=YES  3.4s
+  0000102  exp=YES  got=YES  3.3s
+  0000132  exp=YES  got=YES  3.8s
+  0000229  exp=YES  got=YES  3.2s
+  0000019  exp=YES  got=YES  3.3s
+  0000059  exp=YES  got=NO  3.6s
+  0000135  exp=YES  got=YES  3.3s
+  0000009  exp=YES  got=YES  3.7s
+  0000046  exp=YES  got=YES  3.2s
+  0000007  exp=YES  got=YES  3.1s
+  0000116  exp=YES  got=YES  3.1s
+  0000001  exp=NO  got=YES  3.3s
+  0000002  exp=NO  got=YES  3.8s
+  0000010  exp=NO  got=YES  3.6s
+  0000013  exp=NO  got=YES  3.4s
+  0000014  exp=NO  got=YES  3.4s
+  0000015  exp=NO  got=YES  3.1s
+  0000017  exp=NO  got=YES  3.3s
+  0000018  exp=NO  got=YES  3.4s
+  0000022  exp=NO  got=YES  3.2s
+  0000023  exp=NO  got=YES  3.6s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 63%
+  sensitivity          : 95%  (n=20)
+  specificity          : 0%  (n=10)
+  YES share of replies : 97%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 3.4s
+parse rate             : 100%
+peak VRAM              : 17.6 GB
+attention available    : False
+==================================================================
+VERDICT: GO.
+NOTE: specificity 0% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: peak VRAM 17.6 GB is close to the limit; lower max_pixels.

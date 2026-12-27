@@ -1,0 +1,38 @@
+== chain vo link 1  job 498046  successor 498056  host scholar-j000.rcac.purdue.edu
+== commit 71db1158  model llava15-13b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: done earlier
+-- stage0: done earlier
+-- stage1_verify: done earlier
+-- stage2: done earlier
+-- stage3: done earlier
+-- stage7: done earlier
+-- stage6: start 2026-12-02T17:51:50-05:00  (budget 12900s)
+stability subset: 800 rows (400 YES, 400 NO), seed 42
+calls: 4000 (5 reruns/row, temperature=0.7)
+loading llava15-13b ...
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:12<01:02, 12.43s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:22<00:44, 11.05s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:32<00:31, 10.64s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:42<00:20, 10.33s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:52<00:10, 10.12s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:57<00:00,  8.31s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:57<00:00,  9.51s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done       0 skipped     0 errors  |  median 0.3s
+     200 done       0 skipped     0 errors  |  median 0.3s
+     300 done       0 skipped     0 errors  |  median 0.3s
+     400 done       0 skipped     0 errors  |  median 0.3s
+     500 done       0 skipped     0 errors  |  median 0.3s
+     600 done       0 skipped     0 errors  |  median 0.3s
+     700 done       0 skipped     0 errors  |  median 0.3s
+     800 done       0 skipped     0 errors  |  median 0.3s
+
+done=800  skipped=0  errors=0
+peak VRAM: 27.53 GB
+
+==================================================================
+agreement rate  median 40.0%  p25 40.0%  p75 60.0%  (n=800)
+flickering regions : 27/800 (3.4%)
+  present in some reruns and absent in others -- worse than a
+  consistently missing region, because it is unpredictable
+mean centroid drift (normalised)  median 0.288  (n=3)
+errors : 0
+==================================================================
+-- stage6: rc=0  2026-12-02T18:22:01-05:00
+== chain vo DONE
+== VERDICT-ONLY BATTERY COMPLETE  2026-12-02T18:22:01-05:00

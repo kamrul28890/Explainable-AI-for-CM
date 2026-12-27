@@ -1,0 +1,15 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:10<00:10, 10.83s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:19<00:00,  9.41s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:19<00:00,  9.63s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+decoder: Qwen2_5_VLModel
+attention_mask         clean (1, 722) torch.int64  embeds (1, 722) torch.int64  max|diff| 0
+cache_position         clean (722,) torch.int64  embeds (722,) torch.int64  max|diff| 0
+input_ids              clean NoneType=None  embeds NoneType=None
+inputs_embeds          clean (1, 722, 2048) torch.bfloat16  embeds (1, 722, 2048) torch.bfloat16  max|diff| 0
+output_attentions      clean bool=False  embeds bool=False
+output_hidden_states   clean bool=False  embeds bool=False
+past_key_values        clean DynamicCache=...  embeds DynamicCache=...
+position_ids           clean (3, 1, 722) torch.int64  embeds (3, 1, 722) torch.int64  max|diff| 0
+return_dict            clean bool=True  embeds bool=True
+use_cache              clean bool=True  embeds bool=True
+clean reply : REASON: The worker near the dump truck is not wearing a hard hat. |  | REGION: (137, 369, 184, 459) pixel coordinates of the single most relevant area |  | ANSWER: YES
+embeds reply: REASON: The worker in the image is not wearing a hard hat, high-visibility clothing, or adequate body covering. | REGION: (137, 369, 184, 459) pixel coordinates of the single most relevant area | ANSWER: YES

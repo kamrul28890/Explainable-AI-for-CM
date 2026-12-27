@@ -1,0 +1,31 @@
+== chain s8 link 3  job 504913  successor 504992  host scholar-j000.rcac.purdue.edu
+== commit 071ec463  model llama32v-11b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-12-14T10:30:41-05:00  (budget 12900s)
+robustness subset: 1556 rows (800 YES, 756 NO), seed 42
+calls: 7780  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:13<00:52, 13.15s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:21<00:31, 10.41s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:30<00:19,  9.52s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:39<00:09,  9.33s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:41<00:00,  6.96s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:41<00:00,  8.38s/it]
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+     100 done    1455 skipped     0 errors  |  median 3.9s
+
+done=101  skipped=1455  errors=0
+peak VRAM: 22.21 GB
+
+======================================================================
+ROBUSTNESS  (n=1556, greedy, one perturbation at a time)
+              survived  YES->NO  NO->YES  drifted  med drift
+blur             62.6%      401      181     nan%          -
+low_light        85.4%       65      161     nan%          -
+occlusion        67.9%      203      292     nan%          -
+contrast         84.5%       69      171     nan%          -
+desaturate       79.0%       84      242     nan%          -
+  occlusion, hazard >=10% hidden : survived 67.5% (n=274)
+  occlusion, hazard <10% hidden  : survived 64.6% (n=161)
+errors : 0
+======================================================================
+-- stage8: rc=0  2026-12-14T11:05:06-05:00
+== chain s8 DONE

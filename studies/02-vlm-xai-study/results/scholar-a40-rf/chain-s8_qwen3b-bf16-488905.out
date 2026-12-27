@@ -1,0 +1,37 @@
+== chain s8 link 2  job 488905  successor 488907  host scholar-j003.rcac.purdue.edu
+== commit d40875b  model qwen3b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-11-13T17:53:44-05:00  (budget 12900s)
+robustness subset: 1288 rows (800 YES, 488 NO), seed 42
+calls: 6440  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading qwen3b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:12<00:12, 12.48s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:21<00:00, 10.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:21<00:00, 10.54s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done     500 skipped     0 errors  |  median 11.7s
+     200 done     500 skipped     0 errors  |  median 11.5s
+     300 done     500 skipped     0 errors  |  median 11.5s
+     400 done     500 skipped     0 errors  |  median 11.5s
+     500 done     500 skipped     0 errors  |  median 11.6s
+     600 done     500 skipped     0 errors  |  median 11.6s
+     700 done     500 skipped     0 errors  |  median 11.6s
+
+done=788  skipped=500  errors=0
+peak VRAM: 8.72 GB
+
+======================================================================
+ROBUSTNESS  (n=1288, greedy, one perturbation at a time)
+              survived  YES->NO  NO->YES  drifted  med drift
+blur             62.0%       24      464    60.0%      0.122
+low_light        72.7%       42      305    26.0%      0.022
+occlusion        69.1%       83      300    52.5%      0.119
+contrast         70.3%       45      335    29.8%      0.038
+desaturate       70.8%       79      293    31.5%      0.042
+  occlusion, hazard >=10% hidden : survived 69.5% (n=282)
+  occlusion, hazard <10% hidden  : survived 70.6% (n=143)
+errors : 0
+======================================================================
+-- stage8: rc=0  2026-11-13T20:29:39-05:00
+== chain s8 DONE
+submitted final: 488950

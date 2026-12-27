@@ -1,0 +1,37 @@
+== chain s6 link 2  job 490120  successor 490124  host scholar-j003.rcac.purdue.edu
+== commit 4ba671f  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- stage6: start 2026-11-15T14:11:26-05:00  (budget 12900s)
+stability subset: 800 rows (400 YES, 400 NO), seed 42
+calls: 4000 (5 reruns/row, temperature=0.7)
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:11<03:23, 11.98s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:18<02:22,  8.88s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:25<01:58,  7.92s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:32<01:47,  7.66s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:39<01:36,  7.41s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:46<01:27,  7.30s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:53<01:18,  7.11s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [01:00<01:10,  7.10s/it]Loading checkpoint shards:  50%|█████     | 9/18 [01:07<01:02,  6.95s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:13<00:54,  6.82s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:20<00:47,  6.74s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:27<00:40,  6.80s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:34<00:34,  6.90s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:41<00:27,  6.92s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:48<00:20,  6.94s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:55<00:14,  7.00s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [02:02<00:06,  6.99s/it]Loading checkpoint shards: 100%|██████████| 18/18 [02:07<00:00,  6.52s/it]Loading checkpoint shards: 100%|██████████| 18/18 [02:07<00:00,  7.10s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done     100 skipped     0 errors  |  median 7.1s
+     200 done     100 skipped     0 errors  |  median 6.9s
+     300 done     100 skipped     0 errors  |  median 7.0s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 329, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 307, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 220, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 304, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 93, in work
+    ans = backend.answer(image, row["rule_id"], do_sample=True,
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 160, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3200, in _sample
+    while self._has_unfinished_sequences(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2401, in _has_unfinished_sequences
+    elif this_peer_finished:
+KeyboardInterrupt
+-- stage6: rc=124  2026-11-15T17:46:29-05:00
+== chain s6 out of time; successor 490124 resumes

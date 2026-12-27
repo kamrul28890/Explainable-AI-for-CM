@@ -1,0 +1,167 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:13<00:41, 13.87s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:24<00:23, 11.80s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:35<00:11, 11.48s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:37<00:00,  7.90s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:37<00:00,  9.43s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0005679 rule_1  [no ANSWER line, 19 tokens]
+REGION: (0, 0, 0, 0) 0 to 1
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0006903 rule_3  [no ANSWER line, 97 tokens]
+REASON: The problem is that workers are exposed to falls into holes or openings without proper guardrails or barriers.
+REGION: (x0, y0, x1, y1, x2, y2, x3, y3, x4, y4, x5, y5) coordinates of the combined main area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NOTHING
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0007019 rule_3  [no ANSWER line, 42 tokens]
+REASON: The individual or location and the specific issue are wrong.
+REGION: (0, 0, 0, 0) top-left and (1, 1) bottom-right, or NO
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0009365 rule_1  [no ANSWER line, 18 tokens]
+REASON: Two sentences or a single word describing the overall condition and what is wrong.
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0009365 rule_1  [no ANSWER line, 16 tokens]
+REASON: One sentence naming the specific person or location and what is wrong.
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0009365 rule_1  [no ANSWER line, 22 tokens]
+REGION: (0, 0) top-left and (1, 1) bottom-right, or NONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0009613 rule_1  [no ANSWER line, 67 tokens]
+REASON: No sentence named the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0009613 rule_1  [no ANSWER line, 23 tokens]
+REASON: All relevant personal protective equipment is present in the image, with no worker missing required personal protective equipment.
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0010027 rule_1  [ANSWER present, unparsed, 92 tokens]
+REASON: In the image provided, there are no workers visible that I can assess for personal protective equipment (PPE) such as hard hats, high-visibility clothing, or body coverings. However, given the setting, it is expected that workers in such an environment would require these items for safety. Since no workers are visible, I cannot provide an answer to the specific question regarding missing PPE. REGION: NONE ANSWER: NOT ASKED
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0010951 rule_3  [no ANSWER line, 73 tokens]
+REASON: One sentence naming the specific person or location and what is wrong. REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE ANWER: YES or NO
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0010951 rule_3  [no ANSWER line, 84 tokens]
+REASON: A worker could fall into an unprotected edge, excavation, trench, or floor opening that a worker could fall into—ones lacking guardrails or barriers.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0010951 rule_3  [no ANSWER line, 19 tokens]
+REASON: A worker is unguarded in this construction zone, posing a risk of injury.
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0011084 rule_1  [no ANSWER line, 63 tokens]
+REASON: A worker in the construction site is missing required personal protective equipment (PPE).
+REGION: (0, 0) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0011084 rule_1  [no ANSWER line, 68 tokens]
+REASON: One sentence describing the specific person or location and what is right.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or LONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0011084 rule_1  [no ANSWER line, 22 tokens]
+SUPPORT: WORKER, PROTECTION, CORRECTNESS, CRAFTSMANSHIP, COMPLEXITY
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0011146 rule_1  [no ANSWER line, 67 tokens]
+REASON: One sentence describing the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0011146 rule_1  [no ANSWER line, 67 tokens]
+REASON: A sentence describing the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1) bottom-right, or NONE
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+--- 0013257 rule_1  [no ANSWER line, 23 tokens]
+REASON: The correct pronoun followed by a noun or the appropriate verb in the sentence.
+REGION: N/A
+
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+18 of 100 replies unreadable: {'no ANSWER line': 17, 'ANSWER present, unparsed': 1}

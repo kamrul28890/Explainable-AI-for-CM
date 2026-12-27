@@ -1,0 +1,71 @@
+== chain s4 link 1  job 494495  successor 494541  host scholar-j000.rcac.purdue.edu
+== commit fc319c7e  model qwen7b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-pos
+NVIDIA A40, 46068 MiB
+-- stage4: start 2026-11-24T05:51:23-05:00  (budget 12900s)
+maskable rows: 3086  (2849 YES, 237 NO controls)
+masking: black, tokens  calls: 6172
+loading qwen7b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:03<00:14,  3.59s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:07<00:10,  3.61s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:07,  3.62s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:14<00:03,  3.61s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:15<00:00,  2.74s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:15<00:00,  3.13s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done       0 skipped     0 errors  |  median 2.0s
+     200 done       0 skipped     0 errors  |  median 2.0s
+     300 done       0 skipped     0 errors  |  median 2.0s
+     400 done       0 skipped     0 errors  |  median 2.0s
+     500 done       0 skipped     0 errors  |  median 2.0s
+     600 done       0 skipped     0 errors  |  median 2.0s
+     700 done       0 skipped     0 errors  |  median 2.0s
+     800 done       0 skipped     0 errors  |  median 2.0s
+     900 done       0 skipped     0 errors  |  median 2.0s
+    1000 done       0 skipped     0 errors  |  median 2.0s
+    1100 done       0 skipped     0 errors  |  median 2.0s
+    1200 done       0 skipped     0 errors  |  median 2.0s
+    1300 done       0 skipped     0 errors  |  median 2.0s
+    1400 done       0 skipped     0 errors  |  median 2.0s
+    1500 done       0 skipped     0 errors  |  median 2.0s
+    1600 done       0 skipped     0 errors  |  median 2.0s
+    1700 done       0 skipped     0 errors  |  median 2.0s
+    1800 done       0 skipped     0 errors  |  median 2.0s
+    1900 done       0 skipped     0 errors  |  median 2.0s
+    2000 done       0 skipped     0 errors  |  median 2.0s
+    2100 done       0 skipped     0 errors  |  median 2.0s
+    2200 done       0 skipped     0 errors  |  median 2.0s
+    2300 done       0 skipped     0 errors  |  median 2.0s
+    2400 done       0 skipped     0 errors  |  median 2.0s
+    2500 done       0 skipped     0 errors  |  median 2.0s
+    2600 done       0 skipped     0 errors  |  median 2.0s
+    2700 done       0 skipped     0 errors  |  median 2.0s
+    2800 done       0 skipped     0 errors  |  median 2.0s
+    2900 done       0 skipped     0 errors  |  median 2.0s
+    3000 done       0 skipped     0 errors  |  median 2.0s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 423, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 395, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 327, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 317, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 207, in work
+    ans = backend.answer_masked(image, row["rule_id"], box, method=method)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 190, in answer_masked
+    out = self.answer(masked, rule_id, **kw)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 173, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3231, in _sample
+    next_token_scores = logits_processor(input_ids, next_token_logits)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/logits_process.py", line 79, in __call__
+    function_args = inspect.signature(processor.__call__).parameters
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/inspect.py", line 3254, in signature
+    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/inspect.py", line 2998, in from_callable
+    @classmethod
+KeyboardInterrupt
+-- stage4: rc=124  2026-11-24T09:26:25-05:00
+== chain s4 out of time; successor 494541 resumes

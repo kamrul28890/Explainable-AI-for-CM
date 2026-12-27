@@ -1,0 +1,85 @@
+== chain final link 1  job 498961  successor 498962  host scholar-j001.rcac.purdue.edu
+== commit 1c59ee53  model gemma4-12b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage9: start 2026-12-04T11:22:00-05:00  (budget 12899s)
+======================================================================
+BOUNDED COMPLETENESS, ablation basis  (n=3882)
+  no_usable_explanation    26.6%
+  explanation_supported    0.0%
+  explanation_weak         0.0%
+  not_measured             73.4%
+
+  2851 rows are not_measured -- no ablation evidence for
+  them. They are excluded from the headline, never defaulted.
+
+  among measured rows:
+    supported : 0.0% [0.0, 0.0] (n=1031)
+    weak      : 0.0% [0.0, 0.0] (n=1031)
+
+  `explanation_weak` is the result to read hardest: the model named
+  a region, the region did not matter, and a reader shown only that
+  region would have been misled about why the system decided.
+  NOT REPORTABLE (F7): the token-ablation flip it rests on has a
+  51.7% artefact floor against a 5.9% signal.
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/completeness_gemma4-12b.csv
+======================================================================
+-- stage9: rc=0  2026-12-04T11:22:15-05:00
+-- stage9_attention: start 2026-12-04T11:22:15-05:00  (budget 12884s)
+======================================================================
+BOUNDED COMPLETENESS, attention basis  (n=3882)
+  no_usable_explanation    26.6%
+  explanation_supported    45.4%
+  explanation_weak         28.0%
+  not_measured             0.0%
+
+  among measured rows:
+    supported : 45.4% [43.9, 47.0] (n=3882)
+    weak      : 28.0% [26.6, 29.4] (n=3882)
+
+  attention lift (mass / area, 1.0 = chance): median 1.36, >= 2x in 36.9% of regions
+  ATTENTIONAL, not causal: `supported` means the model looked inside
+  the region it named more than chance, not that the region drove the
+  answer. `weak`: it named a region and looked no more there than
+  anywhere else.
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/completeness_attention_gemma4-12b.csv
+======================================================================
+-- stage9_attention: rc=0  2026-12-04T11:22:16-05:00
+-- stage10: start 2026-12-04T11:22:16-05:00  (budget 12883s)
+loading annotations ...
+  2556 images
+scoring ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:   9%|▊         | 9/103 [00:00<00:01, 78.38it/s]Loading weights:  28%|██▊       | 29/103 [00:00<00:00, 144.56it/s]Loading weights:  43%|████▎     | 44/103 [00:00<00:00, 132.16it/s]Loading weights:  63%|██████▎   | 65/103 [00:00<00:00, 150.50it/s]Loading weights:  79%|███████▊  | 81/103 [00:00<00:00, 142.15it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 154.80it/s]
+
+==================================================================
+scored 1252 of 3882   undefined 2630
+     1570  no_annotation_box
+     1060  verdict_no
+
+explanation CORRECT rate : 18.5%
+RIGHT ANSWER, WRONG REASON : 81.5% (1020/1252)
+  the model was right, and could not say why correctly
+
+signal pass rates among scored rows:
+  similarity >= 0.6 : 70.0%
+  hazard match          : 98.6%
+  IoU >= 0.3          : 27.0%
+
+split by quality_of_info:
+  poor info    20.5%  (n=503)
+  rich info    17.2%  (n=749)
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/explanation_correctness_gemma4-12b.csv
+==================================================================
+-- stage10: rc=0  2026-12-04T11:26:04-05:00
+-- stage11_text: start 2026-12-04T11:26:04-05:00  (budget 12655s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_gemma4-12b.txt
+
+1 rate(s) below the n=30 reporting floor and marked as illustrative.
+-- stage11_text: rc=0  2026-12-04T11:26:19-05:00
+-- stage11_latex: start 2026-12-04T11:26:19-05:00  (budget 12640s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_gemma4-12b.tex
+-- stage11_latex: rc=0  2026-12-04T11:26:34-05:00
+== chain final DONE
+== BATTERY COMPLETE  2026-12-04T11:26:34-05:00

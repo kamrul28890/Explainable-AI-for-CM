@@ -1,0 +1,79 @@
+== chain vo link 3  job 488904  successor 488906  host scholar-j002.rcac.purdue.edu
+== commit d40875b  model llama32v-11b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: done earlier
+-- stage0: done earlier
+-- stage1_verify: done earlier
+-- stage2: done earlier
+-- stage3: done earlier
+-- stage7: done earlier
+-- stage6: start 2026-11-13T17:53:44-05:00  (budget 12900s)
+stability subset: 799 rows (399 YES, 400 NO), seed 42
+calls: 3995 (5 reruns/row, temperature=0.7)
+loading llama32v-11b ...
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:13<00:52, 13.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:22<00:32, 10.77s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:30<00:19,  9.54s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:38<00:08,  9.00s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:40<00:00,  6.59s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:40<00:00,  8.15s/it]
+     100 done       0 skipped     0 errors  |  median 17.9s
+     200 done       0 skipped     0 errors  |  median 18.4s
+     300 done       0 skipped     0 errors  |  median 18.2s
+     400 done       0 skipped     0 errors  |  median 18.2s
+     500 done       0 skipped     0 errors  |  median 18.3s
+     600 done       0 skipped     0 errors  |  median 18.2s
+     700 done       0 skipped     0 errors  |  median 18.2s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 317, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 295, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 208, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 304, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/06_stability.py", line 93, in work
+    ans = backend.answer(image, row["rule_id"], do_sample=True,
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 160, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3214, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 2141, in forward
+    outputs = self.language_model(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 1945, in forward
+    outputs = self.model(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 1804, in forward
+    layer_outputs = decoder_layer(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 954, in forward
+    hidden_states, attn_weights, past_key_value = self.cross_attn(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 581, in forward
+    key_states = repeat_kv(key_states, self.num_key_value_groups)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/models/mllama/modeling_mllama.py", line 650, in repeat_kv
+    def repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:
+KeyboardInterrupt
+-- stage6: rc=124  2026-11-13T21:28:46-05:00
+== chain vo out of time; successor 488906 resumes

@@ -1,0 +1,14 @@
+== minicpmv45-8b: n=1324 YES rows with an annotated box; x1<x0 or y1<y0 in 0; median norm1000 area 0.0100 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.116   IoU>=0.3 14.8%
+  orig px xyxy     mean IoU 0.048   IoU>=0.3 4.5%
+  448px xyxy       mean IoU 0.025   IoU>=0.3 2.9%
+  norm1000 xywh    mean IoU 0.112   IoU>=0.3 10.3%
+  norm1000 yxyx    mean IoU 0.026   IoU>=0.3 1.3%
+  hit only as xyxy 184, only as yxyx 5, both 12
+== glm41v-9b: n=1097 YES rows with an annotated box; x1<x0 or y1<y0 in 3; median norm1000 area 0.0124 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.504   IoU>=0.3 70.2%
+  orig px xyxy     mean IoU 0.102   IoU>=0.3 13.1%
+  448px xyxy       mean IoU 0.006   IoU>=0.3 0.1%
+  norm1000 xywh    mean IoU 0.106   IoU>=0.3 9.2%
+  norm1000 yxyx    mean IoU 0.075   IoU>=0.3 6.9%
+  hit only as xyxy 708, only as yxyx 14, both 62

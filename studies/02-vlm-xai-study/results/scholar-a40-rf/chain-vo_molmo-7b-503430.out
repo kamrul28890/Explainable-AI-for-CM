@@ -1,0 +1,88 @@
+== chain vo link 2  job 503430  successor 503510  host scholar-j001.rcac.purdue.edu
+== commit 071ec463  model molmo-7b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: done earlier
+-- stage0: done earlier
+-- stage1_verify: done earlier
+-- stage2: start 2026-12-11T06:18:12-05:00  (budget 12900s)
+manifest: 3882 rows, 2556 distinct images
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:08<00:49,  8.32s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:15<00:38,  7.80s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:23<00:30,  7.71s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:30<00:22,  7.41s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:37<00:14,  7.16s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:43<00:07,  7.01s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:52<00:00,  7.59s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:52<00:00,  7.50s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done    3504 skipped     0 errors  |  parse 100.0%  median 3.5s
+     200 done    3504 skipped     0 errors  |  parse 100.0%  median 3.5s
+     300 done    3504 skipped     0 errors  |  parse 100.0%  median 3.5s
+
+done=378  skipped=3504  errors=0
+
+==================================================================
+NEGATIVE CONTROLS FIRST
+  false-alarm rate : 99% (2532/2555)
+  WARNING: the model answers YES to most absent hazards. Its accuracy on violations cannot be read as detection.
+
+YES share          : 99%
+sensitivity        : 99% (n=1327)
+specificity        : 1% (n=2555)
+errors             : 0
+
+parsed 3882/3882 (100.0%)
+  strict       0
+  lenient   3882
+  failed       0
+  retried      0
+==================================================================
+-- stage2: rc=0  2026-12-11T06:44:41-05:00
+-- stage3: start 2026-12-11T06:44:41-05:00  (budget 11311s)
+baseline: 3882 rows
+reading dimensions for 2556 images (headers only) ...
+  got 2556
+
+============================================================
+NO-REGION RATE : 100.0%
+  the share of cases where the system offered no explanation at all
+  among YES answers : 100.0%
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/regions_molmo-7b.csv
+============================================================
+-- stage3: rc=0  2026-12-11T06:46:26-05:00
+-- stage7: start 2026-12-11T06:46:26-05:00  (budget 11206s)
+==================================================================
+median 3.5s   p90 3.8s   mean 3.5s   max 7.3s   n=3882
+  rule_1: median 3.4s  p90 3.8s  n=1503
+  rule_2: median 3.5s  p90 3.7s  n=1019
+  rule_3: median 3.5s  p90 3.8s  n=1037
+  rule_4: median 3.6s  p90 3.8s  n=323
+
+CAVEAT, reported with every efficiency figure:
+  in-run median      3.5s on NVIDIA A40   <- PRIMARY, what a batch costs
+  standalone median  3.1s on NVIDIA GeForce RTX 3070
+  different GPUs: no standalone/in-run ratio is meaningful here.
+  The gap is a property of the local machine, not of the harness: the same
+  code and data ran at 2.3s per call in-run on an A40 (results/scholar-a40,
+  2026-11-09). Compare latencies only within one machine's results tree.
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/efficiency_molmo-7b.csv
+==================================================================
+-- stage7: rc=0  2026-12-11T06:46:26-05:00
+-- stage6: start 2026-12-11T06:46:26-05:00  (budget 11206s)
+stability subset: 432 rows (400 YES, 32 NO), seed 42
+calls: 2160 (5 reruns/row, temperature=0.7)
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:05<00:32,  5.43s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:10<00:26,  5.28s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:15<00:20,  5.10s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:20<00:15,  5.04s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:25<00:09,  4.97s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:29<00:04,  4.82s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:34<00:00,  4.68s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:34<00:00,  4.89s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done       0 skipped     0 errors  |  median 3.6s
+     200 done       0 skipped     0 errors  |  median 3.6s
+     300 done       0 skipped     0 errors  |  median 3.6s
+     400 done       0 skipped     0 errors  |  median 3.6s
+
+done=432  skipped=0  errors=0
+peak VRAM: 17.61 GB
+
+==================================================================
+agreement rate  median 100.0%  p25 60.0%  p75 100.0%  (n=432)
+flickering regions : 0/432 (0.0%)
+  present in some reruns and absent in others -- worse than a
+  consistently missing region, because it is unpredictable
+errors : 0
+==================================================================
+-- stage6: rc=0  2026-12-11T08:56:20-05:00
+== chain vo DONE
+== VERDICT-ONLY BATTERY COMPLETE  2026-12-11T08:56:20-05:00

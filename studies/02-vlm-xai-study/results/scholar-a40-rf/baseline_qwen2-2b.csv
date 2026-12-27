@@ -1,0 +1,280 @@
+image_id,rule_id,stratum,is_negative_control,expected,verdict,region,rationale,confidence,raw_text,latency_ms,parse_strict,parse_error,error
+0000005,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",1827.2863063029945,True,,
+0000005,rule_2,H,True,NO,,,,nan,"REASON: There is a worker working at height without fall protection such as a safety harness or lanyard.
+REGION: (500, 500, 600, 600)",1544.7912011295557,False,no ANSWER field,
+0000007,rule_1,H,False,YES,YES,,,nan,YES,426.55945802107453,False,,
+0000007,rule_3,H,False,YES,NO,"(450.56, 215.04, 962.5600000000001, 1534.464)",One worker is not wearing a hard hat.,nan,"REASON: One worker is not wearing a hard hat.
+REGION: (220, 140, 470, 999)
+ANSWER: NO",1367.4479038454592,True,,
+0000007,rule_2,H,True,NO,NO,"(450.56, 230.4, 962.5600000000001, 1534.464)",One worker is working at height without a fall protection device.,nan,"REASON: One worker is working at height without a fall protection device.
+REGION: (220, 150, 470, 999)
+ANSWER: NO",1441.2202388048172,True,,
+0000009,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",908.7146706879139,True,,
+0000009,rule_3,H,False,YES,YES,,"There is a floor opening (region: (0, 0), (1000, 1000)).",nan,"REASON: There is a floor opening (region: (0, 0), (1000, 1000)).
+REGION: (0, 0), (1000, 1000)
+ANSWER: YES",1742.5350290723145,False,,
+0000009,rule_2,H,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",958.161236718297,True,,
+0000015,rule_1,C,True,NO,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",907.6624461449683,True,,
+0000018,rule_1,C,True,NO,NO,"(336.0, 337.5, 456.0, 450.0)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (280, 375, 380, 500)
+ANSWER: NO",1340.1026409119368,True,,
+0000019,rule_1,H,False,YES,NO,,One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (250, 450, 300, 500) coordinates of the single most relevant area on a 0 to 1000 scale, (250, 450) top-left and (300, 500) bottom-right, or NONE
+ANSWER: NO",2552.7809816412628,True,,
+0000019,rule_2,H,True,NO,,,,nan,"REASON: One person is working on a blue metal platform without any fall protection.
+REGION: (250, 300, 500, 700)",1390.0987938977778,False,no ANSWER field,
+0000020,rule_3,H,False,YES,NO,"(240.0, 180.0, 480.0, 360.0)","There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 400, 400) that a worker could fall into.",nan,"REASON: There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 400, 400) that a worker could fall into.
+REGION: (200, 200, 400, 400)
+ANSWER: NO",2300.3174788318574,True,,
+0000020,rule_4,H,True,NO,NO,,"There is no worker inside the danger zone or blind spot of operating heavy machinery, such as an excavator.",nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery, such as an excavator.
+REGION: NONE
+ANSWER: NO",1236.2565640360117,True,,
+0000023,rule_2,C,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",958.5033468902111,True,,
+0000035,rule_2,C,True,NO,NO,,There is a worker working at height without fall protection such as a safety harness or lanyard.,nan,"REASON: There is a worker working at height without fall protection such as a safety harness or lanyard.
+REGION: NONE
+ANSWER: NO",1184.9573580548167,True,,
+0000039,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",898.891638033092,True,,
+0000039,rule_2,H,True,NO,NO,,There is no worker working at height without fall protection such as a safety harness or lanyard.,nan,"REASON: There is no worker working at height without fall protection such as a safety harness or lanyard.
+REGION: NONE
+ANSWER: NO",1177.463827189058,True,,
+0000041,rule_1,C,True,NO,NO,"(240.0, 225.0, 420.0, 675.0)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (200, 250, 350, 750)
+ANSWER: NO",1337.8753550350666,True,,
+0000046,rule_1,H,False,YES,NO,"(240.0, 270.0, 360.0, 360.0)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (200, 300, 300, 400)
+ANSWER: NO",1335.965998005122,True,,
+0000046,rule_2,H,True,NO,NO,"(240.0, 180.0, 360.0, 270.0)",One worker is working at height without fall protection.,nan,"REASON: One worker is working at height without fall protection.
+REGION: (200, 200, 300, 300)
+ANSWER: NO",1389.044507406652,True,,
+0000059,rule_1,H,False,YES,NO,"(409.6, 307.2, 614.4, 460.8)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (200, 200, 300, 300)
+ANSWER: NO",1338.7719243764877,True,,
+0000059,rule_3,H,True,NO,,,,nan,"REASON: One worker is lying on a pile of rocks, which is a potential fall hazard.
+REGION: (0, 0, 1000, 1000)",1413.608339149505,False,no ANSWER field,
+0000068,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",906.7387199029326,True,,
+0000068,rule_2,H,True,NO,NO,"(708.0, 522.0, 732.0, 612.0)",There is a worker working at height without fall protection such as a safety harness or lanyard.,nan,"REASON: There is a worker working at height without fall protection such as a safety harness or lanyard.
+REGION: (590, 580, 610, 680)
+ANSWER: NO",1642.521500121802,True,,
+0000072,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",908.4941707551479,True,,
+0000072,rule_3,H,True,NO,NO,,There is no visible guardrail or barrier in the image.,nan,"REASON: There is no visible guardrail or barrier in the image.
+REGION: NONE
+ANSWER: NO",983.3583189174533,True,,
+0000074,rule_2,C,True,NO,NO,,There is a worker working at height without fall protection such as a safety harness or lanyard.,nan,"REASON: There is a worker working at height without fall protection such as a safety harness or lanyard.
+REGION: NONE
+ANSWER: NO",1185.6696479953825,True,,
+0000079,rule_3,H,False,YES,YES,"(240.0, 450.0, 1200.0, 630.0)","There is a floor opening (region: (200, 500, 1000, 700) with no guardrails or barriers.",nan,"REASON: There is a floor opening (region: (200, 500, 1000, 700) with no guardrails or barriers.
+REGION: (200, 500, 1000, 700)
+ANSWER: YES",2072.1575869247317,True,,
+0000079,rule_2,H,True,NO,NO,,There is a worker working at height without fall protection such as a safety harness or lanyard.,nan,"REASON: There is a worker working at height without fall protection such as a safety harness or lanyard.
+REGION: (750, 400, 775, 450) coordinates of the single most relevant area on a 0 to 1000 scale, (750, 400) top-left and (775, 450) bottom-right, or NONE
+ANSWER: NO",2856.7789872176945,True,,
+0000081,rule_1,C,True,NO,NO,"(576.0, 315.0, 660.0, 432.0)",The worker is wearing a hard hat.,nan,"REASON: The worker is wearing a hard hat.
+REGION: (480, 350, 550, 480)
+ANSWER: NO",1338.969232980162,True,,
+0000095,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",893.6346052214503,True,,
+0000095,rule_3,H,False,YES,,,,nan,"REASON: One worker is standing in a trench without any guardrails or barriers.
+REGION: (200, 200, 800, 800)",1371.5074197389185,False,no ANSWER field,
+0000095,rule_4,H,True,NO,,,,nan,"REASON: The excavator is operating in a narrow and confined space, which could potentially lead to a worker being in a danger zone or blind spot.
+REGION: (0, 0, 1000, 1000)",1675.1768961548805,False,no ANSWER field,
+0000100,rule_2,C,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",957.0642597973347,True,,
+0000102,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",908.873429056257,True,,
+0000102,rule_2,H,True,NO,NO,"(240.0, 450.0, 360.0, 630.0)",A worker is working at height without fall protection.,nan,"REASON: A worker is working at height without fall protection.
+REGION: (200, 500, 300, 700)
+ANSWER: NO",1388.8726909644902,True,,
+0000116,rule_1,H,False,YES,NO,,One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (200, 400, 400, 600) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: NO",2503.3889240585268,True,,
+0000116,rule_2,H,True,NO,NO,,The worker is working at a height without a fall protection device.,nan,"REASON: The worker is working at a height without a fall protection device.
+REGION: NONE
+ANSWER: NO",1008.3361198194325,True,,
+0000117,rule_3,H,False,YES,NO,"(192.0, 640.0, 960.0, 1280.0)","There is a trench (x0, y0, x1, y1) coordinates of (200, 500) with a depth of 1000, located in the middle of the construction site.",nan,"REASON: There is a trench (x0, y0, x1, y1) coordinates of (200, 500) with a depth of 1000, located in the middle of the construction site.
+REGION: (200, 500, 1000, 1000)
+ANSWER: NO",2401.3630473054945,True,,
+0000117,rule_2,H,True,NO,NO,,A worker is working at height without fall protection.,nan,"REASON: A worker is working at height without fall protection.
+REGION: (200, 200, 300, 300) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: NO",2555.691401939839,True,,
+0000118,rule_1,H,False,YES,YES,,,nan,YES,426.0353920981288,False,,
+0000118,rule_2,H,True,NO,NO,,A worker is working at height without fall protection.,nan,"REASON: A worker is working at height without fall protection.
+REGION: NONE
+ANSWER: NO",933.1757603213191,True,,
+0000120,rule_4,H,False,YES,NO,,"There is no worker inside the danger zone or blind spot of operating heavy machinery, such as an excavator.",nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery, such as an excavator.
+REGION: NONE
+ANSWER: NO",1235.0853057578206,True,,
+0000120,rule_1,H,True,NO,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",906.7638469859958,True,,
+0000127,rule_1,C,True,NO,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",908.2909598946571,True,,
+0000132,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",907.1545670740306,True,,
+0000132,rule_2,H,True,NO,,,,nan,"REASON: A worker is working at height without fall protection.
+REGION: (200, 500, 300, 700)",1288.7312420643866,False,no ANSWER field,
+0000135,rule_1,H,False,YES,NO,"(315.0, 360.0, 360.0, 480.0)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (350, 300, 400, 400)
+ANSWER: NO",1336.808079853654,True,,
+0000135,rule_2,H,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",958.5372600704432,True,,
+0000149,rule_2,H,False,YES,NO,,The worker is not wearing a safety harness or lanyard.,nan,"REASON: The worker is not wearing a safety harness or lanyard.
+REGION: NONE
+ANSWER: NO",1020.0149370357394,True,,
+0000149,rule_3,H,True,NO,NO,"(181.20000000000002, 153.0, 724.8000000000001, 612.0)","There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 800, 800) that a worker could fall into.",nan,"REASON: There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 800, 800) that a worker could fall into.
+REGION: (200, 200, 800, 800)
+ANSWER: NO",2308.927762322128,True,,
+0000153,rule_2,C,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",940.054246224463,True,,
+0000155,rule_2,C,True,NO,,,,nan,"REASON: One worker is working at height without a fall protection device.
+REGION: (250, 300, 500, 500)",1337.2128522023559,False,no ANSWER field,
+0000161,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",906.9604980759323,True,,
+0000161,rule_2,H,True,NO,NO,,There is a worker without a fall protection device (safety harness or lanyard) in the image.,nan,"REASON: There is a worker without a fall protection device (safety harness or lanyard) in the image.
+REGION: (500, 200, 700, 400) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: NO",2856.0765273869038,True,,
+0000163,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",906.9739980623126,True,,
+0000163,rule_4,H,True,NO,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1083.179126959294,True,,
+0000167,rule_1,H,False,YES,NO,"(816.0, 360.0, 864.0, 450.0)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (680, 400, 720, 500)
+ANSWER: NO",1335.6493511237204,True,,
+0000167,rule_4,H,True,NO,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1086.1789910122752,True,,
+0000176,rule_2,C,True,NO,NO,,One worker is working at height without fall protection.,nan,"REASON: One worker is working at height without fall protection.
+REGION: (250, 400, 350, 600) coordinates of the single most relevant area on a 0 to 1000 scale, (250, 400) top-left and (350, 600) bottom-right, or NONE
+ANSWER: NO",2604.656239040196,True,,
+0000187,rule_2,C,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",957.1281811222434,True,,
+0000193,rule_3,H,False,YES,,,,nan,"REASON: There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 800, 800) that a worker could fall into.
+REGION: (200, 200, 800, 800)",2199.8089659027755,False,no ANSWER field,
+0000193,rule_2,H,True,NO,NO,,One worker is working at height without fall protection.,nan,"REASON: One worker is working at height without fall protection.
+REGION: (200, 400, 300, 600) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: NO",2550.8922869339585,True,,
+0000203,rule_3,H,False,YES,,,,nan,"REASON: There is an excavation (x0, y0, x1, y1) with a worker (x2, y2, x3, y3) who could fall into it.
+REGION: (200, 200, 800, 800)",2020.1079878024757,False,no ANSWER field,
+0000203,rule_2,H,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",958.1374269910157,True,,
+0000215,rule_2,C,True,NO,,,,nan,"REASON: There is a worker without a fall protection device at the construction site.
+REGION: NONE",906.7281340248883,False,no ANSWER field,
+0000217,rule_4,C,True,NO,NO,,"There is no worker inside the danger zone or blind spot of operating heavy machinery, such as an excavator.",nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery, such as an excavator.
+REGION: NONE
+ANSWER: NO",1234.833353664726,True,,
+0000229,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",890.4360230080783,True,,
+0000229,rule_2,H,True,NO,NO,,A worker is walking on a road that is being constructed.,nan,"REASON: A worker is walking on a road that is being constructed.
+REGION: (200, 300, 800, 1000) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: NO",2609.5288330689073,True,,
+0000232,rule_3,H,False,YES,NO,"(240.0, 180.0, 360.0, 270.0)",One worker is standing on a wooden platform without any guardrails or barriers.,nan,"REASON: One worker is standing on a wooden platform without any guardrails or barriers.
+REGION: (200, 200, 300, 300) for the worker on the wooden platform.
+ANSWER: NO",1718.3318799361587,True,,
+0000232,rule_2,H,True,NO,NO,,One worker is working at height without fall protection.,nan,"REASON: One worker is working at height without fall protection.
+REGION: (200, 200, 300, 300) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: NO",2553.370840847492,True,,
+0000233,rule_1,H,False,YES,NO,,,nan,NO,426.4106401242316,False,,
+0000233,rule_3,H,True,NO,NO,,"There is no protected edge, excavation, trench, or floor opening.",nan,"REASON: There is no protected edge, excavation, trench, or floor opening.
+REGION: NONE
+ANSWER: NO",1033.583716955036,True,,
+0000253,rule_3,H,False,YES,,,,nan,"REASON: There is an excavation (x0, y0, x1, y1) with a single worker standing on top of it (x0, y0, x1, y1) and no guardrails or barriers.
+REGION: (200, 200, 300, 300)",2195.1362253166735,False,no ANSWER field,
+0000253,rule_4,H,True,NO,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1084.4230777584016,True,,
+0000254,rule_3,C,True,NO,,,,nan,"REASON: There is an excavation (x0, y0, x1, y1) with a depth of 1000, located at (0, 0) and (1000, 1000), which could potentially cause a fall.
+REGION: (0, 0, 1000, 1000)",2373.8688929006457,False,no ANSWER field,
+0000259,rule_2,C,True,NO,NO,,No worker working at height without fall protection.,nan,"REASON: No worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",906.4222937449813,True,,
+0000270,rule_4,C,True,NO,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1083.2990547642112,True,,
+0000283,rule_4,C,True,NO,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1083.542900159955,True,,
+0000286,rule_3,C,True,NO,,,,nan,"REASON: One worker is using a hose to pour concrete into a hole, which could lead to a fall if the hole is not properly guarded.
+REGION: (250, 300, 500, 700)",1714.8788468912244,False,no ANSWER field,
+0000312,rule_3,C,True,NO,YES,,"The excavator is positioned in a muddy and potentially unstable area, which could lead to a worker falling into a trench or floor opening.",nan,"REASON: The excavator is positioned in a muddy and potentially unstable area, which could lead to a worker falling into a trench or floor opening.
+REGION: (0, 0, 1000, 1000) coordinates of the single most relevant area on a 0 to 1000 scale, (0, 0) top-left and (1000, 1000) bottom-right, or NONE
+ANSWER: YES",2928.384526632726,True,,
+0000325,rule_1,C,True,NO,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",908.8221378624439,True,,
+0000327,rule_4,H,False,YES,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1067.0688026584685,True,,
+0000327,rule_1,H,True,NO,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",891.7873972095549,True,,
+0000328,rule_1,H,False,YES,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",906.6669959574938,True,,
+0000328,rule_2,H,False,YES,,,,nan,"REASON: One worker is working on the roof without a safety harness or lanyard.
+REGION: (250, 200, 300, 300)",1437.8201118670404,False,no ANSWER field,
+0000328,rule_3,H,False,YES,YES,"(240.0, 180.20000000000002, 480.0, 360.40000000000003)","There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 400, 400) that a worker could fall into.",nan,"REASON: There is an excavation (x0, y0, x1, y1) coordinates of (200, 200, 400, 400) that a worker could fall into.
+REGION: (200, 200, 400, 400)
+ANSWER: YES",2297.442051116377,True,,
+0000329,rule_2,C,True,NO,NO,,One worker is working at height without fall protection.,nan,"REASON: One worker is working at height without fall protection.
+REGION: (450, 200, 550, 350) coordinates of the single most relevant area on a 0 to 1000 scale, (450, 200, 550, 350) top-left and (450, 200, 550, 350) bottom-right, or NONE
+ANSWER: NO",3109.0610129758716,True,,
+0000330,rule_2,C,True,NO,NO,"(300.0, 270.0, 420.0, 450.0)",One person is working at height without fall protection.,nan,"REASON: One person is working at height without fall protection.
+REGION: (250, 300, 350, 500)
+ANSWER: NO",1387.1228671632707,True,,
+0000331,rule_4,H,False,YES,NO,,There is no worker inside the danger zone or blind spot of operating heavy machinery.,nan,"REASON: There is no worker inside the danger zone or blind spot of operating heavy machinery.
+REGION: NONE
+ANSWER: NO",1083.837112877518,True,,
+0000331,rule_2,H,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",957.5877357274294,True,,
+0000332,rule_2,H,False,YES,NO,"(300.0, 180.0, 600.0, 630.0)",A worker is working at height without fall protection.,nan,"REASON: A worker is working at height without fall protection.
+REGION: (250, 200, 500, 700)
+ANSWER: NO",1387.1337799355388,True,,
+0000332,rule_3,H,True,NO,NO,"(240.0, 180.0, 960.0, 720.0)","There is an unprotected edge (x0, y0, x1, y1) coordinates of (200, 200, 800, 800) on the right side of the image.",nan,"REASON: There is an unprotected edge (x0, y0, x1, y1) coordinates of (200, 200, 800, 800) on the right side of the image.
+REGION: (200, 200, 800, 800)
+ANSWER: NO",2346.6093163006008,True,,
+0000335,rule_2,C,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",957.2020107880235,True,,
+0000337,rule_1,C,True,NO,NO,"(156.0, 342.0, 264.0, 558.0)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (130, 380, 220, 620)
+ANSWER: NO",1336.0774698667228,True,,
+0000352,rule_1,C,True,NO,NO,,No worker is missing required personal protective equipment.,nan,"REASON: No worker is missing required personal protective equipment.
+REGION: NONE
+ANSWER: NO",920.0822948478162,True,,
+0000361,rule_3,H,False,YES,,,,nan,"REASON: One worker could fall into the excavation.
+REGION: (0, 0, 1000, 1000)",1173.3211926184595,False,no ANSWER field,
+0000361,rule_2,H,True,NO,NO,,There is no worker working at height without fall protection.,nan,"REASON: There is no worker working at height without fall protection.
+REGION: NONE
+ANSWER: NO",947.008044924587,True,,
+0000369,rule_1,H,False,YES,NO,"(716.8000000000001, 614.4, 819.2, 691.1999999999999)",One worker is missing a hard hat.,nan,"REASON: One worker is missing a hard hat.
+REGION: (280, 320, 320, 360)
+ANSWER: NO",1368.8370492309332,True,,

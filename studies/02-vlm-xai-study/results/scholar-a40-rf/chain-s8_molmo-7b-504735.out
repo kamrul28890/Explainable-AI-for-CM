@@ -1,0 +1,52 @@
+== chain s8 link 1  job 504735  successor 504800  host scholar-j001.rcac.purdue.edu
+== commit 071ec463  model molmo-7b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-12-13T19:47:09-05:00  (budget 12900s)
+robustness subset: 831 rows (799 YES, 32 NO), seed 42
+calls: 4155  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading molmo-7b ...
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:12<01:12, 12.16s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:24<01:01, 12.32s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:35<00:47, 11.87s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:47<00:35, 11.76s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:58<00:23, 11.53s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [01:07<00:10, 10.64s/it]Loading checkpoint shards: 100%|██████████| 7/7 [01:18<00:00, 10.78s/it]Loading checkpoint shards: 100%|██████████| 7/7 [01:18<00:00, 11.23s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done       0 skipped     0 errors  |  median 3.6s
+     200 done       0 skipped     0 errors  |  median 3.6s
+     300 done       0 skipped     0 errors  |  median 3.6s
+     400 done       0 skipped     0 errors  |  median 3.5s
+     500 done       0 skipped     0 errors  |  median 3.5s
+     600 done       0 skipped     0 errors  |  median 3.5s
+     700 done       0 skipped     0 errors  |  median 3.5s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 304, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 284, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 193, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 317, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 87, in work
+    ans = backend.answer(P.apply(p, image), row["rule_id"])
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 183, in answer
+    out = self.adapter.generate(inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/families.py", line 555, in generate
+    out = self.model.generate_from_batch(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/.hf-home/modules/transformers_modules/molmo-7b/modeling_molmo.py", line 2212, in generate_from_batch
+    out = super().generate(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2127, in generate
+    prepared_stopping_criteria = self._get_stopping_criteria(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 1134, in _get_stopping_criteria
+    criteria.append(StopStringCriteria(stop_strings=generation_config.stop_strings, tokenizer=tokenizer))
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/stopping_criteria.py", line 247, in __init__
+    self.embedding_vec, self.max_valid_positions, self.max_valid_end_lens = self.clean_and_embed_tokens_with_cache(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/stopping_criteria.py", line 264, in clean_and_embed_tokens_with_cache
+    embedding_vec, max_valid_positions, max_valid_end_lens = self._stop_string_create_embedding_vec(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/stopping_criteria.py", line 343, in _stop_string_create_embedding_vec
+    token_valid_positions, token_end_overlaps = StopStringCriteria._stop_string_get_matching_positions(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/stopping_criteria.py", line 326, in _stop_string_get_matching_positions
+    if tok.startswith(stop):
+KeyboardInterrupt
+-- stage8: rc=124  2026-12-13T23:22:11-05:00
+== chain s8 out of time; successor 504800 resumes

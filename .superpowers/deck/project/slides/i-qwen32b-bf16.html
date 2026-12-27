@@ -1,0 +1,20 @@
+<section id="i-qwen32b-bf16" class="interp">
+<p class="eyebrow">Model 2 · what it means</p>
+<h2>Qwen2.5-VL 32B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Best explainer of the Qwen2.5 family: 47.6% of explanations fully correct, box overlap 65%.</li>
+<li>Also the strongest YES bias: specificity 15.8%, so 84% of safe images raise an alarm.</li>
+<li>An ‘attention sink’ (fixed grid cells soaking up attention) hid its grounding: 87.8% → 97.0% once removed.</li>
+<li>Most stable Qwen2.5 model (73% unanimous), but 3.5× slower (7.1 s per call).</li>
+<li>Takeaway: size buys better explanations, not better judgement of safe scenes.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:99.8%"></div></div><p class="bv">99.8%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:15.8%"></div></div><p class="bv">15.8%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"><div class="fill" style="width:47.6%"></div></div><p class="bv">47.6%</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"><div class="fill" style="width:65.2%"></div></div><p class="bv">65.2%</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:72.9%"></div></div><p class="bv">72.9%</p></div>
+</div>
+</div>
+</section>

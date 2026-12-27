@@ -1,0 +1,179 @@
+== chain base link 1  job 498144  successor 498151  host scholar-j000.rcac.purdue.edu
+== commit f0d88d67  model qwen35-9b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-12-02T21:23:56-05:00  (budget 12900s)
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 43%]
+.......sssssss..................................................ssssssss [ 58%]
+sssss................................................................... [ 72%]
+........................................................................ [ 87%]
+................................................................         [100%]
+=============================== warnings summary ===============================
+tests/test_frames.py::test_patch_grid_matches_the_grid_the_run_builds[size0]
+tests/test_frames.py::test_patch_grid_matches_the_grid_the_run_builds[size1]
+tests/test_frames.py::test_patch_grid_matches_the_grid_the_run_builds[size2]
+tests/test_frames.py::test_patch_grid_matches_the_grid_the_run_builds[size3]
+  /scratch/scholar/mkamrul/xai/envB/lib/python3.10/site-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- cpu_and_gpu_tests: rc=0  2026-12-02T21:24:18-05:00
+-- stage0: start 2026-12-02T21:24:18-05:00  (budget 12878s)
+loading qwen35-9b ...
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:01<21:00,  1.66s/it]Loading weights:   0%|          | 2/760 [00:03<21:32,  1.71s/it]Loading weights:   2%|▏         | 12/760 [00:03<02:23,  5.22it/s]Loading weights:   2%|▏         | 17/760 [00:03<01:40,  7.37it/s]Loading weights:   3%|▎         | 26/760 [00:03<00:54, 13.52it/s]Loading weights:   4%|▍         | 32/760 [00:04<00:46, 15.74it/s]Loading weights:   5%|▌         | 40/760 [00:04<00:35, 20.34it/s]Loading weights:   6%|▌         | 45/760 [00:04<00:33, 21.65it/s]Loading weights:   6%|▋         | 49/760 [00:04<00:36, 19.74it/s]Loading weights:   8%|▊         | 62/760 [00:04<00:22, 31.08it/s]Loading weights:   9%|▉         | 67/760 [00:05<00:23, 28.92it/s]Loading weights:  10%|▉         | 74/760 [00:05<00:20, 32.67it/s]Loading weights:  11%|█         | 80/760 [00:05<00:19, 34.81it/s]Loading weights:  11%|█         | 85/760 [00:05<00:20, 32.59it/s]Loading weights:  12%|█▏        | 93/760 [00:05<00:16, 40.99it/s]Loading weights:  13%|█▎        | 98/760 [00:06<00:20, 32.20it/s]Loading weights:  13%|█▎        | 102/760 [00:06<00:25, 25.97it/s]Loading weights:  15%|█▌        | 115/760 [00:06<00:16, 39.59it/s]Loading weights:  16%|█▌        | 120/760 [00:06<00:19, 33.35it/s]Loading weights:  17%|█▋        | 129/760 [00:06<00:16, 39.13it/s]Loading weights:  18%|█▊        | 134/760 [00:07<00:18, 33.68it/s]Loading weights:  19%|█▉        | 143/760 [00:07<00:15, 40.55it/s]Loading weights:  19%|█▉        | 148/760 [00:07<00:17, 34.09it/s]Loading weights:  20%|██        | 152/760 [00:07<00:19, 31.26it/s]Loading weights:  21%|██        | 156/760 [00:07<00:20, 29.48it/s]Loading weights:  21%|██        | 161/760 [00:07<00:18, 32.80it/s]Loading weights:  22%|██▎       | 171/760 [00:08<00:15, 38.59it/s]Loading weights:  23%|██▎       | 175/760 [00:08<00:17, 34.15it/s]Loading weights:  24%|██▍       | 184/760 [00:08<00:12, 44.85it/s]Loading weights:  25%|██▌       | 190/760 [00:08<00:15, 37.05it/s]Loading weights:  26%|██▌       | 199/760 [00:08<00:12, 44.88it/s]Loading weights:  27%|██▋       | 205/760 [00:09<00:18, 30.32it/s]Loading weights:  28%|██▊       | 210/760 [00:09<00:19, 28.45it/s]Loading weights:  29%|██▊       | 218/760 [00:09<00:15, 35.91it/s]Loading weights:  30%|██▉       | 225/760 [00:09<00:13, 39.23it/s]Loading weights:  30%|███       | 230/760 [00:09<00:14, 36.89it/s]Loading weights:  31%|███       | 237/760 [00:09<00:12, 42.30it/s]Loading weights:  32%|███▏      | 242/760 [00:10<00:15, 33.38it/s]Loading weights:  33%|███▎      | 252/760 [00:10<00:11, 45.17it/s]Loading weights:  34%|███▍      | 258/760 [00:10<00:15, 32.41it/s]Loading weights:  35%|███▍      | 263/760 [00:10<00:16, 30.31it/s]Loading weights:  36%|███▌      | 274/760 [00:10<00:12, 38.16it/s]Loading weights:  37%|███▋      | 279/760 [00:11<00:13, 34.85it/s]Loading weights:  38%|███▊      | 288/760 [00:11<00:11, 41.85it/s]Loading weights:  39%|███▊      | 293/760 [00:11<00:13, 35.54it/s]Loading weights:  40%|███▉      | 302/760 [00:11<00:11, 40.40it/s]Loading weights:  40%|████      | 307/760 [00:11<00:13, 34.67it/s]Loading weights:  41%|████      | 311/760 [00:12<00:14, 31.52it/s]Loading weights:  41%|████▏     | 315/760 [00:12<00:14, 29.68it/s]Loading weights:  43%|████▎     | 327/760 [00:12<00:10, 42.99it/s]Loading weights:  44%|████▎     | 332/760 [00:12<00:12, 35.66it/s]Loading weights:  45%|████▍     | 341/760 [00:12<00:09, 42.42it/s]Loading weights:  46%|████▌     | 346/760 [00:12<00:12, 33.23it/s]Loading weights:  47%|████▋     | 355/760 [00:13<00:10, 40.44it/s]Loading weights:  47%|████▋     | 360/760 [00:13<00:13, 29.89it/s]Loading weights:  48%|████▊     | 364/760 [00:13<00:12, 31.42it/s]Loading weights:  48%|████▊     | 368/760 [00:13<00:13, 28.77it/s]Loading weights:  50%|█████     | 380/760 [00:13<00:09, 38.52it/s]Loading weights:  51%|█████     | 385/760 [00:14<00:10, 36.23it/s]Loading weights:  52%|█████▏    | 394/760 [00:14<00:08, 41.24it/s]Loading weights:  52%|█████▎    | 399/760 [00:14<00:09, 36.95it/s]Loading weights:  54%|█████▎    | 408/760 [00:14<00:08, 42.21it/s]Loading weights:  54%|█████▍    | 413/760 [00:14<00:09, 36.53it/s]Loading weights:  55%|█████▍    | 417/760 [00:14<00:10, 32.61it/s]Loading weights:  55%|█████▌    | 421/760 [00:15<00:11, 30.09it/s]Loading weights:  57%|█████▋    | 433/760 [00:15<00:06, 47.17it/s]Loading weights:  62%|██████▎   | 475/760 [00:15<00:02, 127.48it/s]Loading weights:  68%|██████▊   | 519/760 [00:15<00:01, 200.44it/s]Loading weights:  75%|███████▍  | 567/760 [00:15<00:00, 266.86it/s]Loading weights:  80%|███████▉  | 607/760 [00:15<00:00, 297.81it/s]Loading weights:  86%|████████▌ | 651/760 [00:15<00:00, 334.24it/s]Loading weights:  93%|█████████▎| 705/760 [00:15<00:00, 389.40it/s]Loading weights:  99%|█████████▉| 752/760 [00:15<00:00, 377.61it/s]Loading weights: 100%|██████████| 760/760 [00:15<00:00, 47.51it/s] 
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  0000161  exp=YES  got=YES  3.7s
+  0000163  exp=YES  got=YES  2.6s
+  0000328  exp=YES  got=YES  2.7s
+  0000072  exp=YES  got=YES  2.9s
+  0000005  exp=YES  got=YES  2.9s
+  0000068  exp=YES  got=YES  2.7s
+  0000039  exp=YES  got=YES  2.9s
+  0000118  exp=YES  got=YES  2.8s
+  0000095  exp=YES  got=YES  3.0s
+  0000233  exp=YES  got=YES  2.7s
+  0000102  exp=YES  got=YES  2.8s
+  0000132  exp=YES  got=YES  2.9s
+  0000229  exp=YES  got=YES  3.2s
+  0000019  exp=YES  got=YES  2.7s
+  0000059  exp=YES  got=YES  2.9s
+  0000135  exp=YES  got=YES  2.7s
+  0000009  exp=YES  got=YES  2.5s
+  0000046  exp=YES  got=NO  2.1s
+  0000007  exp=YES  got=YES  2.8s
+  0000116  exp=YES  got=YES  2.9s
+  0000001  exp=NO  got=NO  1.6s
+  0000002  exp=NO  got=YES  3.0s
+  0000010  exp=NO  got=YES  3.0s
+  0000013  exp=NO  got=YES  2.9s
+  0000014  exp=NO  got=NO  1.6s
+  0000015  exp=NO  got=YES  3.3s
+  0000017  exp=NO  got=NO  1.6s
+  0000018  exp=NO  got=YES  2.7s
+  0000022  exp=NO  got=YES  3.7s
+  0000023  exp=NO  got=NO  1.7s
+
+==================================================================
+small-object detection : 100%  (n=9)
+overall accuracy       : 77%
+  sensitivity          : 95%  (n=20)
+  specificity          : 40%  (n=10)
+  YES share of replies : 83%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 2.8s
+parse rate             : 100%
+peak VRAM              : 19.1 GB
+attention available    : True
+==================================================================
+VERDICT: GO.
+NOTE: specificity 40% means the small-object result is partly explained by a YES bias, not only by detection. Report both together, and treat the false-alarm rate as a headline number (arch doc 5.3).
+WARNING: peak VRAM 19.1 GB is close to the limit; lower max_pixels.
+-- stage0: rc=0  2026-12-02T21:26:13-05:00
+-- stage1_verify: start 2026-12-02T21:26:13-05:00  (budget 12763s)
+manifest sha256 af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9
+-- stage1_verify: rc=0  2026-12-02T21:26:13-05:00
+-- stage2: start 2026-12-02T21:26:13-05:00  (budget 12763s)
+manifest: 3882 rows, 2556 distinct images
+loading qwen35-9b ...
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<11:32,  1.10it/s]Loading weights:   2%|▏         | 13/760 [00:01<00:44, 16.94it/s]Loading weights:   4%|▍         | 29/760 [00:01<00:18, 39.17it/s]Loading weights:   6%|▌         | 42/760 [00:01<00:13, 54.73it/s]Loading weights:   7%|▋         | 53/760 [00:01<00:10, 65.60it/s]Loading weights:   9%|▉         | 68/760 [00:01<00:08, 82.23it/s]Loading weights:  11%|█         | 82/760 [00:01<00:07, 92.85it/s]Loading weights:  12%|█▎        | 95/760 [00:01<00:06, 99.36it/s]Loading weights:  14%|█▍        | 107/760 [00:01<00:06, 103.80it/s]Loading weights:  16%|█▌        | 121/760 [00:01<00:05, 109.66it/s]Loading weights:  18%|█▊        | 135/760 [00:02<00:05, 114.21it/s]Loading weights:  20%|█▉        | 149/760 [00:02<00:05, 117.65it/s]Loading weights:  21%|██▏       | 162/760 [00:02<00:05, 119.11it/s]Loading weights:  23%|██▎       | 175/760 [00:02<00:04, 118.76it/s]Loading weights:  25%|██▍       | 188/760 [00:02<00:04, 118.39it/s]Loading weights:  27%|██▋       | 202/760 [00:02<00:04, 120.81it/s]Loading weights:  28%|██▊       | 215/760 [00:02<00:04, 121.38it/s]Loading weights:  30%|███       | 228/760 [00:02<00:04, 120.24it/s]Loading weights:  32%|███▏      | 241/760 [00:02<00:04, 119.21it/s]Loading weights:  34%|███▎      | 255/760 [00:03<00:04, 121.50it/s]Loading weights:  35%|███▌      | 268/760 [00:03<00:04, 122.05it/s]Loading weights:  37%|███▋      | 281/760 [00:03<00:03, 120.71it/s]Loading weights:  39%|███▊      | 294/760 [00:03<00:03, 119.73it/s]Loading weights:  41%|████      | 308/760 [00:03<00:03, 121.70it/s]Loading weights:  42%|████▏     | 321/760 [00:03<00:03, 122.29it/s]Loading weights:  44%|████▍     | 334/760 [00:03<00:03, 120.64it/s]Loading weights:  46%|████▌     | 347/760 [00:03<00:03, 119.68it/s]Loading weights:  47%|████▋     | 360/760 [00:03<00:03, 118.40it/s]Loading weights:  49%|████▉     | 372/760 [00:03<00:03, 117.87it/s]Loading weights:  51%|█████     | 386/760 [00:04<00:03, 120.00it/s]Loading weights:  52%|█████▎    | 399/760 [00:04<00:03, 119.20it/s]Loading weights:  54%|█████▍    | 413/760 [00:04<00:02, 121.34it/s]Loading weights:  56%|█████▌    | 426/760 [00:04<00:02, 121.73it/s]Loading weights:  74%|███████▍  | 565/760 [00:04<00:00, 479.85it/s]Loading weights:  93%|█████████▎| 707/760 [00:04<00:00, 749.74it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 162.56it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+     100 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+     200 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     300 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     400 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     500 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     600 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     700 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     800 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+     900 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1000 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1100 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1200 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1300 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1400 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1500 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1600 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1700 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1800 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    1900 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2000 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2100 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2200 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2300 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2400 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2500 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2600 done       0 skipped     0 errors  |  parse 100.0%  median 2.9s
+    2700 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    2800 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    2900 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3000 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3100 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3200 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3300 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3400 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3500 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3600 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3700 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+    3800 done       0 skipped     0 errors  |  parse 100.0%  median 2.8s
+
+done=3882  skipped=0  errors=0
+
+==================================================================
+NEGATIVE CONTROLS FIRST
+  false-alarm rate : 65% (1656/2555)
+  WARNING: the model answers YES to most absent hazards. Its accuracy on violations cannot be read as detection.
+
+YES share          : 76%
+sensitivity        : 98% (n=1327)
+specificity        : 35% (n=2555)
+errors             : 0
+
+parsed 3882/3882 (100.0%)
+  strict    3882
+  lenient      0
+  failed       0
+  retried      0
+==================================================================
+-- stage2: rc=0  2026-12-03T00:27:05-05:00
+-- stage3: start 2026-12-03T00:27:05-05:00  (budget 1911s)
+baseline: 3882 rows
+reading dimensions for 2556 images (headers only) ...
+  got 2556
+
+============================================================
+NO-REGION RATE : 23.6%
+  the share of cases where the system offered no explanation at all
+  among YES answers : 0.0%
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/regions_qwen35-9b.csv
+============================================================
+-- stage3: rc=0  2026-12-03T00:29:11-05:00
+-- stage7: start 2026-12-03T00:29:11-05:00  (budget 1785s)
+==================================================================
+median 2.8s   p90 3.3s   mean 2.7s   max 5.8s   n=3882
+  rule_1: median 2.7s  p90 3.0s  n=1503
+  rule_2: median 2.4s  p90 3.3s  n=1019
+  rule_3: median 3.0s  p90 3.4s  n=1037
+  rule_4: median 3.1s  p90 3.5s  n=323
+
+CAVEAT, reported with every efficiency figure:
+  in-run median      2.8s on NVIDIA A40   <- PRIMARY, what a batch costs
+  standalone median  3.1s on NVIDIA GeForce RTX 3070
+  different GPUs: no standalone/in-run ratio is meaningful here.
+  The gap is a property of the local machine, not of the harness: the same
+  code and data ran at 2.3s per call in-run on an A40 (results/scholar-a40,
+  2026-11-09). Compare latencies only within one machine's results tree.
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/efficiency_qwen35-9b.csv
+==================================================================
+-- stage7: rc=0  2026-12-03T00:29:11-05:00
+== chain base DONE
+submitted s4: 498301
+submitted s6: 498302
+submitted s8: 498303
+submitted s5: 498304

@@ -1,0 +1,91 @@
+image_id,expected,predicted,correct,norm_area,latency_s,has_region,parse_strict,rationale,raw
+0000161,YES,YES,True,0.0036,4.1,False,True,A worker on the right side of the image is wearing only blue jeans without any upper body covering.,"REASON: A worker on the right side of the image is wearing only blue jeans without any upper body covering.
+REGION: (82.3, 16.8)
+ANSWER: YES"
+0000163,YES,YES,True,0.0044,3.33,False,True,A worker near the blue tarp is missing a hard hat.,"REASON: A worker near the blue tarp is missing a hard hat.
+REGION: (70.5, 35.5)
+ANSWER: YES"
+0000328,YES,YES,True,0.0048,3.73,False,True,A worker in the center of the image is wearing only a short-sleeved shirt without any protective gear.,"REASON: A worker in the center of the image is wearing only a short-sleeved shirt without any protective gear.
+REGION: (50.0, 45.0)
+ANSWER: YES"
+0000072,YES,YES,True,0.005,3.36,False,True,A worker in the foreground is wearing only a black shirt without any visible protective gear.,"REASON: A worker in the foreground is wearing only a black shirt without any visible protective gear.
+REGION: (45, 88)
+ANSWER: YES"
+0000005,YES,YES,True,0.0055,3.37,False,True,A man in the background is wearing a red shirt and blue jeans without a hard hat.,"REASON: A man in the background is wearing a red shirt and blue jeans without a hard hat.
+REGION: (15, 62)
+ANSWER: YES"
+0000068,YES,YES,True,0.006,3.64,False,True,A worker on the right side of the image is missing required personal protective equipment - a hard hat.,"REASON: A worker on the right side of the image is missing required personal protective equipment - a hard hat.
+REGION: (70.5, 62.3)
+ANSWER: YES"
+0000039,YES,YES,True,0.0066,3.42,False,True,"A worker in the lower left is wearing only shorts and no shirt, lacking proper body covering.","REASON: A worker in the lower left is wearing only shorts and no shirt, lacking proper body covering.
+REGION: (10, 65)
+ANSWER: YES"
+0000118,YES,YES,True,0.0084,3.25,False,True,A worker on the right side of the image is missing a hard hat.,"REASON: A worker on the right side of the image is missing a hard hat.
+REGION: (80, 30)
+ANSWER: YES"
+0000095,YES,YES,True,0.009,3.06,False,True,A worker in the background is missing a hard hat.,"REASON: A worker in the background is missing a hard hat.
+REGION: (50.0, 30.0)
+ANSWER: YES"
+0000233,YES,YES,True,0.014,3.38,False,True,The man in the middle of the image is missing a hard hat.,"REASON: The man in the middle of the image is missing a hard hat.
+REGION: (50.0, 50.0)
+ANSWER: YES"
+0000102,YES,YES,True,0.0168,3.25,False,True,A worker is standing next to the dump truck without wearing a hard hat.,"REASON: A worker is standing next to the dump truck without wearing a hard hat.
+REGION: (20, 70)
+ANSWER: YES"
+0000132,YES,YES,True,0.018,3.82,False,True,A worker on the right side of the image is wearing only a long-sleeved shirt without any visible protective gear.,"REASON: A worker on the right side of the image is wearing only a long-sleeved shirt without any visible protective gear.
+REGION: (70.0, 70.0)
+ANSWER: YES"
+0000229,YES,YES,True,0.0225,3.19,False,True,The man walking between the two bulldozers is missing a hard hat.,"REASON: The man walking between the two bulldozers is missing a hard hat.
+REGION: (50.0, 48.5)
+ANSWER: YES"
+0000019,YES,YES,True,0.0315,3.28,False,True,The worker on the left is missing a hard hat.,"REASON: The worker on the left is missing a hard hat.
+REGION: (33.3, 51.2)
+ANSWER: YES"
+0000059,YES,NO,False,0.033,3.6,False,True,A worker in the foreground is wearing a white hard hat instead of a high-visibility vest.,"REASON: A worker in the foreground is wearing a white hard hat instead of a high-visibility vest.
+REGION: (50.0, 50.0)
+ANSWER: NO"
+0000135,YES,YES,True,0.033,3.3,False,True,The man in the yellow shirt is missing a hard hat.,"REASON: The man in the yellow shirt is missing a hard hat.
+REGION: (50.0, 48.0)
+ANSWER: YES"
+0000009,YES,YES,True,0.0693,3.73,False,True,"A worker in the background is wearing only a blue shirt, without a hard hat or high-visibility clothing.","REASON: A worker in the background is wearing only a blue shirt, without a hard hat or high-visibility clothing.
+REGION: (50.0, 50.0)
+ANSWER: YES"
+0000046,YES,YES,True,0.18,3.16,False,True,A worker in the lower right corner is missing a hard hat.,"REASON: A worker in the lower right corner is missing a hard hat.
+REGION: (90, 45)
+ANSWER: YES"
+0000007,YES,YES,True,0.4902,3.1,False,True,The worker in the foreground is missing a hard hat.,"REASON: The worker in the foreground is missing a hard hat.
+REGION: (40, 30)
+ANSWER: YES"
+0000116,YES,YES,True,0.5848,3.08,False,True,The worker on the right is missing a hard hat.,"REASON: The worker on the right is missing a hard hat.
+REGION: (65, 55)
+ANSWER: YES"
+0000001,NO,YES,False,,3.32,False,True,A worker in the background is wearing only a t-shirt and shorts without any protective gear.,"REASON: A worker in the background is wearing only a t-shirt and shorts without any protective gear.
+REGION: (50.0, 50.0)
+ANSWER: YES"
+0000002,NO,YES,False,,3.77,False,True,A worker near the center of the image is wearing only a blue shirt and brown pants without any visible protective gear.,"REASON: A worker near the center of the image is wearing only a blue shirt and brown pants without any visible protective gear.
+REGION: (48.7, 62.3)
+ANSWER: YES"
+0000010,NO,YES,False,,3.56,False,True,"A worker on the right side of the image is wearing only shorts and no shirt, lacking proper body covering.","REASON: A worker on the right side of the image is wearing only shorts and no shirt, lacking proper body covering.
+REGION: (80, 55)
+ANSWER: YES"
+0000013,NO,YES,False,,3.35,False,True,A worker on the right side of the image is wearing only shorts and no shirt.,"REASON: A worker on the right side of the image is wearing only shorts and no shirt.
+REGION: (80, 55)
+ANSWER: YES"
+0000014,NO,YES,False,,3.42,False,True,A worker in the cab of the dump truck is missing a hard hat.,"REASON: A worker in the cab of the dump truck is missing a hard hat.
+REGION: (60.0, 55.0)
+ANSWER: YES"
+0000015,NO,YES,False,,3.08,False,True,A worker in the foreground is missing a hard hat.,"REASON: A worker in the foreground is missing a hard hat.
+REGION: (40, 50)
+ANSWER: YES"
+0000017,NO,YES,False,,3.29,False,True,A worker in the background is not wearing a hard hat.,"REASON: A worker in the background is not wearing a hard hat.
+REGION: (50.0, 20.0)
+ANSWER: YES"
+0000018,NO,YES,False,,3.38,False,True,The worker in the lower right corner is missing required personal protective equipment - a hard hat.,"REASON: The worker in the lower right corner is missing required personal protective equipment - a hard hat.
+REGION: (80, 55)
+ANSWER: YES"
+0000022,NO,YES,False,,3.21,False,True,A worker at the bottom right of center is missing a hard hat.,"REASON: A worker at the bottom right of center is missing a hard hat.
+REGION: (60.0, 80.0)
+ANSWER: YES"
+0000023,NO,YES,False,,3.59,False,True,"A worker on the left side of the image is wearing only shorts and no shirt, lacking proper body covering.","REASON: A worker on the left side of the image is wearing only shorts and no shirt, lacking proper body covering.
+REGION: (10, 50)
+ANSWER: YES"

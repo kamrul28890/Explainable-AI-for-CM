@@ -1,0 +1,39 @@
+== chain final link 1  job 500651  successor 500684  host scholar-j000.rcac.purdue.edu
+== commit 4a08b775  model minicpmv45-8b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage10: start 2026-12-07T13:58:08-05:00  (budget 12900s)
+loading annotations ...
+  2556 images
+scoring ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  20%|██        | 21/103 [00:00<00:00, 174.67it/s]Loading weights:  38%|███▊      | 39/103 [00:00<00:00, 124.72it/s]Loading weights:  56%|█████▋    | 58/103 [00:00<00:00, 139.67it/s]Loading weights:  74%|███████▍  | 76/103 [00:00<00:00, 148.38it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 167.53it/s]
+
+==================================================================
+scored 1324 of 3882   undefined 2558
+     1992  no_annotation_box
+      565  verdict_no
+        1  no_region
+
+explanation CORRECT rate : 9.4%
+RIGHT ANSWER, WRONG REASON : 90.6% (1200/1324)
+  the model was right, and could not say why correctly
+
+signal pass rates among scored rows:
+  similarity >= 0.6 : 62.2%
+  hazard match          : 97.1%
+  IoU >= 0.3          : 14.8%
+
+split by quality_of_info:
+  poor info    13.4%  (n=531)
+  rich info    6.7%  (n=793)
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/explanation_correctness_minicpmv45-8b.csv
+==================================================================
+-- stage10: rc=0  2026-12-07T14:01:03-05:00
+-- stage11_text: start 2026-12-07T14:01:03-05:00  (budget 12725s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_minicpmv45-8b.txt
+-- stage11_text: rc=0  2026-12-07T14:01:16-05:00
+-- stage11_latex: start 2026-12-07T14:01:16-05:00  (budget 12712s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_minicpmv45-8b.tex
+-- stage11_latex: rc=0  2026-12-07T14:01:27-05:00
+== chain final DONE
+== BATTERY COMPLETE  2026-12-07T14:01:27-05:00

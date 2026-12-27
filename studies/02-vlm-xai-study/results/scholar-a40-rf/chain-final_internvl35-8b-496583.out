@@ -1,0 +1,39 @@
+== chain final link 1  job 496583  successor 496584  host scholar-j001.rcac.purdue.edu
+== commit 71db1158  model internvl35-8b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage10: start 2026-11-29T06:44:40-05:00  (budget 12900s)
+loading annotations ...
+  2556 images
+scoring ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 38/103 [00:00<00:00, 306.86it/s]Loading weights:  87%|████████▋ | 90/103 [00:00<00:00, 414.42it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 416.27it/s]
+
+==================================================================
+scored 1320 of 3882   undefined 2562
+     1887  no_annotation_box
+      632  verdict_no
+       43  no_region
+
+explanation CORRECT rate : 8.3%
+RIGHT ANSWER, WRONG REASON : 91.7% (1211/1320)
+  the model was right, and could not say why correctly
+
+signal pass rates among scored rows:
+  similarity >= 0.6 : 52.7%
+  hazard match          : 96.6%
+  IoU >= 0.3          : 12.9%
+
+split by quality_of_info:
+  poor info    9.3%  (n=528)
+  rich info    7.6%  (n=792)
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/explanation_correctness_internvl35-8b.csv
+==================================================================
+-- stage10: rc=0  2026-11-29T06:47:35-05:00
+-- stage11_text: start 2026-11-29T06:47:35-05:00  (budget 12725s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_internvl35-8b.txt
+-- stage11_text: rc=0  2026-11-29T06:47:47-05:00
+-- stage11_latex: start 2026-11-29T06:47:47-05:00  (budget 12713s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_internvl35-8b.tex
+-- stage11_latex: rc=0  2026-11-29T06:47:59-05:00
+== chain final DONE
+== BATTERY COMPLETE  2026-11-29T06:48:00-05:00

@@ -1,0 +1,15 @@
+commit 95d1348  tier qwen32b-bf16  env A
+NVIDIA A40
+NVIDIA A40
+============================= test session starts ==============================
+platform linux -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.12.4
+collected 7 items
+
+tests/test_hf_backend_gpu.py .....x.                                     [100%]
+
+=========================== short test summary info ============================
+XFAIL tests/test_hf_backend_gpu.py::test_legacy_embeds_path_loses_the_clean_reply - the legacy fault: 1-D positions on the embeds path (2026-11-22). Not strict, so it documents without gating every chain; XPASS means the four replies happened to survive the lost positions.
+=================== 6 passed, 1 xfailed in 283.08s (0:04:43) ===================

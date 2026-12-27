@@ -1,0 +1,82 @@
+== chain final link 1  job 498357  successor 498358  host scholar-j002.rcac.purdue.edu
+== commit f0d88d67  model qwen35-9b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage9: start 2026-12-03T10:03:14-05:00  (budget 12899s)
+======================================================================
+BOUNDED COMPLETENESS, ablation basis  (n=3882)
+  no_usable_explanation    23.6%
+  explanation_supported    8.2%
+  explanation_weak         68.2%
+  not_measured             0.0%
+
+  among measured rows:
+    supported : 8.2% [7.3, 9.1] (n=3882)
+    weak      : 68.2% [66.8, 69.7] (n=3882)
+
+  `explanation_weak` is the result to read hardest: the model named
+  a region, the region did not matter, and a reader shown only that
+  region would have been misled about why the system decided.
+  NOT REPORTABLE (F7): the token-ablation flip it rests on has a
+  51.7% artefact floor against a 5.9% signal.
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/completeness_qwen35-9b.csv
+======================================================================
+-- stage9: rc=0  2026-12-03T10:03:28-05:00
+-- stage9_attention: start 2026-12-03T10:03:29-05:00  (budget 12884s)
+======================================================================
+BOUNDED COMPLETENESS, attention basis  (n=3882)
+  no_usable_explanation    23.6%
+  explanation_supported    74.9%
+  explanation_weak         1.5%
+  not_measured             0.0%
+
+  among measured rows:
+    supported : 74.9% [73.6, 76.3] (n=3882)
+    weak      : 1.5% [1.1, 1.9] (n=3882)
+
+  attention lift (mass / area, 1.0 = chance): median 16.72, >= 2x in 84.1% of regions
+  ATTENTIONAL, not causal: `supported` means the model looked inside
+  the region it named more than chance, not that the region drove the
+  answer. `weak`: it named a region and looked no more there than
+  anywhere else.
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/completeness_attention_qwen35-9b.csv
+======================================================================
+-- stage9_attention: rc=0  2026-12-03T10:03:30-05:00
+-- stage10: start 2026-12-03T10:03:30-05:00  (budget 12883s)
+loading annotations ...
+  2556 images
+scoring ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:   5%|▍         | 5/103 [00:00<00:01, 49.49it/s]Loading weights:  26%|██▌       | 27/103 [00:00<00:00, 131.45it/s]Loading weights:  39%|███▉      | 40/103 [00:00<00:00, 116.12it/s]Loading weights:  60%|██████    | 62/103 [00:00<00:00, 141.85it/s]Loading weights:  87%|████████▋ | 90/103 [00:00<00:00, 178.20it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 168.85it/s]
+
+==================================================================
+scored 1301 of 3882   undefined 2581
+     1658  no_annotation_box
+      923  verdict_no
+
+explanation CORRECT rate : 41.7%
+RIGHT ANSWER, WRONG REASON : 58.3% (759/1301)
+  the model was right, and could not say why correctly
+
+signal pass rates among scored rows:
+  similarity >= 0.6 : 59.9%
+  hazard match          : 96.3%
+  IoU >= 0.3          : 65.1%
+
+split by quality_of_info:
+  poor info    51.1%  (n=521)
+  rich info    35.4%  (n=780)
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/explanation_correctness_qwen35-9b.csv
+==================================================================
+-- stage10: rc=0  2026-12-03T10:07:02-05:00
+-- stage11_text: start 2026-12-03T10:07:03-05:00  (budget 12670s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen35-9b.txt
+
+2 rate(s) below the n=30 reporting floor and marked as illustrative.
+-- stage11_text: rc=0  2026-12-03T10:07:19-05:00
+-- stage11_latex: start 2026-12-03T10:07:19-05:00  (budget 12654s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_qwen35-9b.tex
+-- stage11_latex: rc=0  2026-12-03T10:07:36-05:00
+== chain final DONE
+== BATTERY COMPLETE  2026-12-03T10:07:36-05:00

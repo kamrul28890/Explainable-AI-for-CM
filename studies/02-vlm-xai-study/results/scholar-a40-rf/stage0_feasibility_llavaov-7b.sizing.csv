@@ -1,0 +1,53 @@
+image_id,expected,predicted,correct,norm_area,latency_s,has_region,parse_strict,rationale,raw
+0000161,YES,YES,True,0.0036,5.35,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000163,YES,YES,True,0.0044,4.11,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000328,YES,YES,True,0.0048,4.11,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000072,YES,UNPARSED,False,0.005,2.13,False,False,,"REASON: The construction worker is missing required personal protective equipment - a hard hat, high-visibility clothing, or adequate body covering."
+0000005,YES,YES,True,0.0055,4.12,False,True,One sentence describing the specific person or location and what is wrong.,"REASON: One sentence describing the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and ("
+0000068,YES,YES,True,0.006,4.12,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000039,YES,YES,True,0.0066,4.43,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000118,YES,YES,True,0.0084,4.13,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000095,YES,YES,True,0.009,1.1,False,False,,YES
+0000233,YES,YES,True,0.014,1.05,False,False,,YES
+0000102,YES,YES,True,0.0168,4.14,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000132,YES,YES,True,0.018,1.05,False,False,,YES
+0000229,YES,YES,True,0.0225,1.11,False,False,,YES
+0000019,YES,YES,True,0.0315,4.15,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000059,YES,YES,True,0.033,4.15,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000135,YES,YES,True,0.033,1.07,False,False,,YES
+0000009,YES,YES,True,0.0693,4.18,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000046,YES,YES,True,0.18,4.19,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000007,YES,YES,True,0.4902,4.22,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000116,YES,YES,True,0.5848,4.23,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000001,NO,YES,False,,4.23,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000002,NO,YES,False,,1.14,False,False,,YES
+0000010,NO,YES,False,,4.21,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000013,NO,YES,False,,4.22,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000014,NO,YES,False,,4.21,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000015,NO,YES,False,,4.18,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000017,NO,YES,False,,4.17,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000018,NO,YES,False,,1.07,False,False,,YES
+0000022,NO,YES,False,,4.07,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"
+0000023,NO,YES,False,,4.16,False,True,One sentence naming the specific person or location and what is wrong.,"REASON: One sentence naming the specific person or location and what is wrong.
+REGION: (x0, y0, x1, y1) coordinates of the single most relevant area as fractions from 0 to 1, (0, 0) top-left and (1, 1"

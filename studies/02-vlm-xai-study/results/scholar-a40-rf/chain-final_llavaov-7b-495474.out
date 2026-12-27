@@ -1,0 +1,40 @@
+== chain final link 1  job 495474  successor 495552  host scholar-j000.rcac.purdue.edu
+== commit 94fb8582  model llavaov-7b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage10: start 2026-11-26T05:59:32-05:00  (budget 12900s)
+loading annotations ...
+  2556 images
+scoring ...
+
+==================================================================
+scored 46 of 3882   undefined 3836
+     3621  no_region
+      195  verdict_no
+       20  no_annotation_box
+
+explanation CORRECT rate : 17.4%
+RIGHT ANSWER, WRONG REASON : 82.6% (38/46)
+  the model was right, and could not say why correctly
+
+signal pass rates among scored rows:
+  similarity >= 0.6 : 45.7%
+  hazard match          : 100.0%
+  IoU >= 0.3          : 32.6%
+
+split by quality_of_info:
+  poor info    15.8%  (n=19)
+  rich info    18.5%  (n=27)
+
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/explanation_correctness_llavaov-7b.csv
+==================================================================
+-- stage10: rc=0  2026-11-26T06:01:56-05:00
+-- stage11_text: start 2026-11-26T06:01:56-05:00  (budget 12756s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_llavaov-7b.txt
+
+8 rate(s) below the n=30 reporting floor and marked as illustrative.
+-- stage11_text: rc=0  2026-11-26T06:02:04-05:00
+-- stage11_latex: start 2026-11-26T06:02:04-05:00  (budget 12748s)
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/report_llavaov-7b.tex
+-- stage11_latex: rc=0  2026-11-26T06:02:13-05:00
+== chain final DONE
+== BATTERY COMPLETE  2026-11-26T06:02:13-05:00

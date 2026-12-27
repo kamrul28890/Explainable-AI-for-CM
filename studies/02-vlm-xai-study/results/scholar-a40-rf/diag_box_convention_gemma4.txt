@@ -1,0 +1,21 @@
+== gemma4-12b: n=1114 YES rows with an annotated box; x1<x0 or y1<y0 in 46; median norm1000 area 0.0097 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.205   IoU>=0.3 28.7%
+  orig px xyxy     mean IoU 0.057   IoU>=0.3 6.7%
+  448px xyxy       mean IoU 0.010   IoU>=0.3 0.4%
+  norm1000 xywh    mean IoU 0.077   IoU>=0.3 7.5%
+  norm1000 yxyx    mean IoU 0.143   IoU>=0.3 18.2%
+  hit only as xyxy 242, only as yxyx 125, both 78
+== qwen3vl-8b: n=1317 YES rows with an annotated box; x1<x0 or y1<y0 in 0; median norm1000 area 0.0124 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.486   IoU>=0.3 65.0%
+  orig px xyxy     mean IoU 0.095   IoU>=0.3 11.1%
+  448px xyxy       mean IoU 0.006   IoU>=0.3 0.2%
+  norm1000 xywh    mean IoU 0.103   IoU>=0.3 9.6%
+  norm1000 yxyx    mean IoU 0.067   IoU>=0.3 5.9%
+  hit only as xyxy 789, only as yxyx 11, both 67
+== qwen35-9b: n=1301 YES rows with an annotated box; x1<x0 or y1<y0 in 0; median norm1000 area 0.0099 (annotated median 0.0154)
+  norm1000 xyxy    mean IoU 0.480   IoU>=0.3 65.1%
+  orig px xyxy     mean IoU 0.094   IoU>=0.3 11.8%
+  448px xyxy       mean IoU 0.007   IoU>=0.3 0.2%
+  norm1000 xywh    mean IoU 0.105   IoU>=0.3 9.8%
+  norm1000 yxyx    mean IoU 0.058   IoU>=0.3 4.2%
+  hit only as xyxy 798, only as yxyx 6, both 49

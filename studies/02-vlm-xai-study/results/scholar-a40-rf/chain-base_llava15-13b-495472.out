@@ -1,0 +1,78 @@
+== chain base link 1  job 495472  successor 495550  host scholar-j000.rcac.purdue.edu
+== commit 94fb8582  model llava15-13b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-11-26T05:54:26-05:00  (budget 12900s)
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+..........................................FFF........................... [ 44%]
+..x..................................................................... [ 59%]
+........................................................................ [ 74%]
+........................................................................ [ 89%]
+.....................................................                    [100%]
+=================================== FAILURES ===================================
+___________ test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x150c3a7de9b0>
+
+    def test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers(monkeypatch):
+        from xai_vlm.backends.hf import HFVLMBackend
+        from xai_vlm.backends.load import backend_class
+        from xai_vlm.backends.qwen import QwenBackend
+        monkeypatch.setattr(config, "BACKEND", "legacy")
+>       assert backend_class("qwen7b-4bit") is QwenBackend
+
+tests/test_hf_backend.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tier = 'qwen7b-4bit'
+
+    def backend_class(tier: str):
+        config.resolve_tier(tier)          # an unknown tier fails before any import
+        if config.uses_legacy_backend(tier):
+            if config.ABLATION_POSITIONS != "legacy":
+>               raise ValueError(f"XAI_ABLATION_POSITIONS={config.ABLATION_POSITIONS} is only "
+                                 f"implemented in the shared backend; run {tier} with XAI_BACKEND=hf")
+E               ValueError: XAI_ABLATION_POSITIONS=preserved is only implemented in the shared backend; run qwen7b-4bit with XAI_BACKEND=hf
+
+src/xai_vlm/backends/load.py:15: ValueError
+__________ test_backend_fingerprint_is_empty_only_for_the_frozen_path __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x150c3a69ad10>
+
+    def test_backend_fingerprint_is_empty_only_for_the_frozen_path(monkeypatch):
+        monkeypatch.setattr(config, "BACKEND", "legacy")
+>       assert config.backend_fingerprint("qwen7b-4bit") == {}
+E       AssertionError: assert {'ablation_po...: 'preserved'} == {}
+E         
+E         Left contains 1 more item:
+E         {'ablation_positions': 'preserved'}
+E         Use -v to get more diff
+
+tests/test_hf_backend.py:140: AssertionError
+__________ test_a_library_other_than_environment_As_is_fingerprinted ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x150c3a62e650>
+
+    def test_a_library_other_than_environment_As_is_fingerprinted(monkeypatch):
+        monkeypatch.setattr(config, "BACKEND", "legacy")
+        monkeypatch.setattr(config, "transformers_version", lambda: config.FROZEN_TRANSFORMERS)
+>       assert config.backend_fingerprint("qwen7b-bf16") == {}
+E       AssertionError: assert {'ablation_po...: 'preserved'} == {}
+E         
+E         Left contains 1 more item:
+E         {'ablation_positions': 'preserved'}
+E         Use -v to get more diff
+
+tests/test_hf_backend.py:150: AssertionError
+=============================== warnings summary ===============================
+tests/test_hf_backend_gpu.py: 14 warnings
+  /scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_hf_backend.py::test_legacy_flag_keeps_the_frozen_class_for_frozen_tiers
+FAILED tests/test_hf_backend.py::test_backend_fingerprint_is_empty_only_for_the_frozen_path
+FAILED tests/test_hf_backend.py::test_a_library_other_than_environment_As_is_fingerprinted
+-- cpu_and_gpu_tests: rc=1  2026-11-26T05:57:38-05:00
+chain base failed rc=1 in job 495472

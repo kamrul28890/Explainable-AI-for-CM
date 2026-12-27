@@ -1,0 +1,39 @@
+== chain s8 link 2  job 490629  successor 490820  host scholar-j003.rcac.purdue.edu
+== commit 4ba671f  model qwen32b-bf16  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+-- stage8: start 2026-11-16T14:28:45-05:00  (budget 12900s)
+robustness subset: 1206 rows (800 YES, 406 NO), seed 42
+calls: 6030  strengths: {'blur_sigma_frac_long_side': 0.01, 'low_light_ev': -2.0, 'occlusion_frac_w': 0.5, 'occlusion_frac_h': 0.5, 'contrast_factor': 0.4, 'desaturate': 'ITU-R 601-2 luma'}
+loading qwen32b-bf16 ...
+Loading checkpoint shards:   0%|          | 0/18 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/18 [00:09<02:33,  9.04s/it]Loading checkpoint shards:  11%|█         | 2/18 [00:14<01:52,  7.03s/it]Loading checkpoint shards:  17%|█▋        | 3/18 [00:20<01:34,  6.31s/it]Loading checkpoint shards:  22%|██▏       | 4/18 [00:26<01:26,  6.17s/it]Loading checkpoint shards:  28%|██▊       | 5/18 [00:31<01:18,  6.02s/it]Loading checkpoint shards:  33%|███▎      | 6/18 [00:37<01:11,  5.96s/it]Loading checkpoint shards:  39%|███▉      | 7/18 [00:43<01:04,  5.84s/it]Loading checkpoint shards:  44%|████▍     | 8/18 [00:48<00:57,  5.79s/it]Loading checkpoint shards:  50%|█████     | 9/18 [00:55<00:53,  5.89s/it]Loading checkpoint shards:  56%|█████▌    | 10/18 [01:00<00:46,  5.80s/it]Loading checkpoint shards:  61%|██████    | 11/18 [01:06<00:40,  5.84s/it]Loading checkpoint shards:  67%|██████▋   | 12/18 [01:12<00:35,  5.86s/it]Loading checkpoint shards:  72%|███████▏  | 13/18 [01:18<00:29,  5.84s/it]Loading checkpoint shards:  78%|███████▊  | 14/18 [01:24<00:23,  5.84s/it]Loading checkpoint shards:  83%|████████▎ | 15/18 [01:29<00:17,  5.82s/it]Loading checkpoint shards:  89%|████████▉ | 16/18 [01:35<00:11,  5.80s/it]Loading checkpoint shards:  94%|█████████▍| 17/18 [01:41<00:05,  5.78s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:46<00:00,  5.48s/it]Loading checkpoint shards: 100%|██████████| 18/18 [01:46<00:00,  5.90s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+     100 done     380 skipped     0 errors  |  median 6.8s
+     200 done     380 skipped     0 errors  |  median 6.8s
+     300 done     380 skipped     0 errors  |  median 6.8s
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 304, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 284, in main
+    summary = run(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 193, in run
+    return run_stage(
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/runner.py", line 304, in run_stage
+    result = work_fn(row)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/08_robustness.py", line 87, in work
+    ans = backend.answer(P.apply(p, image), row["rule_id"])
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/src/xai_vlm/backends/hf.py", line 160, in answer
+    out = self.model.generate(**inputs, **gen)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2223, in generate
+    result = self._sample(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 3200, in _sample
+    while self._has_unfinished_sequences(
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/transformers/generation/utils.py", line 2401, in _has_unfinished_sequences
+    elif this_peer_finished:
+KeyboardInterrupt
+-- stage8: rc=124  2026-11-16T18:03:47-05:00
+== chain s8 out of time; successor 490820 resumes

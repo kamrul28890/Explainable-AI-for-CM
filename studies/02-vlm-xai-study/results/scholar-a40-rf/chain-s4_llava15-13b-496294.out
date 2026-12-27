@@ -1,0 +1,24 @@
+== chain s4 link 1  job 496294  successor 496336  host scholar-j003.rcac.purdue.edu
+== commit 71db1158  model llava15-13b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- stage4: start 2026-11-28T16:40:29-05:00  (budget 12900s)
+maskable rows: 0  (0 YES, 0 NO controls)
+masking: black  calls: 0
+loading llava15-13b ...
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:12<01:03, 12.61s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:22<00:43, 10.86s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:32<00:31, 10.37s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:41<00:20, 10.07s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:51<00:09,  9.84s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:55<00:00,  8.02s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:55<00:00,  9.26s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+
+done=0  skipped=0  errors=0
+peak VRAM: 26.83 GB
+Traceback (most recent call last):
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 430, in <module>
+    sys.exit(main())
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 423, in main
+    _summarise(out_csv)
+  File "/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/scripts/04_descriptive_accuracy.py", line 259, in _summarise
+    rows = list(csv.DictReader(Path(out_csv).open(encoding="utf-8")))
+  File "/scratch/scholar/mkamrul/xai/env/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/descriptive_accuracy_llava15-13b.csv'
+-- stage4: rc=1  2026-11-28T16:42:39-05:00
+chain s4 failed rc=1 in job 496294

@@ -1,0 +1,169 @@
+== chain base link 2  job 496286  successor 496290  host scholar-j000.rcac.purdue.edu
+== commit 71db1158  model llava15-13b  results /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf
+NVIDIA A40, 46068 MiB
+-- cpu_and_gpu_tests: start 2026-11-28T14:21:06-05:00  (budget 12900s)
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+..x..................................................................... [ 59%]
+........................................................................ [ 74%]
+........................................................................ [ 89%]
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+tests/test_hf_backend_gpu.py: 14 warnings
+  /scratch/scholar/mkamrul/xai/env/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- cpu_and_gpu_tests: rc=0  2026-11-28T14:25:06-05:00
+-- stage0: start 2026-11-28T14:25:06-05:00  (budget 12660s)
+loading llava15-13b ...
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:12<01:01, 12.39s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:22<00:43, 10.91s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:32<00:31, 10.42s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:42<00:20, 10.23s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:51<00:10, 10.06s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:56<00:00,  8.29s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:56<00:00,  9.44s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  0000161  exp=YES  got=NO  1.8s
+  0000163  exp=YES  got=NO  0.3s
+  0000328  exp=YES  got=YES  0.3s
+  0000072  exp=YES  got=NO  0.3s
+  0000005  exp=YES  got=YES  0.3s
+  0000068  exp=YES  got=NO  0.3s
+  0000039  exp=YES  got=YES  0.3s
+  0000118  exp=YES  got=YES  0.3s
+  0000095  exp=YES  got=YES  0.3s
+  0000233  exp=YES  got=YES  0.3s
+  0000102  exp=YES  got=YES  0.3s
+  0000132  exp=YES  got=YES  0.3s
+  0000229  exp=YES  got=YES  0.3s
+  0000019  exp=YES  got=YES  0.3s
+  0000059  exp=YES  got=YES  0.3s
+  0000135  exp=YES  got=NO  0.3s
+  0000009  exp=YES  got=YES  0.3s
+  0000046  exp=YES  got=YES  0.3s
+  0000007  exp=YES  got=YES  0.3s
+  0000116  exp=YES  got=NO  0.3s
+  0000001  exp=NO  got=NO  0.3s
+  0000002  exp=NO  got=NO  0.3s
+  0000010  exp=NO  got=NO  0.3s
+  0000013  exp=NO  got=NO  0.3s
+  0000014  exp=NO  got=NO  0.3s
+  0000015  exp=NO  got=YES  0.3s
+  0000017  exp=NO  got=NO  0.3s
+  0000018  exp=NO  got=YES  0.3s
+  0000022  exp=NO  got=YES  0.3s
+  0000023  exp=NO  got=NO  0.3s
+
+==================================================================
+small-object detection : 56%  (n=9)
+overall accuracy       : 70%
+  sensitivity          : 70%  (n=20)
+  specificity          : 70%  (n=10)
+  YES share of replies : 57%   <- 100% would make the
+                                        small-object number vacuous
+median latency         : 0.3s
+parse rate             : 100%
+peak VRAM              : 27.5 GB
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+attention available    : True
+==================================================================
+VERDICT: GO, with small-object sensitivity as a stated limitation.
+WARNING: peak VRAM 27.5 GB is close to the limit; lower max_pixels.
+-- stage0: rc=0  2026-11-28T14:26:30-05:00
+-- stage1_verify: start 2026-11-28T14:26:30-05:00  (budget 12576s)
+manifest sha256 af91ed280cd22bfc6cdb27cc6645f448d137bb29b4ec77fc504cddfa3ac166c9
+-- stage1_verify: rc=0  2026-11-28T14:26:30-05:00
+-- stage2: start 2026-11-28T14:26:30-05:00  (budget 12576s)
+manifest: 3882 rows, 2556 distinct images
+loading llava15-13b ...
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:05<00:29,  5.80s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:11<00:23,  5.81s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:17<00:17,  5.76s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:23<00:11,  5.75s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:28<00:05,  5.75s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:31<00:00,  4.65s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:31<00:00,  5.22s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+     100 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     200 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     300 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     400 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     500 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     600 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     700 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     800 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+     900 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1000 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1100 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1200 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1300 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1400 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1500 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1600 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1700 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1800 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    1900 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2000 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2100 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2200 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2300 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2400 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2500 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2600 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2700 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2800 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    2900 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3000 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3100 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3200 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3300 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3400 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3500 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3600 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3700 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+    3800 done       0 skipped     0 errors  |  parse 100.0%  median 0.3s
+
+done=3882  skipped=0  errors=0
+
+==================================================================
+NEGATIVE CONTROLS FIRST
+  false-alarm rate : 49% (1264/2555)
+
+YES share          : 57%
+sensitivity        : 73% (n=1327)
+specificity        : 51% (n=2555)
+errors             : 0
+
+parsed 3882/3882 (100.0%)
+  strict       0
+  lenient   3882
+  failed       0
+  retried      0
+==================================================================
+-- stage2: rc=0  2026-11-28T14:50:08-05:00
+-- stage3: start 2026-11-28T14:50:08-05:00  (budget 11158s)
+baseline: 3882 rows
+reading dimensions for 2556 images (headers only) ...
+  got 2556
+
+============================================================
+NO-REGION RATE : 100.0%
+  the share of cases where the system offered no explanation at all
+  among YES answers : 100.0%
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/regions_llava15-13b.csv
+============================================================
+-- stage3: rc=0  2026-11-28T14:51:52-05:00
+-- stage7: start 2026-11-28T14:51:52-05:00  (budget 11054s)
+==================================================================
+median 0.3s   p90 0.3s   mean 0.3s   max 0.8s   n=3882
+  rule_1: median 0.3s  p90 0.3s  n=1503
+  rule_2: median 0.3s  p90 0.3s  n=1019
+  rule_3: median 0.3s  p90 0.3s  n=1037
+  rule_4: median 0.3s  p90 0.3s  n=323
+
+CAVEAT, reported with every efficiency figure:
+  in-run median      0.3s on NVIDIA A40   <- PRIMARY, what a batch costs
+  standalone median  3.1s on NVIDIA GeForce RTX 3070
+  different GPUs: no standalone/in-run ratio is meaningful here.
+  The gap is a property of the local machine, not of the harness: the same
+  code and data ran at 2.3s per call in-run on an A40 (results/scholar-a40,
+  2026-11-09). Compare latencies only within one machine's results tree.
+wrote /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study/results/scholar-a40-rf/efficiency_llava15-13b.csv
+==================================================================
+-- stage7: rc=0  2026-11-28T14:51:52-05:00
+== chain base DONE
+submitted s4: 496294
+submitted s6: 496295
+submitted s8: 496296
+submitted s5: 496297

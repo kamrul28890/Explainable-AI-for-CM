@@ -1,0 +1,20 @@
+<section id="i-llama32v-11b" class="interp">
+<p class="eyebrow">Model 11 · what it means</p>
+<h2>Llama 3.2 Vision 11B: interpretation</h2>
+<div class="two">
+<div class="left"><ul class="pts">
+<li>Sees the image through cross-attention and gives no boxes, so only its verdicts are scored.</li>
+<li>Sensitivity 86.1%, specificity 23.2%: the common YES bias.</li>
+<li>Unstable: 41% of rows unanimous, and the 5-rerun majority overturns its first answer 27% of the time.</li>
+<li>Least robust in the main roster: blur flips 37% of its verdicts and occlusion 32%.</li>
+<li>Takeaway: a verdict baseline for comparison, not an explainer.</li>
+</ul></div>
+<div class="right"><p class="ptitle">Profile at a glance</p>
+<div class="brow"><p class="bl">Sensitivity</p><div class="track"><div class="fill" style="width:86.1%"></div></div><p class="bv">86.1%</p></div>
+<div class="brow"><p class="bl">Specificity</p><div class="track"><div class="fill" style="width:23.2%"></div></div><p class="bv">23.2%</p></div>
+<div class="brow"><p class="bl">Explanation correct</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Box overlap ≥ 0.3</p><div class="track"></div><p class="bv">n/a</p></div>
+<div class="brow"><p class="bl">Unanimous (5 reruns)</p><div class="track"><div class="fill" style="width:40.6%"></div></div><p class="bv">40.6%</p></div>
+</div>
+</div>
+</section>

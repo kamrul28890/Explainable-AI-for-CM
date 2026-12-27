@@ -1,0 +1,53 @@
+commit 95d1348  tier qwen3vl-8b  env /scratch/scholar/mkamrul/xai/envB
+NVIDIA A40
+============================= test session starts ==============================
+platform linux -- Python 3.10.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /scratch/scholar/mkamrul/xai/repo/studies/02-vlm-xai-study
+configfile: pyproject.toml
+plugins: platformdirs-4.12.4, anyio-4.16.0
+collected 7 items
+
+tests/test_hf_backend_gpu.py ..F.Fx.                                     [100%]
+
+=================================== FAILURES ===================================
+_________________ test_attention_grid_is_the_images_token_grid _________________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x1470465a1870>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x14691A8292D0>
+
+    def test_attention_grid_is_the_images_token_grid(backend, photo):
+        g = backend.attention(photo, "rule_1")
+>       assert g is not None and g.shape == backend.patch_grid(photo)
+E       assert (None is not None)
+
+tests/test_hf_backend_gpu.py:57: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[transformers] `sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+------------------------------ Captured log call -------------------------------
+WARNING  transformers.integrations.sdpa_attention:logging.py:340 `sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+___________ test_embeds_path_with_nothing_removed_is_the_clean_reply ___________
+
+backend = <xai_vlm.backends.hf.HFVLMBackend object at 0x1470465a1870>
+photo = <PIL.Image.Image image mode=RGB size=1200x900 at 0x146AD0EC9F90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x146ad0ecad70>
+
+    def test_embeds_path_with_nothing_removed_is_the_clean_reply(backend, photo, monkeypatch):
+        # Calls the embeds path directly: _answer_token_ablated short-cuts to answer()
+        # when nothing is dropped, so going through it would pass trivially.
+        monkeypatch.setattr(config, "ABLATION_POSITIONS", "preserved")
+        for rule_id, (embeds_reply, clean_reply) in _embeds_replies(backend, photo).items():
+>           assert embeds_reply == clean_reply, rule_id
+E           AssertionError: rule_1
+E           assert 'REASON: The ...\nANSWER: YES' == 'REASON: The ...\nANSWER: YES'
+E             
+E             - REASON: The worker standing near the truck is not wearing a hard hat or high-visibility clothing.
+E             + REASON: The worker standing near the truck's engine compartment is not wearing a hard hat or high-visibility clothing.
+E             ?                                           +++++++++++++++++++++
+E             - REGION: (166, 632, 226, 777)
+E             + REGION: (20, 747, 100, 875)
+E               ANSWER: YES
+
+tests/test_hf_backend_gpu.py:82: AssertionError
+=========================== short test summary info ============================
+XFAIL tests/test_hf_backend_gpu.py::test_legacy_embeds_path_loses_the_clean_reply - the legacy fault: 1-D positions on the embeds path (2026-11-22). Not strict, so it documents without gating every chain; XPASS means the four replies happened to survive the lost positions.
+============== 2 failed, 4 passed, 1 xfailed in 162.53s (0:02:42) ==============
